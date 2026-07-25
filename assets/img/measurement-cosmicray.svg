@@ -1,0 +1,1428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 226.7 311.4">
+  <!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #bfc1c3;
+      }
+
+      .st1 {
+        fill: url(#linear-gradient2);
+      }
+
+      .st2 {
+        fill: url(#radial-gradient19);
+      }
+
+      .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12, .st13, .st14, .st15, .st16, .st17, .st18, .st19, .st20, .st21, .st22 {
+        mix-blend-mode: multiply;
+      }
+
+      .st23 {
+        fill: #d2d3d5;
+      }
+
+      .st24 {
+        fill: #eaeeef;
+      }
+
+      .st25, .st26 {
+        fill: #364251;
+      }
+
+      .st27 {
+        mask: url(#mask-15);
+      }
+
+      .st3 {
+        fill: url(#radial-gradient3);
+      }
+
+      .st28 {
+        fill: #69442a;
+      }
+
+      .st29 {
+        mask: url(#mask-5);
+      }
+
+      .st30 {
+        fill: #624124;
+      }
+
+      .st31 {
+        fill: #c2c2c5;
+      }
+
+      .st32 {
+        mask: url(#mask-13);
+      }
+
+      .st33 {
+        filter: url(#luminosity-noclip14);
+      }
+
+      .st4 {
+        fill: url(#radial-gradient14);
+      }
+
+      .st34 {
+        fill: #c1c2c5;
+      }
+
+      .st35 {
+        fill: #2d3c59;
+      }
+
+      .st5 {
+        fill: url(#radial-gradient2);
+      }
+
+      .st36 {
+        fill: url(#linear-gradient10);
+      }
+
+      .st37 {
+        mask: url(#mask-1);
+      }
+
+      .st38 {
+        filter: url(#luminosity-noclip11);
+      }
+
+      .st6 {
+        fill: url(#radial-gradient10);
+      }
+
+      .st39 {
+        fill: #adadb1;
+      }
+
+      .st40 {
+        mask: url(#mask-10);
+      }
+
+      .st41 {
+        mask: url(#mask-6);
+      }
+
+      .st42 {
+        fill: #bac0c5;
+      }
+
+      .st43 {
+        stroke: #4f4f51;
+        stroke-width: 2.4px;
+      }
+
+      .st43, .st44 {
+        stroke-miterlimit: 10;
+      }
+
+      .st43, .st44, .st45 {
+        fill: none;
+      }
+
+      .st7 {
+        fill: url(#radial-gradient);
+      }
+
+      .st46 {
+        fill: #332d2d;
+      }
+
+      .st47 {
+        mask: url(#mask-7);
+      }
+
+      .st8 {
+        fill: url(#radial-gradient12);
+      }
+
+      .st48 {
+        fill: #767580;
+      }
+
+      .st49 {
+        filter: url(#luminosity-noclip6);
+      }
+
+      .st50 {
+        fill: #020202;
+      }
+
+      .st51 {
+        mask: url(#mask-17);
+      }
+
+      .st52 {
+        mask: url(#mask);
+      }
+
+      .st53 {
+        fill: url(#linear-gradient1);
+      }
+
+      .st54 {
+        filter: url(#luminosity-noclip16);
+      }
+
+      .st44 {
+        stroke: #e8605c;
+        stroke-width: 1.9px;
+      }
+
+      .st55 {
+        fill: url(#linear-gradient9);
+      }
+
+      .st56 {
+        fill: #e8605c;
+      }
+
+      .st57 {
+        filter: url(#luminosity-noclip10);
+      }
+
+      .st58 {
+        fill: url(#linear-gradient8);
+      }
+
+      .st59 {
+        fill: url(#linear-gradient11);
+      }
+
+      .st60 {
+        filter: url(#luminosity-noclip5);
+      }
+
+      .st61 {
+        mask: url(#mask-8);
+      }
+
+      .st9 {
+        fill: url(#radial-gradient18);
+      }
+
+      .st62 {
+        mask: url(#mask-2);
+      }
+
+      .st63 {
+        mask: url(#mask-9);
+      }
+
+      .st64 {
+        fill: #e1e5e9;
+      }
+
+      .st65 {
+        fill: #fac3a6;
+      }
+
+      .st10 {
+        fill: url(#radial-gradient7);
+      }
+
+      .st66 {
+        fill: #cacbcd;
+      }
+
+      .st67 {
+        fill: #454751;
+      }
+
+      .st68 {
+        isolation: isolate;
+      }
+
+      .st69 {
+        fill: #3e3c3c;
+      }
+
+      .st70 {
+        filter: url(#luminosity-noclip9);
+      }
+
+      .st71 {
+        fill: #bd855a;
+      }
+
+      .st11 {
+        fill: url(#radial-gradient9);
+      }
+
+      .st72 {
+        fill: url(#linear-gradient12);
+      }
+
+      .st73 {
+        fill: #397eae;
+      }
+
+      .st12 {
+        fill: url(#radial-gradient13);
+      }
+
+      .st13 {
+        fill: url(#radial-gradient5);
+      }
+
+      .st74 {
+        fill: #e1e6e8;
+      }
+
+      .st75 {
+        fill: #a5aab0;
+      }
+
+      .st76 {
+        filter: url(#luminosity-noclip13);
+      }
+
+      .st77 {
+        fill: url(#linear-gradient7);
+      }
+
+      .st14 {
+        fill: url(#radial-gradient8);
+      }
+
+      .st78 {
+        fill: #5d7186;
+      }
+
+      .st79 {
+        fill: url(#linear-gradient4);
+      }
+
+      .st80 {
+        opacity: .2;
+      }
+
+      .st81 {
+        fill: #999da4;
+      }
+
+      .st82 {
+        filter: url(#luminosity-noclip1);
+      }
+
+      .st83 {
+        mask: url(#mask-16);
+      }
+
+      .st15 {
+        fill: url(#radial-gradient11);
+      }
+
+      .st84 {
+        fill: #261f1f;
+      }
+
+      .st85 {
+        filter: url(#luminosity-noclip15);
+      }
+
+      .st86 {
+        fill: url(#linear-gradient14);
+      }
+
+      .st87 {
+        fill: url(#linear-gradient5);
+      }
+
+      .st88 {
+        fill: #8d9297;
+      }
+
+      .st89 {
+        filter: url(#luminosity-noclip2);
+      }
+
+      .st16 {
+        fill: #c1b0ad;
+      }
+
+      .st90 {
+        filter: url(#luminosity-noclip8);
+      }
+
+      .st91 {
+        fill: #fbceb9;
+      }
+
+      .st92 {
+        fill: url(#linear-gradient3);
+      }
+
+      .st17 {
+        fill: url(#radial-gradient16);
+      }
+
+      .st93 {
+        fill: #424143;
+      }
+
+      .st94 {
+        fill: #5a83a8;
+      }
+
+      .st95 {
+        mask: url(#mask-11);
+      }
+
+      .st96 {
+        filter: url(#luminosity-noclip12);
+      }
+
+      .st97 {
+        mask: url(#mask-12);
+      }
+
+      .st98 {
+        fill: #ced1d5;
+      }
+
+      .st99 {
+        filter: url(#luminosity-noclip3);
+      }
+
+      .st100 {
+        filter: url(#luminosity-noclip17);
+      }
+
+      .st18 {
+        fill: url(#radial-gradient1);
+      }
+
+      .st101 {
+        fill: url(#linear-gradient6);
+      }
+
+      .st102 {
+        filter: url(#luminosity-noclip7);
+      }
+
+      .st103 {
+        filter: url(#luminosity-noclip4);
+      }
+
+      .st104 {
+        fill: #3b90c8;
+      }
+
+      .st105 {
+        mask: url(#mask-4);
+      }
+
+      .st26 {
+        opacity: .3;
+      }
+
+      .st19 {
+        fill: url(#radial-gradient6);
+      }
+
+      .st106 {
+        fill: url(#linear-gradient13);
+      }
+
+      .st107 {
+        mask: url(#mask-14);
+      }
+
+      .st108 {
+        fill: url(#linear-gradient);
+      }
+
+      .st109 {
+        clip-path: url(#clippath);
+      }
+
+      .st110 {
+        fill: #b9bdc4;
+      }
+
+      .st20 {
+        fill: url(#radial-gradient15);
+      }
+
+      .st21 {
+        fill: url(#radial-gradient17);
+      }
+
+      .st111 {
+        mask: url(#mask-3);
+      }
+
+      .st22 {
+        fill: url(#radial-gradient4);
+      }
+
+      .st112 {
+        filter: url(#luminosity-noclip);
+      }
+    </style>
+    <filter id="luminosity-noclip" x="192" y="185.5" width="3.6" height="54.4" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask" x="192" y="185.5" width="3.6" height="54.4" maskUnits="userSpaceOnUse">
+      <g class="st112">
+        <g>
+          <path class="st50" d="M192.9,226.8v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M192.9,218.4v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M192.9,235.2v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <filter id="luminosity-noclip1" x="98.8" y="138" width="7.2" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-1" x="98.8" y="138" width="7.2" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st82">
+        <g>
+          <path class="st50" d="M99.7,170.3v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M99.7,178.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M99.7,161.9v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M105.1,170.3v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+          <path class="st50" d="M105.1,178.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+          <path class="st50" d="M105.1,161.9v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <filter id="luminosity-noclip2" x="51.7" y="161" width="3.6" height="54.4" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-2" x="51.7" y="161" width="3.6" height="54.4" maskUnits="userSpaceOnUse">
+      <g class="st89">
+        <g>
+          <path class="st50" d="M54.4,201v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M54.4,192.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M54.4,209.3v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient" x1="-255.8" y1="226.6" x2="-162.6" y2="226.6" gradientTransform="translate(307.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0" stop-color="#2e2f31"/>
+      <stop offset="0" stop-color="#585a5d"/>
+      <stop offset="0" stop-color="#7b7e82"/>
+      <stop offset="0" stop-color="#96999f"/>
+      <stop offset="0" stop-color="#a9adb3"/>
+      <stop offset="0" stop-color="#b5b9bf"/>
+      <stop offset="0" stop-color="#b9bdc4"/>
+      <stop offset=".9" stop-color="#b9bdc4"/>
+      <stop offset=".9" stop-color="#b4b8be"/>
+      <stop offset="1" stop-color="#a6a9af"/>
+      <stop offset="1" stop-color="#8e9197"/>
+      <stop offset="1" stop-color="#6e7074"/>
+      <stop offset="1" stop-color="#444548"/>
+      <stop offset="1" stop-color="#121213"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient1" x1="-162.6" y1="238.9" x2="-111.9" y2="238.9" gradientTransform="translate(307.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0" stop-color="#2f3132"/>
+      <stop offset="0" stop-color="#595c5e"/>
+      <stop offset="0" stop-color="#7c8083"/>
+      <stop offset="0" stop-color="#979ca0"/>
+      <stop offset="0" stop-color="#aab0b4"/>
+      <stop offset="0" stop-color="#b6bcc0"/>
+      <stop offset=".1" stop-color="#bac0c5"/>
+      <stop offset=".9" stop-color="#bac0c5"/>
+      <stop offset=".9" stop-color="#b5babf"/>
+      <stop offset=".9" stop-color="#a7acb0"/>
+      <stop offset=".9" stop-color="#8f9498"/>
+      <stop offset=".9" stop-color="#6f7275"/>
+      <stop offset=".9" stop-color="#454749"/>
+      <stop offset="1" stop-color="#131314"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient2" x1="-255.8" y1="165.9" x2="-200.4" y2="165.9" gradientTransform="translate(307.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0" stop-color="#030303"/>
+      <stop offset="0" stop-color="#3f3f3f"/>
+      <stop offset="0" stop-color="#737374"/>
+      <stop offset="0" stop-color="#9e9e9f"/>
+      <stop offset="0" stop-color="#bfbfc0"/>
+      <stop offset="0" stop-color="#d6d7d8"/>
+      <stop offset="0" stop-color="#e5e6e7"/>
+      <stop offset=".1" stop-color="#eaebec"/>
+      <stop offset=".9" stop-color="#eaebec"/>
+      <stop offset=".9" stop-color="#e4e5e6"/>
+      <stop offset=".9" stop-color="#d4d5d5"/>
+      <stop offset=".9" stop-color="#b9babb"/>
+      <stop offset="1" stop-color="#949495"/>
+      <stop offset="1" stop-color="#646465"/>
+      <stop offset="1" stop-color="#2b2b2b"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <filter id="luminosity-noclip3" x="51.7" y="163" width="3.6" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-3" x="51.7" y="163" width="3.6" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st99">
+        <g>
+          <path class="st50" d="M52.6,203.9v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M52.6,195.5v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M52.6,212.3v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient" cx="-9735.9" cy="203.3" fx="-9735.9" fy="203.3" r="3.1" gradientTransform="translate(-9682.4915) scale(-1 1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0" stop-color="#1a1a1a"/>
+      <stop offset=".1" stop-color="#4f4f4f"/>
+      <stop offset=".2" stop-color="#7e7e7e"/>
+      <stop offset=".3" stop-color="#a6a6a6"/>
+      <stop offset=".4" stop-color="#c6c6c6"/>
+      <stop offset=".4" stop-color="#dfdfdf"/>
+      <stop offset=".5" stop-color="#f1f1f1"/>
+      <stop offset=".6" stop-color="#fbfbfb"/>
+      <stop offset=".7" stop-color="#fff"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient1" cx="-9735.9" cy="202.3" fx="-9735.9" fy="202.3" r="3.1" gradientTransform="translate(-9682.4915 .9136) scale(-1 .9832)" xlink:href="#radial-gradient"/>
+    <filter id="luminosity-noclip4" x="192" y="187.6" width="3.6" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-4" x="192" y="187.6" width="3.6" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st103">
+        <g>
+          <path class="st50" d="M194.7,228.8v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M194.7,220.4v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M194.7,237.1v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient2" cx="-157.1" cy="210" fx="-157.1" fy="210" r="3.1" gradientTransform="translate(351 .9) scale(1 1)" xlink:href="#radial-gradient"/>
+    <filter id="luminosity-noclip5" x="192" y="114.5" width="3.6" height="54.4" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-5" x="192" y="114.5" width="3.6" height="54.4" maskUnits="userSpaceOnUse">
+      <g class="st60">
+        <g>
+          <path class="st50" d="M192.9,155.7v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M192.9,147.3v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M192.9,164.1v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <filter id="luminosity-noclip6" x="98.8" y="66.9" width="7.2" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-6" x="98.8" y="66.9" width="7.2" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st49">
+        <g>
+          <path class="st50" d="M99.7,99.2v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M99.7,107.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M99.7,90.8v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M105.1,99.2v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+          <path class="st50" d="M105.1,107.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+          <path class="st50" d="M105.1,90.8v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient3" x1="-255.8" y1="155.6" x2="-162.6" y2="155.6" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient4" x1="-162.6" y1="167.9" x2="-111.9" y2="167.9" xlink:href="#linear-gradient1"/>
+    <filter id="luminosity-noclip7" x="51.7" y="89.9" width="3.6" height="54.4" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-7" x="51.7" y="89.9" width="3.6" height="54.4" maskUnits="userSpaceOnUse">
+      <g class="st102">
+        <g>
+          <path class="st50" d="M54.4,129.9v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M54.4,121.5v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M54.4,138.3v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <clipPath id="clippath">
+      <polygon class="st45" points="102.4 96.1 195.6 150 144.9 179.3 51.7 125.4 102.4 96.1"/>
+    </clipPath>
+    <radialGradient id="radial-gradient3" cx="-9773.3" cy="-162.2" fx="-9773.3" fy="-162.2" r="37.9" gradientTransform="translate(-9628.3961 80.5135) rotate(-180) scale(1 .6088)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0" stop-color="#1a1a1a"/>
+      <stop offset=".2" stop-color="#4f4f4f"/>
+      <stop offset=".3" stop-color="#7e7e7e"/>
+      <stop offset=".4" stop-color="#a6a6a6"/>
+      <stop offset=".5" stop-color="#c6c6c6"/>
+      <stop offset=".6" stop-color="#dfdfdf"/>
+      <stop offset=".7" stop-color="#f1f1f1"/>
+      <stop offset=".9" stop-color="#fbfbfb"/>
+      <stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient4" cx="-205.1" cy="211.8" fx="-205.1" fy="211.8" r="37.9" gradientTransform="translate(307.5 -32.8) scale(1 .6)" xlink:href="#radial-gradient3"/>
+    <linearGradient id="linear-gradient5" x1="-255.8" y1="94.8" x2="-200.4" y2="94.8" xlink:href="#linear-gradient2"/>
+    <filter id="luminosity-noclip8" x="51.7" y="92" width="3.6" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-8" x="51.7" y="92" width="3.6" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st90">
+        <g>
+          <path class="st50" d="M52.6,132.8v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M52.6,124.4v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M52.6,141.2v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient5" cx="-9735.9" cy="132.2" fx="-9735.9" fy="132.2" r="3.1" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient6" cx="-9735.9" cy="130" fx="-9735.9" fy="130" r="3.1" gradientTransform="translate(-9682.4915 .9136) scale(-1 .9832)" xlink:href="#radial-gradient"/>
+    <filter id="luminosity-noclip9" x="192" y="116.5" width="3.6" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-9" x="192" y="116.5" width="3.6" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st70">
+        <g>
+          <path class="st50" d="M194.7,157.7v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M194.7,149.3v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M194.7,166.1v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient7" cx="-157.1" cy="137.7" fx="-157.1" fy="137.7" r="3.1" gradientTransform="translate(351 .9) scale(1 1)" xlink:href="#radial-gradient"/>
+    <filter id="luminosity-noclip10" x="192" y="77.2" width="3.6" height="40.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-10" x="192" y="77.2" width="3.6" height="40.8" maskUnits="userSpaceOnUse">
+      <g class="st57">
+        <g>
+          <path class="st50" d="M192.9,104.9v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M192.9,96.5v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M192.9,113.2v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <filter id="luminosity-noclip11" x="98.8" y="25.1" width="7.2" height="64.1" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-11" x="98.8" y="25.1" width="7.2" height="64.1" maskUnits="userSpaceOnUse">
+      <g class="st38">
+        <g>
+          <path class="st50" d="M99.7,48.3v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M99.7,56.7v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M99.7,40v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6Z"/>
+          <path class="st50" d="M105.1,48.3v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+          <path class="st50" d="M105.1,56.7v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+          <path class="st50" d="M105.1,40v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <filter id="luminosity-noclip12" x="51.7" y="52.6" width="3.6" height="40.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-12" x="51.7" y="52.6" width="3.6" height="40.8" maskUnits="userSpaceOnUse">
+      <g class="st96">
+        <g>
+          <path class="st50" d="M54.4,79v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M54.4,70.7v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M54.4,87.4v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="linear-gradient6" x1="-162.6" y1="117" x2="-111.9" y2="117" xlink:href="#linear-gradient1"/>
+    <linearGradient id="linear-gradient7" x1="-255.8" y1="44" x2="-200.4" y2="44" xlink:href="#linear-gradient2"/>
+    <filter id="luminosity-noclip13" x="51.7" y="54.7" width="3.6" height="59.6" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-13" x="51.7" y="54.7" width="3.6" height="59.6" maskUnits="userSpaceOnUse">
+      <g class="st76">
+        <g>
+          <path class="st50" d="M52.6,82v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M52.6,73.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M52.6,90.4v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient8" cx="-9735.9" cy="81.4" fx="-9735.9" fy="81.4" r="3.1" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient9" cx="-9735.9" cy="78.3" fx="-9735.9" fy="78.3" r="3.1" gradientTransform="translate(-9682.4915 .9136) scale(-1 .9832)" xlink:href="#radial-gradient"/>
+    <linearGradient id="linear-gradient8" x1="-255.8" y1="104.7" x2="-162.6" y2="104.7" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient9" x1="-162.6" y1="149.4" x2="-111.9" y2="149.4" gradientTransform="translate(307.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0" stop-color="#040404"/>
+      <stop offset="0" stop-color="#2d2f31"/>
+      <stop offset="0" stop-color="#505255"/>
+      <stop offset="0" stop-color="#6a6e72"/>
+      <stop offset="0" stop-color="#7d8286"/>
+      <stop offset="0" stop-color="#898e92"/>
+      <stop offset=".1" stop-color="#8d9297"/>
+      <stop offset=".9" stop-color="#8d9297"/>
+      <stop offset=".9" stop-color="#888d91"/>
+      <stop offset=".9" stop-color="#7a7e82"/>
+      <stop offset=".9" stop-color="#63666a"/>
+      <stop offset=".9" stop-color="#434547"/>
+      <stop offset="1" stop-color="#1a1b1c"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient10" x1="-165.3" y1="147.1" x2="-111.9" y2="147.1" gradientTransform="translate(307.5)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="0" stop-color="#242424"/>
+      <stop offset="0" stop-color="#585858"/>
+      <stop offset="0" stop-color="#848585"/>
+      <stop offset=".1" stop-color="#a9aaaa"/>
+      <stop offset=".1" stop-color="#c5c6c7"/>
+      <stop offset=".1" stop-color="#d9dadb"/>
+      <stop offset=".2" stop-color="#e5e6e7"/>
+      <stop offset=".2" stop-color="#eaebec"/>
+      <stop offset=".9" stop-color="#eaebec"/>
+      <stop offset=".9" stop-color="#e4e5e6"/>
+      <stop offset=".9" stop-color="#d6d6d7"/>
+      <stop offset=".9" stop-color="#bdbebf"/>
+      <stop offset=".9" stop-color="#9b9c9c"/>
+      <stop offset="1" stop-color="#6f6f70"/>
+      <stop offset="1" stop-color="#3a3a3b"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient11" x1="-162.6" y1="98.6" x2="-111.9" y2="98.6" xlink:href="#linear-gradient9"/>
+    <linearGradient id="linear-gradient12" x1="-165.3" y1="96.3" x2="-111.9" y2="96.3" xlink:href="#linear-gradient10"/>
+    <filter id="luminosity-noclip14" x="141.3" y="106.5" width="7.2" height="59.6" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-14" x="141.3" y="106.5" width="7.2" height="59.6" maskUnits="userSpaceOnUse">
+      <g class="st33">
+        <g>
+          <path class="st50" d="M142.2,133.8v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M142.2,125.4v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M142.2,142.1v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M147.6,133.8v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M147.6,125.4v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M147.6,142.1v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient10" cx="-9825.6" cy="132.8" fx="-9825.6" fy="132.8" r="3.1" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient11" cx="-9825.6" cy="130.7" fx="-9825.6" fy="130.7" r="3.1" gradientTransform="translate(-9682.4915 .9136) scale(-1 .9832)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient12" cx="-204" cy="113.6" fx="-204" fy="113.6" r="3.1" gradientTransform="translate(351 .9) scale(1 1)" xlink:href="#radial-gradient"/>
+    <filter id="luminosity-noclip15" x="192" y="79.3" width="3.6" height="59.6" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-15" x="192" y="79.3" width="3.6" height="59.6" maskUnits="userSpaceOnUse">
+      <g class="st85">
+        <g>
+          <path class="st50" d="M194.7,106.8v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M194.7,98.5v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M194.7,115.2v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient13" cx="-157.1" cy="86" fx="-157.1" fy="86" r="3.1" gradientTransform="translate(351 .9) scale(1 1)" xlink:href="#radial-gradient"/>
+    <linearGradient id="linear-gradient13" x1="-162.6" y1="220.5" x2="-111.9" y2="220.5" xlink:href="#linear-gradient9"/>
+    <linearGradient id="linear-gradient14" x1="-165.3" y1="218.2" x2="-111.9" y2="218.2" xlink:href="#linear-gradient10"/>
+    <filter id="luminosity-noclip16" x="141.3" y="214.8" width="7.2" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-16" x="141.3" y="214.8" width="7.2" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st54">
+        <g>
+          <path class="st50" d="M142.2,255.7v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M142.2,247.3v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M142.2,264.1v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M147.6,255.7v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M147.6,247.3v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M147.6,264.1v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient14" cx="-9825.6" cy="254.8" fx="-9825.6" fy="254.8" r="3.1" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient15" cx="-9825.6" cy="254.7" fx="-9825.6" fy="254.7" r="3.1" gradientTransform="translate(-9682.4915 .9136) scale(-1 .9832)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient16" cx="-204" cy="237.6" fx="-204" fy="237.6" r="3.1" gradientTransform="translate(351 .9) scale(1 1)" xlink:href="#radial-gradient"/>
+    <filter id="luminosity-noclip17" x="141.3" y="143.7" width="7.2" height="73.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-color="#fff" result="bg"/>
+      <feBlend in="SourceGraphic" in2="bg"/>
+    </filter>
+    <mask id="mask-17" x="141.3" y="143.7" width="7.2" height="73.2" maskUnits="userSpaceOnUse">
+      <g class="st100">
+        <g>
+          <path class="st50" d="M142.2,184.6v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M142.2,176.2v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M142.2,193v-5.2c0-.3.3-.5.5-.3l.9.5c.2.1.4.4.4.6v5.2c0,.3-.3.5-.5.3l-.9-.5c-.2-.1-.4-.4-.4-.6Z"/>
+          <path class="st50" d="M147.6,184.6v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M147.6,176.2v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+          <path class="st50" d="M147.6,193v-5.2c0-.3-.3-.5-.5-.3l-.9.5c-.2.1-.4.4-.4.6v5.2c0,.3.3.5.5.3l.9-.5c.2-.1.4-.4.4-.6Z"/>
+        </g>
+      </g>
+    </mask>
+    <radialGradient id="radial-gradient17" cx="-9825.6" cy="183.7" fx="-9825.6" fy="183.7" r="3.1" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient18" cx="-9825.6" cy="182.4" fx="-9825.6" fy="182.4" r="3.1" gradientTransform="translate(-9682.4915 .9136) scale(-1 .9832)" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient19" cx="-204" cy="165.3" fx="-204" fy="165.3" r="3.1" gradientTransform="translate(351 .9) scale(1 1)" xlink:href="#radial-gradient"/>
+  </defs>
+  <g class="st68">
+    <g id="Layer_1">
+      <g>
+        <g>
+          <g>
+            <g>
+              <polygon class="st24" points="134 285.9 144.9 292.2 155.8 285.9 144.9 279.6 134 285.9"/>
+              <polygon class="st42" points="155.8 285.9 155.8 286.5 144.9 292.8 144.9 292.2 155.8 285.9"/>
+              <polygon class="st110" points="144.9 292.8 144.9 292.2 134 285.9 134 286.5 144.9 292.8"/>
+            </g>
+            <g>
+              <polygon class="st24" points="181.1 258.7 192 265 202.8 258.7 192 252.4 181.1 258.7"/>
+              <polygon class="st42" points="202.8 258.7 202.8 259.3 192 265.6 192 265 202.8 258.7"/>
+              <polygon class="st110" points="192 265.6 192 265 181.1 258.7 181.1 259.3 192 265.6"/>
+            </g>
+            <g>
+              <polygon class="st24" points="44.4 234.1 55.3 240.4 66.2 234.1 55.3 227.9 44.4 234.1"/>
+              <polygon class="st42" points="66.2 234.1 66.2 234.7 55.3 241 55.3 240.4 66.2 234.1"/>
+              <polygon class="st110" points="55.3 241 55.3 240.4 44.4 234.1 44.4 234.7 55.3 241"/>
+            </g>
+          </g>
+          <g class="st52">
+            <polygon class="st110" points="195.6 237.8 192 239.9 192 185.5 195.6 187.6 195.6 237.8"/>
+          </g>
+          <g class="st37">
+            <g>
+              <polygon class="st110" points="106 211.1 102.4 209 102.4 138 106 140 106 211.1"/>
+              <polygon class="st88" points="98.8 211.1 102.4 209 102.4 138 98.8 140 98.8 211.1"/>
+            </g>
+          </g>
+          <g class="st62">
+            <polygon class="st88" points="55.3 215.3 51.7 213.2 51.7 163 55.3 161 55.3 215.3"/>
+          </g>
+          <polygon class="st110" points="194.5 223 183.6 216.7 183.6 221.9 194.5 228.2 194.5 223"/>
+          <polygon class="st108" points="51.7 202.9 51.7 196.5 144.9 250.4 144.9 256.8 51.7 202.9"/>
+          <polygon class="st24" points="51.7 196.5 102.4 167.2 195.6 221.1 144.9 250.4 51.7 196.5"/>
+          <polygon class="st45" points="102.4 167.2 51.7 196.5 144.9 250.4 195.6 221.1 102.4 167.2"/>
+          <polygon class="st53" points="144.9 250.4 144.9 256.8 146 256.1 146 251 194.5 223 194.5 228.2 195.6 227.5 195.6 221.1 144.9 250.4"/>
+          <polygon class="st1" points="105.1 152 102.4 150.5 51.7 179.8 54.4 181.3 105.1 152"/>
+          <g>
+            <g class="st111">
+              <polygon class="st110" points="55.3 236.2 51.7 234.1 51.7 163 55.3 165.1 55.3 236.2"/>
+            </g>
+            <g>
+              <g>
+                <path class="st7" d="M50.7,201.8c0,1.7,1.2,3.7,2.7,4.6,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.6-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="54.1 204.4 54.8 203.5 54.1 201.9 52.9 201.1 52.2 202 52.9 203.6 54.1 204.4"/>
+                <polygon class="st110" points="53.5 204.8 54.1 203.9 53.5 202.2 52.2 201.5 51.6 202.4 52.2 204 53.5 204.8"/>
+                <polygon class="st81" points="53.5 204.8 54.1 204.4 54.8 203.5 54.1 203.9 53.5 204.8 53.5 204.8"/>
+                <polygon class="st110" points="54.1 203.9 53.5 202.2 54.1 201.9 54.8 203.5 54.1 203.9"/>
+                <polygon class="st74" points="54.1 201.9 52.9 201.1 52.2 201.5 53.5 202.2 54.1 201.9"/>
+              </g>
+              <g>
+                <path class="st18" d="M50.7,198.3c0,1.7,1.2,3.7,2.7,4.5,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.5-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="54.1 200.9 54.8 200 54.1 198.4 52.9 197.7 52.2 198.6 52.9 200.2 54.1 200.9"/>
+                <polygon class="st110" points="53.5 201.3 54.1 200.4 53.5 198.8 52.2 198.1 51.6 199 52.2 200.6 53.5 201.3"/>
+                <polygon class="st81" points="53.5 201.3 54.1 200.9 54.8 200 54.1 200.4 53.5 201.3 53.5 201.3"/>
+                <polygon class="st110" points="54.1 200.4 53.5 198.8 54.1 198.4 54.8 200 54.1 200.4"/>
+                <polygon class="st74" points="54.1 198.4 52.9 197.7 52.2 198.1 53.5 198.8 54.1 198.4"/>
+              </g>
+            </g>
+          </g>
+          <g>
+            <g class="st105">
+              <polygon class="st88" points="192 260.8 192 189.7 195.6 187.6 195.6 258.7 192 260.8"/>
+            </g>
+            <g>
+              <path class="st5" d="M196.5,205.9c0,1.7-1.2,3.7-2.7,4.5-1.5.8-2.7.2-2.7-1.5,0-1.7,1.2-3.7,2.7-4.5,1.5-.8,2.7-.2,2.7,1.5Z"/>
+              <polygon class="st66" points="193.1 208.5 192.5 207.6 193.1 206 194.4 205.3 195 206.2 194.4 207.8 193.1 208.5"/>
+              <polygon class="st88" points="193.8 208.9 193.2 208 193.8 206.4 195.1 205.7 195.7 206.6 195.1 208.2 193.8 208.9"/>
+              <polygon class="st81" points="193.8 208.9 193.1 208.5 192.5 207.6 193.2 208 193.8 208.9 193.8 208.9"/>
+              <polygon class="st75" points="193.2 208 193.8 206.4 193.1 206 192.5 207.6 193.2 208"/>
+              <polygon class="st34" points="193.1 206 194.4 205.3 195.1 205.7 193.8 206.4 193.1 206"/>
+            </g>
+          </g>
+          <g class="st29">
+            <polygon class="st110" points="195.6 166.7 192 168.8 192 114.5 195.6 116.5 195.6 166.7"/>
+          </g>
+          <g class="st41">
+            <g>
+              <polygon class="st110" points="106 140 102.4 138 102.4 66.9 106 69 106 140"/>
+              <polygon class="st88" points="98.8 140 102.4 138 102.4 66.9 98.8 69 98.8 140"/>
+            </g>
+          </g>
+          <g>
+            <polygon class="st110" points="194.5 152 183.6 145.6 183.6 150.8 194.5 157.1 194.5 152"/>
+            <polygon class="st92" points="51.7 131.9 51.7 125.4 144.9 179.3 144.9 185.7 51.7 131.9"/>
+            <polygon class="st24" points="51.7 125.4 102.4 96.1 195.6 150 144.9 179.3 51.7 125.4"/>
+            <polygon class="st79" points="144.9 179.3 144.9 185.7 146 185.1 146 179.9 194.5 152 194.5 157.1 195.6 156.4 195.6 150 144.9 179.3"/>
+          </g>
+          <g class="st47">
+            <polygon class="st88" points="55.3 144.2 51.7 142.1 51.7 92 55.3 89.9 55.3 144.2"/>
+          </g>
+          <g class="st80">
+            <g class="st109">
+              <ellipse class="st3" cx="144.9" cy="179.3" rx="37.9" ry="23.1"/>
+              <ellipse class="st22" cx="102.4" cy="96.1" rx="37.9" ry="23.1"/>
+            </g>
+          </g>
+          <polygon class="st87" points="105.1 81 102.4 79.4 51.7 108.7 54.4 110.2 105.1 81"/>
+          <g>
+            <g class="st61">
+              <polygon class="st110" points="55.3 165.1 51.7 163 51.7 92 55.3 94 55.3 165.1"/>
+            </g>
+            <g>
+              <g>
+                <path class="st13" d="M50.7,130.7c0,1.7,1.2,3.7,2.7,4.6,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.6-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="54.1 133.3 54.8 132.4 54.1 130.8 52.9 130 52.2 130.9 52.9 132.6 54.1 133.3"/>
+                <polygon class="st110" points="53.5 133.7 54.1 132.8 53.5 131.2 52.2 130.4 51.6 131.3 52.2 132.9 53.5 133.7"/>
+                <polygon class="st81" points="53.5 133.7 54.1 133.3 54.8 132.4 54.1 132.8 53.5 133.7 53.5 133.7"/>
+                <polygon class="st110" points="54.1 132.8 53.5 131.2 54.1 130.8 54.8 132.4 54.1 132.8"/>
+                <polygon class="st74" points="54.1 130.8 52.9 130 52.2 130.4 53.5 131.2 54.1 130.8"/>
+              </g>
+              <g>
+                <path class="st19" d="M50.7,127.3c0,1.7,1.2,3.7,2.7,4.5,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.5-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="54.1 129.8 54.8 128.9 54.1 127.3 52.9 126.6 52.2 127.5 52.9 129.1 54.1 129.8"/>
+                <polygon class="st110" points="53.5 130.2 54.1 129.3 53.5 127.7 52.2 127 51.6 127.9 52.2 129.5 53.5 130.2"/>
+                <polygon class="st81" points="53.5 130.2 54.1 129.8 54.8 128.9 54.1 129.3 53.5 130.2 53.5 130.2"/>
+                <polygon class="st110" points="54.1 129.3 53.5 127.7 54.1 127.3 54.8 128.9 54.1 129.3"/>
+                <polygon class="st74" points="54.1 127.3 52.9 126.6 52.2 127 53.5 127.7 54.1 127.3"/>
+              </g>
+            </g>
+          </g>
+          <g>
+            <g class="st63">
+              <polygon class="st88" points="192 189.7 192 118.6 195.6 116.5 195.6 187.6 192 189.7"/>
+            </g>
+            <g>
+              <path class="st10" d="M196.5,134.8c0,1.7-1.2,3.7-2.7,4.5-1.5.8-2.7.2-2.7-1.5,0-1.7,1.2-3.7,2.7-4.5,1.5-.8,2.7-.2,2.7,1.5Z"/>
+              <polygon class="st66" points="193.1 137.4 192.5 136.5 193.1 134.9 194.4 134.2 195 135.1 194.4 136.7 193.1 137.4"/>
+              <polygon class="st88" points="193.8 137.8 193.2 136.9 193.8 135.3 195.1 134.6 195.7 135.5 195.1 137.1 193.8 137.8"/>
+              <polygon class="st81" points="193.8 137.8 193.1 137.4 192.5 136.5 193.2 136.9 193.8 137.8 193.8 137.8"/>
+              <polygon class="st75" points="193.2 136.9 193.8 135.3 193.1 134.9 192.5 136.5 193.2 136.9"/>
+              <polygon class="st34" points="193.1 134.9 194.4 134.2 195.1 134.6 193.8 135.3 193.1 134.9"/>
+            </g>
+          </g>
+          <g class="st40">
+            <polygon class="st110" points="195.6 115.9 192 118 192 77.2 195.6 79.3 195.6 115.9"/>
+          </g>
+          <g class="st95">
+            <g>
+              <polygon class="st110" points="106 89.2 102.4 87.1 102.4 25.1 106 27.2 106 89.2"/>
+              <polygon class="st88" points="98.8 89.2 102.4 87.1 102.4 25.1 98.8 27.2 98.8 89.2"/>
+            </g>
+          </g>
+          <g class="st97">
+            <polygon class="st88" points="55.3 93.4 51.7 91.3 51.7 54.7 55.3 52.6 55.3 93.4"/>
+          </g>
+          <polygon class="st110" points="194.5 101.1 183.6 94.7 183.6 100 194.5 106.2 194.5 101.1"/>
+          <polygon class="st101" points="144.9 128.4 144.9 134.9 146 134.2 146 129.1 194.5 101.1 194.5 106.2 195.6 105.6 195.6 99.2 144.9 128.4"/>
+          <polygon class="st45" points="102.4 45.3 51.7 74.6 144.9 128.4 195.6 99.2 102.4 45.3"/>
+          <polygon class="st77" points="105.1 30.1 102.4 28.5 51.7 57.8 54.4 59.4 105.1 30.1"/>
+          <g>
+            <g class="st32">
+              <polygon class="st110" points="55.3 114.3 51.7 112.2 51.7 54.7 55.3 56.8 55.3 114.3"/>
+            </g>
+            <g>
+              <g>
+                <path class="st14" d="M50.7,79.8c0,1.7,1.2,3.7,2.7,4.6,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.6-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="54.1 82.4 54.8 81.5 54.1 79.9 52.9 79.2 52.2 80.1 52.9 81.7 54.1 82.4"/>
+                <polygon class="st110" points="53.5 82.8 54.1 81.9 53.5 80.3 52.2 79.6 51.6 80.5 52.2 82.1 53.5 82.8"/>
+                <polygon class="st81" points="53.5 82.8 54.1 82.4 54.8 81.5 54.1 81.9 53.5 82.8 53.5 82.8"/>
+                <polygon class="st110" points="54.1 81.9 53.5 80.3 54.1 79.9 54.8 81.5 54.1 81.9"/>
+                <polygon class="st74" points="54.1 79.9 52.9 79.2 52.2 79.6 53.5 80.3 54.1 79.9"/>
+              </g>
+              <g>
+                <path class="st11" d="M50.7,76.4c0,1.7,1.2,3.7,2.7,4.5,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.5-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="54.1 79 54.8 78.1 54.1 76.5 52.9 75.8 52.2 76.7 52.9 78.3 54.1 79"/>
+                <polygon class="st110" points="53.5 79.4 54.1 78.5 53.5 76.9 52.2 76.2 51.6 77 52.2 78.6 53.5 79.4"/>
+                <polygon class="st81" points="53.5 79.4 54.1 79 54.8 78.1 54.1 78.5 53.5 79.4 53.5 79.4"/>
+                <polygon class="st110" points="54.1 78.5 53.5 76.9 54.1 76.5 54.8 78.1 54.1 78.5"/>
+                <polygon class="st74" points="54.1 76.5 52.9 75.8 52.2 76.2 53.5 76.9 54.1 76.5"/>
+              </g>
+            </g>
+          </g>
+          <g>
+            <polygon class="st104" points="135.5 157.2 169.7 127.5 116.3 93.7 82.1 123.3 135.5 157.2"/>
+            <polygon class="st94" points="169.7 127.5 170.2 130 136 159.7 135.5 157.2 169.7 127.5"/>
+            <polygon class="st78" points="82.1 123.3 82.6 125.8 136 159.7 135.5 157.2 82.1 123.3"/>
+            <path class="st67" d="M96.5,104.5c1.6-1.4,3.6-1.5,4.8-.3h0s74,46.9,74,46.9l-5.9,8.8-73-46.3c-.3-.1-.6-.3-.9-.6h0s0,0,0,0c-.3-.3-.6-.7-.8-1.1-1-2.3-.2-5.5,1.9-7.3Z"/>
+            <path class="st48" d="M168.6,158.7c1,2.3,3.5,2.6,5.6.8,2.1-1.8,2.9-5.1,1.9-7.3-1-2.3-3.5-2.6-5.6-.8-2.1,1.8-2.9,5.1-1.9,7.3Z"/>
+          </g>
+          <polygon class="st58" points="51.7 81 51.7 74.6 144.9 128.4 144.9 134.9 51.7 81"/>
+          <polygon class="st24" points="51.7 74.6 102.4 45.3 195.6 99.2 144.9 128.4 51.7 74.6"/>
+          <g>
+            <polygon class="st55" points="144.9 165.6 195.6 136.3 195.6 133.3 144.9 162.5 144.9 165.6"/>
+            <polygon class="st36" points="195.6 133.3 192.9 131.7 142.2 161 144.9 162.5 195.6 133.3"/>
+          </g>
+          <g>
+            <polygon class="st104" points="135.2 109.2 170.8 81.1 119 44.8 83.4 72.8 135.2 109.2"/>
+            <polygon class="st94" points="170.8 81.1 171.2 83.7 135.6 111.7 135.2 109.2 170.8 81.1"/>
+            <polygon class="st78" points="83.4 72.8 83.8 75.3 135.6 111.7 135.2 109.2 83.4 72.8"/>
+            <path class="st67" d="M98.7,54.7c1.7-1.3,3.6-1.3,4.8,0h0s71.7,50.3,71.7,50.3l-6.3,8.5-70.8-49.7c-.3-.1-.6-.4-.9-.6h0c0,0,0,0,0,0-.3-.3-.6-.7-.7-1.1-.9-2.3,0-5.5,2.2-7.2Z"/>
+            <path class="st48" d="M168.2,112.3c.9,2.3,3.4,2.8,5.5,1.1,2.1-1.7,3.2-4.9,2.2-7.2-.9-2.3-3.4-2.8-5.5-1.1-2.1,1.7-3.2,4.9-2.2,7.2Z"/>
+          </g>
+          <g>
+            <g>
+              <polygon class="st59" points="144.9 114.7 195.6 85.5 195.6 82.4 144.9 111.7 144.9 114.7"/>
+              <polygon class="st72" points="195.6 82.4 192.9 80.9 142.2 110.1 144.9 111.7 195.6 82.4"/>
+            </g>
+            <g>
+              <g class="st107">
+                <g>
+                  <polygon class="st88" points="144.9 166.1 144.9 108.6 148.5 106.5 148.5 164 144.9 166.1"/>
+                  <polygon class="st110" points="144.9 166.1 141.3 164 141.3 106.5 144.9 108.6 144.9 166.1"/>
+                </g>
+              </g>
+              <g>
+                <g>
+                  <path class="st6" d="M140.4,131.3c0,1.7,1.2,3.7,2.7,4.6,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.6-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                  <polygon class="st66" points="143.8 133.9 144.5 133 143.8 131.4 142.6 130.7 141.9 131.6 142.6 133.2 143.8 133.9"/>
+                  <polygon class="st110" points="143.2 134.3 143.8 133.4 143.2 131.8 141.9 131.1 141.3 132 141.9 133.6 143.2 134.3"/>
+                  <polygon class="st81" points="143.2 134.3 143.8 133.9 144.5 133 143.8 133.4 143.2 134.3 143.2 134.3"/>
+                  <polygon class="st110" points="143.8 133.4 143.2 131.8 143.8 131.4 144.5 133 143.8 133.4"/>
+                  <polygon class="st74" points="143.8 131.4 142.6 130.7 141.9 131.1 143.2 131.8 143.8 131.4"/>
+                </g>
+                <g>
+                  <path class="st15" d="M140.4,127.9c0,1.7,1.2,3.7,2.7,4.5,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.5-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                  <polygon class="st66" points="143.8 130.5 144.5 129.6 143.8 128 142.6 127.3 141.9 128.2 142.6 129.7 143.8 130.5"/>
+                  <polygon class="st110" points="143.2 130.9 143.8 130 143.2 128.4 141.9 127.7 141.3 128.5 141.9 130.1 143.2 130.9"/>
+                  <polygon class="st81" points="143.2 130.9 143.8 130.5 144.5 129.6 143.8 130 143.2 130.9 143.2 130.9"/>
+                  <polygon class="st110" points="143.8 130 143.2 128.4 143.8 128 144.5 129.6 143.8 130"/>
+                  <polygon class="st74" points="143.8 128 142.6 127.3 141.9 127.7 143.2 128.4 143.8 128"/>
+                </g>
+              </g>
+              <g>
+                <path class="st8" d="M149.6,111.1c0,1.7-1.2,3.7-2.7,4.5-1.5.8-2.7.2-2.7-1.5,0-1.7,1.2-3.7,2.7-4.5,1.5-.8,2.7-.2,2.7,1.5Z"/>
+                <polygon class="st66" points="146.2 113.7 145.5 112.8 146.2 111.2 147.4 110.5 148.1 111.4 147.4 113 146.2 113.7"/>
+                <polygon class="st88" points="146.9 114.1 146.2 113.2 146.9 111.6 148.1 110.9 148.8 111.8 148.1 113.4 146.9 114.1"/>
+                <polygon class="st81" points="146.9 114.1 146.2 113.7 145.5 112.8 146.2 113.2 146.9 114.1 146.9 114.1"/>
+                <polygon class="st75" points="146.2 113.2 146.9 111.6 146.2 111.2 145.5 112.8 146.2 113.2"/>
+                <polygon class="st34" points="146.2 111.2 147.4 110.5 148.1 110.9 146.9 111.6 146.2 111.2"/>
+              </g>
+            </g>
+            <g>
+              <g class="st27">
+                <polygon class="st88" points="192 138.9 192 81.4 195.6 79.3 195.6 136.8 192 138.9"/>
+              </g>
+              <g>
+                <path class="st12" d="M196.5,84c0,1.7-1.2,3.7-2.7,4.5-1.5.8-2.7.2-2.7-1.5,0-1.7,1.2-3.7,2.7-4.5,1.5-.8,2.7-.2,2.7,1.5Z"/>
+                <polygon class="st66" points="193.1 86.6 192.5 85.7 193.1 84.1 194.4 83.4 195 84.2 194.4 85.8 193.1 86.6"/>
+                <polygon class="st88" points="193.8 86.9 193.2 86.1 193.8 84.5 195.1 83.8 195.7 84.6 195.1 86.2 193.8 86.9"/>
+                <polygon class="st81" points="193.8 86.9 193.1 86.6 192.5 85.7 193.2 86.1 193.8 86.9 193.8 86.9"/>
+                <polygon class="st75" points="193.2 86.1 193.8 84.5 193.1 84.1 192.5 85.7 193.2 86.1"/>
+                <polygon class="st34" points="193.1 84.1 194.4 83.4 195.1 83.8 193.8 84.5 193.1 84.1"/>
+              </g>
+            </g>
+          </g>
+          <g>
+            <polygon class="st93" points="167 214 168 221.3 149.8 235.5 148.8 228.2 167 214"/>
+            <polygon class="st93" points="122.6 209.5 123.6 216.7 149.8 235.5 148.8 228.2 122.6 209.5"/>
+            <polygon class="st93" points="140.9 195.5 141.9 202.8 123.6 216.9 122.6 209.6 140.9 195.5"/>
+            <polygon class="st93" points="140.9 195.5 141.8 202.7 168 221.4 167.1 214.2 140.9 195.5"/>
+            <g>
+              <polygon class="st73" points="148.1 225.2 159.2 216.6 143.3 205.2 132.1 213.8 148.1 225.2"/>
+              <polygon class="st25" points="150.8 217.3 154.1 214.7 149.3 211.2 146 213.8 150.8 217.3"/>
+              <polygon class="st25" points="147.8 210.5 148.6 209.9 147.4 209.1 146.6 209.7 147.8 210.5"/>
+              <polygon class="st25" points="146.5 211.5 147.3 210.9 146.1 210.1 145.3 210.7 146.5 211.5"/>
+              <polygon class="st25" points="145.2 212.5 146 211.9 144.8 211.1 144 211.7 145.2 212.5"/>
+              <polygon class="st25" points="143.9 213.5 144.7 212.9 143.5 212.1 142.7 212.7 143.9 213.5"/>
+              <polygon class="st25" points="142.6 214.5 143.4 213.9 142.2 213.1 141.4 213.7 142.6 214.5"/>
+              <polygon class="st25" points="141.3 215.6 142.1 214.9 140.9 214.1 140.1 214.7 141.3 215.6"/>
+              <polygon class="st25" points="145.7 208.9 146.5 208.3 145.3 207.5 144.5 208.1 145.7 208.9"/>
+              <polygon class="st25" points="144.4 209.9 145.2 209.3 144 208.5 143.2 209.1 144.4 209.9"/>
+              <polygon class="st25" points="143.1 210.9 143.9 210.3 142.7 209.5 141.9 210.1 143.1 210.9"/>
+              <polygon class="st25" points="141.8 211.9 142.6 211.3 141.4 210.5 140.6 211.1 141.8 211.9"/>
+              <polygon class="st25" points="140.5 212.9 141.3 212.3 140.1 211.5 139.3 212.1 140.5 212.9"/>
+              <polygon class="st25" points="139.2 214 140 213.3 138.8 212.5 138 213.1 139.2 214"/>
+            </g>
+          </g>
+          <g>
+            <polygon class="st106" points="144.9 236.7 195.6 207.4 195.6 204.4 144.9 233.6 144.9 236.7"/>
+            <polygon class="st86" points="195.6 204.4 192.9 202.8 142.2 232.1 144.9 233.6 195.6 204.4"/>
+          </g>
+          <g>
+            <g class="st83">
+              <g>
+                <polygon class="st88" points="144.9 288 144.9 216.9 148.5 214.8 148.5 285.9 144.9 288"/>
+                <polygon class="st110" points="144.9 288 141.3 285.9 141.3 214.8 144.9 216.9 144.9 288"/>
+              </g>
+            </g>
+            <g>
+              <g>
+                <g>
+                  <path class="st4" d="M140.4,253.2c0,1.7,1.2,3.7,2.7,4.6,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.6-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                  <polygon class="st66" points="143.8 255.9 144.5 255 143.8 253.3 142.6 252.6 141.9 253.5 142.6 255.1 143.8 255.9"/>
+                  <polygon class="st110" points="143.2 256.3 143.8 255.4 143.2 253.7 141.9 253 141.3 253.9 141.9 255.5 143.2 256.3"/>
+                  <polygon class="st81" points="143.2 256.3 143.8 255.9 144.5 255 143.8 255.4 143.2 256.3 143.2 256.3"/>
+                  <polygon class="st110" points="143.8 255.4 143.2 253.7 143.8 253.3 144.5 255 143.8 255.4"/>
+                  <polygon class="st74" points="143.8 253.3 142.6 252.6 141.9 253 143.2 253.7 143.8 253.3"/>
+                </g>
+                <g>
+                  <path class="st20" d="M140.4,249.8c0,1.7,1.2,3.7,2.7,4.5,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.5-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                  <polygon class="st66" points="143.8 252.4 144.5 251.5 143.8 249.9 142.6 249.2 141.9 250.1 142.6 251.7 143.8 252.4"/>
+                  <polygon class="st110" points="143.2 252.8 143.8 251.9 143.2 250.3 141.9 249.6 141.3 250.5 141.9 252.1 143.2 252.8"/>
+                  <polygon class="st81" points="143.2 252.8 143.8 252.4 144.5 251.5 143.8 251.9 143.2 252.8 143.2 252.8"/>
+                  <polygon class="st110" points="143.8 251.9 143.2 250.3 143.8 249.9 144.5 251.5 143.8 251.9"/>
+                  <polygon class="st74" points="143.8 249.9 142.6 249.2 141.9 249.6 143.2 250.3 143.8 249.9"/>
+                </g>
+              </g>
+              <g>
+                <path class="st17" d="M149.6,233.1c0,1.7-1.2,3.7-2.7,4.5-1.5.8-2.7.2-2.7-1.5,0-1.7,1.2-3.7,2.7-4.5,1.5-.8,2.7-.2,2.7,1.5Z"/>
+                <polygon class="st66" points="146.2 235.6 145.5 234.7 146.2 233.2 147.4 232.4 148.1 233.3 147.4 234.9 146.2 235.6"/>
+                <polygon class="st88" points="146.9 236 146.2 235.1 146.9 233.5 148.1 232.8 148.8 233.7 148.1 235.3 146.9 236"/>
+                <polygon class="st81" points="146.9 236 146.2 235.6 145.5 234.7 146.2 235.1 146.9 236 146.9 236"/>
+                <polygon class="st75" points="146.2 235.1 146.9 233.5 146.2 233.2 145.5 234.7 146.2 235.1"/>
+                <polygon class="st34" points="146.2 233.2 147.4 232.4 148.1 232.8 146.9 233.5 146.2 233.2"/>
+              </g>
+            </g>
+          </g>
+          <g>
+            <g class="st51">
+              <g>
+                <polygon class="st88" points="144.9 216.9 144.9 145.8 148.5 143.7 148.5 214.8 144.9 216.9"/>
+                <polygon class="st110" points="144.9 216.9 141.3 214.8 141.3 143.7 144.9 145.8 144.9 216.9"/>
+              </g>
+            </g>
+            <g>
+              <g>
+                <path class="st21" d="M140.4,182.2c0,1.7,1.2,3.7,2.7,4.6,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.6-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="143.8 184.8 144.5 183.9 143.8 182.3 142.6 181.5 141.9 182.4 142.6 184 143.8 184.8"/>
+                <polygon class="st110" points="143.2 185.2 143.8 184.3 143.2 182.6 141.9 181.9 141.3 182.8 141.9 184.4 143.2 185.2"/>
+                <polygon class="st81" points="143.2 185.2 143.8 184.8 144.5 183.9 143.8 184.3 143.2 185.2 143.2 185.2"/>
+                <polygon class="st110" points="143.8 184.3 143.2 182.6 143.8 182.3 144.5 183.9 143.8 184.3"/>
+                <polygon class="st74" points="143.8 182.3 142.6 181.5 141.9 181.9 143.2 182.6 143.8 182.3"/>
+              </g>
+              <g>
+                <path class="st9" d="M140.4,178.7c0,1.7,1.2,3.7,2.7,4.5,1.5.8,2.7.2,2.7-1.5,0-1.7-1.2-3.7-2.7-4.5-1.5-.8-2.7-.2-2.7,1.5Z"/>
+                <polygon class="st66" points="143.8 181.3 144.5 180.4 143.8 178.8 142.6 178.1 141.9 179 142.6 180.6 143.8 181.3"/>
+                <polygon class="st110" points="143.2 181.7 143.8 180.8 143.2 179.2 141.9 178.5 141.3 179.4 141.9 181 143.2 181.7"/>
+                <polygon class="st81" points="143.2 181.7 143.8 181.3 144.5 180.4 143.8 180.8 143.2 181.7 143.2 181.7"/>
+                <polygon class="st110" points="143.8 180.8 143.2 179.2 143.8 178.8 144.5 180.4 143.8 180.8"/>
+                <polygon class="st74" points="143.8 178.8 142.6 178.1 141.9 178.5 143.2 179.2 143.8 178.8"/>
+              </g>
+            </g>
+            <g>
+              <path class="st2" d="M149.6,162c0,1.7-1.2,3.7-2.7,4.5-1.5.8-2.7.2-2.7-1.5,0-1.7,1.2-3.7,2.7-4.5,1.5-.8,2.7-.2,2.7,1.5Z"/>
+              <polygon class="st66" points="146.2 164.5 145.5 163.7 146.2 162.1 147.4 161.3 148.1 162.2 147.4 163.8 146.2 164.5"/>
+              <polygon class="st88" points="146.9 164.9 146.2 164 146.9 162.4 148.1 161.7 148.8 162.6 148.1 164.2 146.9 164.9"/>
+              <polygon class="st81" points="146.9 164.9 146.2 164.5 145.5 163.7 146.2 164 146.9 164.9 146.9 164.9"/>
+              <polygon class="st75" points="146.2 164 146.9 162.4 146.2 162.1 145.5 163.7 146.2 164"/>
+              <polygon class="st34" points="146.2 162.1 147.4 161.3 148.1 161.7 146.9 162.4 146.2 162.1"/>
+            </g>
+          </g>
+          <g>
+            <path class="st0" d="M121.8,202.9c0,0,0-.2,0-.3,0-.2-.2-.3-.4-.5l-28.8-16.6c-.6-.3-1.5-.3-2.1,0l-19.7,11.5c-.3.2-.4.4-.4.6v.6c0,.2.1.4.4.6l28.8,16.6c.6.3,1.5.3,2.1,0l19.7-11.5c.2-.1.4-.3.4-.5,0,0,0-.2,0-.3v-.3Z"/>
+            <path class="st23" d="M92.2,185.4l28.8,16.6c.6.3,1.1,0,1.1-.6v-22.9c0-.7-.5-1.5-1.1-1.8l-28.8-16.6c-.6-.3-1.1,0-1.1.6v22.9c0,.7.5,1.5,1.1,1.8Z"/>
+            <path class="st25" d="M92.2,185.2c-.5-.3-.9-1-.9-1.6v-22.9c0-.6.3-.8.8-.5l28.8,16.6c.5.3.9,1,.9,1.6v22.9c0,.6-.3.8-.8.5l-28.8-16.6Z"/>
+            <path class="st23" d="M70.8,198.2l28.8,16.6c.6.3,1.5.3,2.1,0l19.7-11.5c.6-.3.6-.9,0-1.2l-28.8-16.6c-.6-.3-1.5-.3-2.1,0l-19.7,11.5c-.6.3-.6.9,0,1.2Z"/>
+            <path class="st39" d="M106.8,209.7l-27.2-15.7c-.7-.4-.6-1.1.2-1.6l9.4-5.4c.8-.5,2.1-.5,2.8-.1l27.2,15.7c.7.4.6,1.1-.2,1.6l-9.4,5.4c-.8.5-2.1.5-2.8.1Z"/>
+            <g>
+              <path class="st69" d="M88.1,188.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M90,189.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M92,190.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M93.9,192l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M95.9,193.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M97.8,194.2l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M99.8,195.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M101.7,196.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M103.7,197.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M105.7,198.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M107.6,199.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M109.6,201l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M90,187.5l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M92.1,188.6l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M94.1,189.8l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M96.1,191l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.1,192.2l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.2,193.3l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.2,194.5l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.2,195.7l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.3,196.8l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M108.3,198l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M110.3,199.2l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M112.4,200.4l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M114.4,201.5l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M116.4,202.7l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M111.5,202.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M113.5,203.3l1.3-.8c0,0,.2,0,.3,0l2.5,1.4c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-2.5-1.4c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M86.1,189.7l1.3-.8c0,0,.2,0,.3,0l2.5,1.4c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-2.5-1.4c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M84.1,190.9l1.3-.8c0,0,.2,0,.3,0l2.7,1.6c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-2.7-1.6c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M108.9,205.2l1.3-.8c0,0,.2,0,.3,0l3.1,1.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-3.1-1.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M89.1,191.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M91.1,192.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M93,193.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M95,194.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M96.9,196l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.9,197.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.8,198.3l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.8,199.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.7,200.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.7,201.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M108.6,202.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M87.4,192.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M89.4,193.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M91.3,195l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M93.3,196.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M80.2,193.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M82.2,194.3l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M84.1,195.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M86.1,196.5l1.3-.8c0,0,.2,0,.3,0l1.8,1c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.8-1c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.8,205l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.8,206.2l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.7,207.3l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M105.6,206.7l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.6,208.4l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.4,203.7l1.3-.8c0,0,.2,0,.3,0l1.8,1c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.8-1c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M95.2,197.3l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M97.2,198.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M99.1,199.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M101.1,200.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M103,201.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M105,202.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.9,204l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M82.2,192l1.3-.8c0,0,.2,0,.3,0l3.9,2.3c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-3.9-2.3c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M88.5,197.9l1.3-.8c0,0,.2,0,.3,0l9.4,5.4c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-9.4-5.4c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.1,205.8l1.3-.8c0,0,.2,0,.3,0l3.9,2.3c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-3.9-2.3c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M86.6,194.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M88.6,195.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M90.5,196.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M92.5,198l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M94.4,199.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M96.4,200.2l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.4,201.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.3,202.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.3,203.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.2,204.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M110.6,203.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M112.5,205l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+            </g>
+            <path class="st39" d="M90.6,208.7l-9.2-5.3c-.4-.2-.4-.7.1-1l4.7-2.7c.5-.3,1.2-.3,1.7,0l9.2,5.3c.4.2.4.7-.1,1l-4.7,2.7c-.5.3-1.2.3-1.7,0Z"/>
+            <path class="st23" d="M70.8,198.2l28.8,16.6c.6.3,1.5.3,2.1,0l19.7-11.5c.6-.3.6-.9,0-1.2l-28.8-16.6c-.6-.3-1.5-.3-2.1,0l-19.7,11.5c-.6.3-.6.9,0,1.2Z"/>
+            <path class="st39" d="M106.8,209.7l-27.2-15.7c-.7-.4-.6-1.1.2-1.6l9.4-5.4c.8-.5,2.1-.5,2.8-.1l27.2,15.7c.7.4.6,1.1-.2,1.6l-9.4,5.4c-.8.5-2.1.5-2.8.1Z"/>
+            <g>
+              <path class="st69" d="M88.1,188.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M90,189.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M92,190.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M93.9,192l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M95.9,193.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M97.8,194.2l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M99.8,195.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M101.7,196.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M103.7,197.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M105.7,198.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M107.6,199.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M109.6,201l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M90,187.5l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M92.1,188.6l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M94.1,189.8l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M96.1,191l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.1,192.2l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.2,193.3l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.2,194.5l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.2,195.7l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.3,196.8l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M108.3,198l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M110.3,199.2l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M112.4,200.4l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M114.4,201.5l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M116.4,202.7l.7-.4c0,0,.2,0,.3,0l1.5.8c0,0,0,.1,0,.2l-.7.4c0,0-.2,0-.3,0l-1.5-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M111.5,202.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M113.5,203.3l1.3-.8c0,0,.2,0,.3,0l2.5,1.4c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-2.5-1.4c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M86.1,189.7l1.3-.8c0,0,.2,0,.3,0l2.5,1.4c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-2.5-1.4c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M84.1,190.9l1.3-.8c0,0,.2,0,.3,0l2.7,1.6c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-2.7-1.6c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M108.9,205.2l1.3-.8c0,0,.2,0,.3,0l3.1,1.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-3.1-1.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M89.1,191.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M91.1,192.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M93,193.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M95,194.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M96.9,196l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.9,197.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.8,198.3l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.8,199.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.7,200.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.7,201.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M108.6,202.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M87.4,192.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M89.4,193.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M91.3,195l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M93.3,196.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M80.2,193.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M82.2,194.3l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M84.1,195.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M86.1,196.5l1.3-.8c0,0,.2,0,.3,0l1.8,1c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.8-1c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.8,205l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.8,206.2l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.7,207.3l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M105.6,206.7l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.6,208.4l.5-.3c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-.5.3c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.4,203.7l1.3-.8c0,0,.2,0,.3,0l1.8,1c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.8-1c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M95.2,197.3l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M97.2,198.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M99.1,199.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M101.1,200.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M103,201.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M105,202.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.9,204l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M82.2,192l1.3-.8c0,0,.2,0,.3,0l3.9,2.3c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-3.9-2.3c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M88.5,197.9l1.3-.8c0,0,.2,0,.3,0l9.4,5.4c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-9.4-5.4c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M106.1,205.8l1.3-.8c0,0,.2,0,.3,0l3.9,2.3c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-3.9-2.3c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M86.6,194.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M88.6,195.7l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M90.5,196.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M92.5,198l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M94.4,199.1l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M96.4,200.2l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M98.4,201.4l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M100.3,202.5l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M102.3,203.6l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M104.2,204.8l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M110.6,203.9l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+              <path class="st69" d="M112.5,205l1.3-.8c0,0,.2,0,.3,0l1.4.8c0,0,0,.1,0,.2l-1.3.8c0,0-.2,0-.3,0l-1.4-.8c0,0,0-.1,0-.2Z"/>
+            </g>
+            <path class="st39" d="M90.6,208.7l-9.2-5.3c-.4-.2-.4-.7.1-1l4.7-2.7c.5-.3,1.2-.3,1.7,0l9.2,5.3c.4.2.4.7-.1,1l-4.7,2.7c-.5.3-1.2.3-1.7,0Z"/>
+          </g>
+        </g>
+        <path class="st43" d="M171.8,106.6c-1.2,9.1,6.6,16.9,8.7,25.8,2,8.2-.7,17.3,3,24.9.4.8.9,1.6,1,2.5.1,1.3-.5,2.5-1.1,3.6-6.9,13.6-9.6,29.4-7.5,44.6.6,4.7,1.7,9.7-.3,14-3,6.6-11.5,8.4-18.7,8.2"/>
+        <path class="st43" d="M172.8,154.6c1.8,16.3,3.7,32.8,2.1,49.2-.2,2.2-.5,4.6.2,6.7.7,2.1,2.7,4,4.9,3.8,1.1,4.4-.9,9.4-4.7,12-3.8,2.6-9.1,2.5-12.9-.1"/>
+        <path class="st43" d="M128.6,207.5c-3.8-.4-7.6-1.2-11.2-2.5"/>
+        <polygon class="st26" points="149 228.1 167.2 214 141 195.3 122.8 209.4 149 228.1"/>
+      </g>
+      <g>
+        <path class="st31" d="M25.2,280.6c11.4,6.6,29.9,6.5,41.4,0,11.5-6.6,11.5-17.3.1-23.9-11.4-6.6-29.9-6.5-41.4,0-11.5,6.6-11.5,17.3-.1,23.9Z"/>
+        <path class="st84" d="M40.7,257.1s1.2,0,1.5.8c.3.9.2,3.1.2,3.1l-4.6,4.8s-4.9,4.2-5.1,4.9c-.2.7-3.3,3-5.3,3.2-2,.2-4.9-1-5.1-1.4-.2-.4-.6-1.8-.6-1.9,0-.1.4-3.1.4-3.1,0,0,8.3-3.2,8.3-3.4,0-.1,10.3-6.9,10.3-6.9Z"/>
+        <path class="st84" d="M68.6,265l1.6,1s.5,3.7.5,3.8-1.6,4-4.4,4.8-10.3,2.1-11.8,2.6c-1.5.5-7.1,1.4-9.2.7-2.1-.7-2.4-2.8-2.4-2.8l-.5-2.7.5-.9s3.4-1.1,3.8-1.4c.4-.3,8-2.2,9-2.3,1-.2,12.9-2.9,12.9-2.9Z"/>
+        <path class="st30" d="M31.9,254.9s6-1,6.6-.5c.6.5,3.2,1.5,3.3,2.8,0,1.3-2.5,4.6-4.7,6.8-2.2,2.1-6.1,7.4-8.8,7.9-2.7.5-6-.7-6.3-2.3-.3-1.6.5-4.2.5-4.2l2.2-7.8,7.1-2.7Z"/>
+        <path class="st46" d="M23.7,264.7s2,.6,5,.8c.6,0,1.3-.1,1.9-.4,2.5-1.1,4.8-3.9,4.7-4.1-.2-.2.7-23.1,1.4-25,.7-1.9,4.1-15.7,4.1-18.8,0-1.9,1.1-8.4,1.6-14.3.3-3.8.4-7.3-.3-9.3-1.8-4.9-.6-7.7-.6-7.7,0,0-19-2-19.2.4-.3,2.4,1.2,36.4,1,37.7-.2,1.3-2.4,6.5-1.1,19.1,1.3,12.6,1.6,21.4,1.6,21.4Z"/>
+        <path class="st16" d="M30.6,265.1c2.5-1.1,4.8-3.9,4.7-4.1-.2-.2.7-23.1,1.4-25,.7-1.9,4.1-15.7,4.1-18.8,0-1.9,1.1-8.4,1.6-14.3-4.3-2.7-8.2-5-8.2-5,0,0,1.6,17,1.5,19.9-.1,2.9-3.7,14.9-3.6,15.4,0,.4-2.5,20.2-1.4,31.9Z"/>
+        <path class="st64" d="M24.6,117.7l-4.1-.2s-6,6.3-5.9,11.6c0,5.3,1.5,22.9,1.9,24.6.4,1.7,6.1,16.5,7.3,18.4,1.2,1.9,9.7-5.2,9.5-7.9-.2-2.7-8.7-46.4-8.7-46.4Z"/>
+        <path class="st16" d="M28.7,138.8c-5-2.3-9.9-4.1-9.9-4.1l.9,12.6,2.7,9.7s.7,3.8-.6,5.7l-1.3,2s0,0,0,0c0,0,0,0,0,0l3.2,7.3,8.4-12-3.5-21.3Z"/>
+        <path class="st30" d="M53.9,263.6h5.5s6.9-1.4,7.5-1.4c.6,0,2.6,1.5,2.7,3.6.2,2.1.2,5.4-5.9,7.4-6.2,2-12.8,2.8-13.9,3.1-1.1.3-4.7.1-5.9-.9-1.2-1.1-1.2-3.5-1.2-3.8,0-.3.9-3.4.9-3.4l5.9-3.9,4.5-.7Z"/>
+        <path class="st46" d="M39.7,209.8c.1.4,1.4,29.7,1.6,32.5.2,2.8,1.8,29,1.8,29,0,0,2,1,8-.2.6-.1,1.1-.3,1.6-.5,4.3-1.8,4-6.6,4-6.6,0,0,2.9-24.7,3.8-27.6.9-2.9,6.2-21.8,6-31.2-.2-9.4-.8-18.7-.8-18.7l-7.2-2.1-21.6-6.3s-6,5.4-6.5,12.2c-.5,6.7,5.7,12.2,5.7,12.2,0,0,3.7,6.9,3.8,7.3Z"/>
+        <path class="st16" d="M52.6,270.6c4.3-1.8,4-6.6,4-6.6,0,0,2.9-24.7,3.8-27.6.9-2.9,6.2-21.8,6-31.2-.2-9.4-.8-18.7-.8-18.7l-7.2-2.1c.3,6,1.2,27.4,1.5,32.6.3,6-4.9,31.9-4.9,31.9,0,0-3.1,12.6-2.3,21.7Z"/>
+        <path class="st65" d="M52.4,79.4s2.5,1.9,3,3.4c.5,1.5,2.1,6,2.2,6.5.1.5.3,3.3.3,3.3,0,0,.8,1.4,1,2,.2.6-.7,2.3-.7,2.3,0,0,0,7.3-.2,8.1-.1.8-5.8,2.7-5.8,2.7l-1.6,4.1s-11.8-.8-12.7-1.1-1.7-1.5-1.7-1.5c0,0-.6-6-.5-6.7,0-.7-1.5-9.3-1.5-9.7,0-.3,5-7.3,5.7-7.5.7-.2,12.6-5.9,12.6-5.9Z"/>
+        <path class="st98" d="M17.6,127.4c.2,3,1,7,2.2,11.8h0c.9,3.8,2.1,8.1,3.3,12.9,2.8,10.7,1.1,16.4,1.1,16.4,0,0-.7,6.3-.7,6.9,0,.3-.3,2.7-.7,5.2-.4,2.6-.8,5.3-.8,5.3,0,0,.4,1.5,1.3,2.7.9,1.2,8.1,3.3,12.6,6.4,4.5,3.1,16.3,1.9,17.5,1.3.6-.3,3-1.7,5.2-2.9,2-1.1,3.8-2.2,4-2.3.4-.4,3-1.8,3-2.6,0-.6-.4-4.9-.6-7.3h0c0-1-.1-1.6-.1-1.6,0,0,.2-14.3.1-17.8,0-1.9.4-5.2.9-8.2.4-2.6.8-5,.7-6,0-1,.5-5.8.9-10.8.4-5.5.7-11.5,0-13.3-.8-2-2.5-3-4.3-3.7h0c-1.3-.5-2.7-.9-3.7-1.5-1.5-.9-4.1-2-5.7-2.8-.9-.4-1.6-.7-1.6-.7,0,0-2.5-1.7-3-2.1,0,0-14.6-1.1-15.9-1.1,0,0,0,0,0,0,0,0-.2,0-.4,0h0c-1.6.3-6.1,1.7-9.1,3.2-1.2.6-2.2,1.2-2.7,1.8-1.6,2.1-4.1,5.6-3.7,11Z"/>
+        <path class="st35" d="M19.8,139.2h0c.9,3.8,2.1,8.1,3.3,12.9,2.8,10.7,1.1,16.4,1.1,16.4,0,0-.7,6.3-.7,6.9,0,.3-.3,2.7-.7,5.2,0,0,4.2,3.1,11.7,3.9,3,.3,5.1,2.9,9.1,3.4,7.3.9,11.9-1.1,15.5-2.9,3.2-1.7,5.6-3,6-4h0c0-1-.1-1.6-.1-1.6,0,0,.2-14.3.1-17.8,0-1.9.4-5.2.9-8.2-.5,1.1-1.8,1.7-4.8,0-5.7-3.3-6.2-10.3-5.5-22.5.7-11.8,7.4-11.3,7.7-11.3-1.3-.5-2.7-.9-3.7-1.5-1.5-.9-4.1-2-5.7-2.8,0,0-8,1.3-17.1-.7-8.8-2-3.7-3.2-3.3-3.2h-.4c0,0,0,0,0,0-1.6.3-6.1,1.7-9.1,3.2-.9,1.1-1.9,2.7-2.9,5-2.9,6.6-1.4,19.6-1.4,19.6Z"/>
+        <path class="st65" d="M95.9,120.9l4.9,6.5s.4-1.1.8-2.3c.5-1.4,1-2.9,1.1-3.1.1-.5,3.3-3,3.3-3l3.8-6.3,1.3-3.2s0,0,0-.2c.1-.4.4-1.4.5-1.6,0,0,0,0,0,0h0c0-.4-.5-1.6-.6-2,0,0,0-.1,0-.1h-1.1c0,0,.8-1.1.9-1.7.1-.7-.6-1.6-.6-1.6l-2,1.6-3.2,5.6,2.2-4.4s.2-2.1.2-2.5c0-.3-1.4-.8-1.4-.8l-1.9,3.3-3.1,4.4h-.4c0-.1-.5-1.4-.5-1.4l-3,3.5s-1.4,4.6-1.4,5.1c0,.5,0,4.2,0,4.2Z"/>
+        <path class="st16" d="M58.7,193.2c2-1.1,3.8-2.2,4-2.3.4-.4,3-1.8,3-2.6,0-.8-.7-8.9-.7-8.9,0,0,.2-14.3.1-17.8,0-3.5,1.7-12.1,1.6-14.2,0-1,.5-5.8.9-10.8-2.8-.9-5.8-.7-8.9,1.3,0,0,2.7,9.1,2.6,10.6-.2,1.6-4,7.2-4,7.2l5.7-3.1s-1.7,13.5-2.1,14.4c-.3.9-3.2,9-2.9,12.4.3,3.4.4,7.5.5,9.7,0,.7.1,2.3.2,4.2Z"/>
+        <path class="st71" d="M110.3,106.4s.4-.5.8-.7c0,0,0-.1,0-.1h-1c0,0-2.2,4.4-2.2,4.4l-1.3,2.7,1.7-1.8,2.2-4.4Z"/>
+        <path class="st71" d="M101.2,125s.2,0,.4.1c.5-1.4,1-2.9,1.1-3.1.1-.5,3.3-3,3.3-3l3.8-6.3,1.3-3.2s0,0,0-.2l-3.9,6.3s-2.2,3.8-3.3,4.3c-1.1.6-1.8,1.5-1.9,1.8-.1.4-.9,3.2-.9,3.3Z"/>
+        <path class="st28" d="M44.1,75s4.5.7,5.1,1c.6.3,5.1,1,5.4,1.3.3.3,1.4,2.3,1.5,2.8.1.5-.3,2.4-.6,2.7-.3.3-1.2.9-1.2,1.2,0,.3.7,3.7.8,4.4,0,.7-1.7,5.3-1.6,5.8,0,.5.4,1.4,0,1.5-.5.2-1.9-.4-1.9-.4,0,0-2.1-1.6-2.5-1.3-.4.3-3.8,3-4,4.5-.2,1.5-1.7,5-1.7,5,0,0-2.3.8-4.2.7-1.9,0-4.1-.6-4.1-.6,0,0-4.4-8.2-5-9.7-.6-1.5-1.3-6.9-.3-9.8,1-2.8,6.4-10.3,14.4-9.3Z"/>
+        <path class="st91" d="M47.7,98s-.3,1.9.2,2.3c.5.4,1.6,1.7,2,1.7.3,0,.8-1.6.8-1.6l-.2-2.3v-3.7c.1,0-1.6.1-1.6.1l-1.3,3.3Z"/>
+        <path class="st64" d="M58.6,136.5c.5,3.1,1.8,5.2,1.8,5.2,0,0,7.6,3.4,11,5.4,3.4,2.1,13,4.2,16.3,3.4,1.3-.3,2.2-.7,2.8-1.5.6-.8.9-2,1-3.8,0-.7,0-1.4.1-2.2.2-5.4-3.5-6.1-4.4-6.9-.1-.1-.5-.4-1-.7-2.7-1.8-9.7-6.3-9.7-6.3l-11.1-8.6c-3.2.4-4.9,4.9-6.4,10.5-.5,1.9-.5,3.8-.3,5.4Z"/>
+        <path class="st64" d="M88,146.9c.7.7,1.5,1.5,2.4,2.2,7-2.8,12.5-23.6,12.5-23.6,0,0,0-1.4-.9-2.9-.3-.5-.8-1.1-1.5-1.6-2.4-1.7-5.1-1.6-5.1-1.6l-5.4,9.5-3.9,6.5-.9,1.5s-1.7,5,2.8,10Z"/>
+        <path class="st16" d="M58.6,136.5c.5,3.1,1.8,5.2,1.8,5.2,0,0,7.6,3.4,11,5.4,3.4,2.1,13,4.2,16.3,3.4,1.3-.3,2.2-.7,2.8-1.5,7-2.8,12.5-23.6,12.5-23.6,0,0,0-1.4-.9-2.9-2.4,7.4-9.3,22-9.3,22,0,0-.5.3-1.3.8-1,.5-2.3,1.2-3.4,1.6-.6.2-1.1.3-1.5.3-1.8,0-18.1-3.8-20.1-5.6-2-1.8-7.8-5.2-7.8-5.2Z"/>
+        <path class="st64" d="M36,107.4s3.1.8,4,.9c.9.1,7.2.8,7.7.9.5,0,3.5,1,3.5,1l1.2,4.5-7.3-.7-7.9-.6-3.8-1.5s1.2-4.8,2.6-4.5Z"/>
+      </g>
+      <g>
+        <circle class="st56" cx="137.4" cy="66.5" r="8"/>
+        <line class="st44" x1="151.5" y1="26.6" x2="146.3" y2="54.7"/>
+        <line class="st44" x1="137.8" y1="24.1" x2="132.6" y2="52.1"/>
+        <line class="st44" x1="144.4" y1="29" x2="140.5" y2="49.9"/>
+      </g>
+      <g>
+        <circle class="st56" cx="170.8" cy="46.5" r="8"/>
+        <line class="st44" x1="184.9" y1="6.6" x2="179.7" y2="34.6"/>
+        <line class="st44" x1="171.2" y1="4.1" x2="166" y2="32.1"/>
+        <line class="st44" x1="177.8" y1="9" x2="173.9" y2="29.9"/>
+      </g>
+    </g>
+  </g>
+</svg>

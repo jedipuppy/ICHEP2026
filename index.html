@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Rays Are Falling on You — Accel Kitchen @ ICHEP 2026</title>
+<meta name="description" content="Global expansion of a student-built cosmic-ray detector and an international observation network for secondary-school students. ICHEP 2026, Natal, Brazil.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<!--
+  Offline-first slide deck for the ICHEP 2026 Education & Outreach talk.
+  Run locally:  python -m http.server 8000   →  http://localhost:8000
+  Keys: → / Space = next · ← = back · Home/End · F = fullscreen
+  URL switches: ?static = disable all animation · ?only=<id> = show one slide
+-->
+</head>
+<body>
+
+<!-- Accel Kitchen logo (white version), inlined as a <symbol> so the
+     wordmark can use the bundled Fredoka face; an <img>-loaded SVG
+     cannot see the page's @font-face. Source: assets/img/
+     "accel-kitchen-material-logo copy-04.svg" (copy-03 is the dark
+     version, for light backgrounds). -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="ak-logo" viewBox="0 0 337 52.7">
+    <text class="akl-word" transform="translate(118.3 41.4)"><tspan x="0" y="0">Accel Kitchen</tspan></text>
+    <g>
+    <path class="akl-red" d="M58.4,32.9c-.6.2-1.2.3-1.8.3s-.8,0-1.3-.2c0,.6,0,1.2-.1,1.9,1.2.8,2.7.9,4.1.2.6-.3,1-.7,1.4-1.1-.5-.5-.9-1.1-1.1-1.8-.4.3-.7.5-1.2.7Z"/>
+    <path class="akl-red" d="M67.9,31c-.7.4-1.5.5-2.2.5-1.2,0-2.3-.4-3.2-1.2-.2-.2-.5-.4-.7-.7,0,0-.1-.2-.2-.2,0,.2-.1.3-.2.5,0,.1,0,.3-.1.4-.2.5-.5,1-.9,1.4,0,0,0,.2,0,.2.2.5.5,1,.9,1.4.1.1.2.2.3.3.1,0,.2.2.3.3,1.1.8,2.5,1,3.8.5,1.1-.4,1.9-1.1,2.4-2.1.1-.3.2-.5.3-.8,0-.3,0-.6,0-.9-.2.1-.4.3-.6.4Z"/>
+    <g>
+    <path class="akl-stroke-w" d="M68.3,31.5c0-.3.1-.6.1-.9,0,0,0,0,0,0,0,.3,0,.6,0,.9Z"/>
+    <path class="akl-blue" d="M68.3,31.5c0-.3.1-.6.1-.9,0,0,0,0,0,0,0,.3,0,.6,0,.9Z"/>
+    </g>
+    <path class="akl-blue" d="M75.9,31.3c-.4.1-.8.2-1.3.2-.7,0-1.5-.2-2.2-.5-1-.5-1.8-1.3-2.3-2.3-.2.4-.5.8-.8,1.2-.1.1-.3.3-.4.4-.1.1-.3.2-.4.3,0,.3,0,.6-.1.9,0,.3,0,.6.1.9,0,.2,0,.4.2.6.2.6.5,1.1,1,1.6,1.8,1.8,4.7,1.9,6.5.1.3-.3.6-.7.8-1.1-.6-.7-.9-1.5-1.1-2.3Z"/>
+    <path class="akl-red" d="M69.7,25.6c0-.3-.2-.6-.3-.9-.7-1.5-2.2-2.3-3.7-2.3s-1.3.1-1.9.4c-1.4.7-2.2,2.1-2.3,3.6,0,.2,0,.3,0,.5,0,0,0,.1,0,.2,0,0,0,.2,0,.3,0,0,0,.2,0,.3,0,.2.2.5.3.7,1,2.1,3.5,2.9,5.6,1.9.3-.2.6-.4.9-.6.1-.1.2-.2.4-.3.1-.1.2-.3.3-.4.2-.3.4-.6.5-1,0-.1,0-.3,0-.4-.1-.6-.1-1.2,0-1.8Z"/>
+    <g>
+    <path class="akl-red" d="M54.4,32.7c-.4-.2-.7-.4-1.1-.7-.2-.1-.3-.3-.5-.5-.1-.2-.3-.3-.4-.5-.2-.3-.4-.7-.6-1,0,0,0-.2,0-.2-.5-.2-1-.3-1.5-.3s-1,0-1.5.3c-1,.4-1.9,1.2-2.3,2.2-.5,1-.5,2.2,0,3.2s1.2,1.9,2.2,2.3c1,.5,2.2.5,3.2,0,1-.4,1.9-1.2,2.3-2.2,0,0,0,0,0-.1,0-.1.1-.3.1-.4,0-.2,0-.3.1-.5,0-.5,0-1,0-1.6Z"/>
+    <path class="akl-red" d="M52.8,29.7s0,0,0,0c0,0,0,0,0,0,0,0,0,0,0,0Z"/>
+    </g>
+    <polygon class="akl-blue" points="60.7 27.6 60.7 27.6 60.7 27.6 60.7 27.6"/>
+    <path class="akl-blue" d="M60.8,28.2c0-.2,0-.3,0-.5,0,0,0-.1,0-.2,0,0,0,0,0,0,0,0,0,0,0,0,0-.1,0-.2,0-.3,0,0,0-.1,0-.2,0-.1,0-.3-.1-.4-.6-1.7-2.2-2.7-3.9-2.7s-1,0-1.5.3c-1,.4-1.9,1.2-2.3,2.2-.4.8-.4,1.8-.2,2.6,0,.2,0,.4.2.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,.2.2.4.3.6,0,.1.1.2.2.3,0,0,0,.1.1.2.1.1.2.3.4.4.3.2.5.4.8.6.2.1.4.2.6.3.9.4,2,.4,3,0,.5-.2.9-.4,1.2-.8.1-.1.3-.2.4-.4.2-.2.3-.3.4-.5.3-.5.5-1,.6-1.6,0-.2,0-.4,0-.5,0,0,0,0,0,0Z"/>
+    <path class="akl-red" d="M78.5,25.1c-.4-1.1-1.1-1.9-2.1-2.4-.6-.3-1.2-.4-1.8-.4s-.9,0-1.4.2c-1.1.4-1.9,1.1-2.4,2.1-.1.3-.2.6-.3.9-.1.6-.1,1.2,0,1.8,0,0,0,0,0,.1,0,.1,0,.2,0,.4.4,1.1,1.1,1.9,2.1,2.4,1,.5,2,.5,3,.2,0,0,0,0,0,0,0-.7.2-1.4.5-2.1.3-.5.6-1,1.1-1.5.4-.4.9-.7,1.4-.9,0-.3-.1-.6-.2-.8Z"/>
+    <path class="akl-blue" d="M83.9,27.6c-.8-.9-1.9-1.3-3-1.3s-.8,0-1.2.2c-.1,0-.3,0-.4.1-.2,0-.3.1-.5.2-.3.2-.5.3-.8.6-.5.5-.8,1.1-1,1.7-.1.3-.2.6-.2.9,0,.2,0,.3,0,.5,0,.2,0,.3,0,.5,0,.6.3,1.2.6,1.7.1.2.3.4.5.6,1.6,1.7,4.2,1.7,5.9.1.8-.8,1.3-1.8,1.3-2.9,0-1.1-.4-2.2-1.2-3Z"/>
+    </g>
+    <g>
+    <g>
+    <path class="akl-red" d="M99.7,18.6c-.7-.3-1.3-.7-1.9-1.2-.3-.3-.5-.7-.7-1-.5.5-1,1.1-1.2,1.8-.4,1.1-.3,2.2.2,3.2.8,1.6,2.5,2.5,4.2,2.3-.3-.4-.5-.8-.7-1.2-.5-1.2-.4-2.6,0-3.8Z"/>
+    <path class="akl-blue" d="M108.5,20c-.2.1-.5.2-.7.3-.5.2-1.1.3-1.7.3s-.9,0-1.3-.2c-.1,0-.3,0-.4-.1-.1,0-.3-.1-.4-.2,0,0,0,0,0,0-.6-.3-1.2-.7-1.6-1.2-.3,0-.5,0-.8,0s-.6,0-.9,0c0,0,0,0,0,0-.5,1-.5,2.2,0,3.2.2.5.5.9.8,1.3.1.1.2.2.3.3.1.1.2.2.4.3.2.1.4.3.7.4,1,.5,2.2.5,3.2,0,1.8-.7,2.9-2.6,2.6-4.5Z"/>
+    <path class="akl-red" d="M110,14.2c-.4-1.1-1.1-1.9-2.1-2.4-.6-.3-1.2-.4-1.8-.4s-.2,0-.2,0c.8,1.4.9,3,.3,4.5,0,.1-.1.3-.2.4,0,.1-.1.3-.2.4-.2.3-.4.6-.7.9-.1.1-.2.2-.4.3-.1,0-.2.2-.4.3-.1,0-.3.1-.4.2-.2.1-.4.2-.6.3.2.2.5.4.8.6,0,0,.2.1.3.2,0,0,.1,0,.2,0,.1,0,.3.1.4.2.8.3,1.8.3,2.6,0,.3,0,.5-.2.8-.4.1,0,.2-.2.4-.3.1,0,.2-.2.3-.3,1.2-1.1,1.6-2.8,1.1-4.4Z"/>
+    <path class="akl-blue" d="M101.1,18.1c.2,0,.4,0,.7,0,0-.2-.2-.3-.2-.5-.2.1-.3.3-.4.5Z"/>
+    <path class="akl-blue" d="M104.9,11.6c0-.1-.2-.2-.3-.4,0,0,0-.1-.1-.2,0,0-.1,0-.2-.2-.8-.7-1.7-1.1-2.7-1.1,0,0,0,0,0,0-1.1,0-2.1.4-2.9,1.2-1.2,1.1-1.5,2.7-1.1,4.1,0,.1,0,.3.1.4,0,.1.1.3.2.4.2.3.4.7.7,1,.5.5,1.1.8,1.7,1,.1,0,.3.1.4.1.2,0,.3,0,.5,0,.1-.2.3-.3.4-.5,0,.2.1.3.2.5.2,0,.3,0,.5,0,.2,0,.3,0,.4-.1.3,0,.6-.2.9-.4.1,0,.2-.1.4-.2.1,0,.2-.2.3-.3,0,0,0,0,.1-.1.2-.1.3-.3.4-.5,0-.1.2-.3.3-.4,0-.1.2-.3.2-.4.6-1.3.5-2.9-.3-4.1Z"/>
+    </g>
+    <line class="akl-stroke-b" x1="97.3" y1="25.4" x2="93.7" y2="28.8"/>
+    <line class="akl-stroke-b" x1="96.1" y1="24.1" x2="90.8" y2="29.2"/>
+    <line class="akl-stroke-b" x1="94.9" y1="22.9" x2="92.2" y2="25.4"/>
+    </g>
+    <path class="akl-white" d="M89.6,16.7c-1.1-3.5-4.8-5.6-8.4-4.5h0s-15.1,4.6-15.1,4.6c-.7-1.9-2.9-3-4.9-2.4-2,.6-3.2,2.7-2.7,4.7l-17.4,5.3c-3.6,1.1-5.6,4.8-4.5,8.4l6.4-1.9,40.1-12.1h0s6.4-1.9,6.4-1.9Z"/>
+    <path class="akl-white" d="M96.7,33.4l-.4-4L3.7,37.7c-1.1,0-1.9,1.1-1.8,2.2h0c0,.3.1.5.2.8h0c.4,1,1.3,2.3,2.7,2.2,1.4,0,7.8-2,10.8-2.2h0l10.1-.9h0c2.9-.3,14.2-.7,15.8,1.3,0,0,0,0,0,0,1.6,4.6,6.2,7.7,11.3,7.3l33.9-3c6.1-.5,10.5-5.9,10-11.9Z"/>
+  </symbol>
+</svg>
+
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+
+<!-- progress dots (populated by presentation.js) -->
+<nav id="dots" aria-label="Sections"></nav>
+
+<!-- ══════════════ 0 · HERO ══════════════ -->
+<section class="slide theme-navy" id="hero" data-label="Hello">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="inner hero-inner">
+    <p class="kicker rv" data-t="hero.kicker"></p>
+    <h1 class="rv" data-t="hero.title"></h1>
+    <p class="hero-sub rv" data-t="hero.subtitle"></p>
+    <div class="hero-byline rv">
+      <svg class="hero-logo" role="img" aria-label="Accel Kitchen"><use href="#ak-logo"/></svg>
+      <div>
+        <p class="hero-author" data-t="hero.author"></p>
+        <p class="hero-affil" data-t="hero.affil"></p>
+      </div>
+    </div>
+    <p class="hero-hint rv" data-t="hero.hint"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 1 · ANYWHERE ══════════════
+     Premise slide: cosmic rays arrive everywhere, so measuring them is the one
+     particle-physics experiment anyone can actually run. Art is `earth-cosmicray`
+     full-bleed; the frame is locked to its 16:9 so the overlays keep their
+     relationship with the globe. -->
+<section class="slide theme-navy" id="anywhere" data-label="Anywhere">
+  <div class="aw">
+    <img class="aw-bg" src="assets/img/earth-cosmicray.svg" data-t-alt="aw.alt.bg" alt="">
+
+    <header class="aw-head rv">
+      <p class="kicker" data-t="aw.kicker"></p>
+      <h2 data-t="aw.title"></h2>
+    </header>
+
+    <p class="aw-globe rv" data-t="aw.globe"></p>
+
+    <figure class="aw-shot rv">
+      <img src="assets/img/measurement-cosmicray.svg" data-t-alt="aw.alt.shot" alt="">
+    </figure>
+    <p class="aw-shot-cap rv" data-t="aw.shot"></p>
+
+    <ul class="aw-stats rv">
+      <li><b>300<i>+</i></b><span data-t="aw.s1"></span></li>
+      <li><b>200<i>+</i></b><span data-t="aw.s2"></span></li>
+      <li><b>50<i>+</i></b><span data-t="aw.s3"></span></li>
+    </ul>
+
+    <div class="aw-net rv">
+      <p data-t="aw.net"></p>
+      <div class="aw-flags">
+        <img src="assets/img/flags/jp.svg" alt="Japan"><img src="assets/img/flags/us.svg" alt="USA">
+        <img src="assets/img/flags/de.svg" alt="Germany"><img src="assets/img/flags/it.svg" alt="Italy">
+        <img src="assets/img/flags/fr.svg" alt="France"><img src="assets/img/flags/es.svg" alt="Spain">
+        <img src="assets/img/flags/pl.svg" alt="Poland"><img src="assets/img/flags/se.svg" alt="Sweden">
+        <img src="assets/img/flags/fi.svg" alt="Finland"><img src="assets/img/flags/ee.svg" alt="Estonia">
+        <img src="assets/img/flags/th.svg" alt="Thailand"><img src="assets/img/flags/mm.svg" alt="Myanmar">
+        <img src="assets/img/flags/au.svg" alt="Australia"><img src="assets/img/flags/br.svg" alt="Brazil">
+        <img src="assets/img/flags/ar.svg" alt="Argentina"><img src="assets/img/flags/mx.svg" alt="Mexico">
+        <img src="assets/img/flags/do.svg" alt="Dominican Republic"><img src="assets/img/flags/sn.svg" alt="Senegal">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 2 · THE GAP — poses the question, then answers it with the
+     detector itself. What it returns is answered on this slide too: the signal
+     chain beside the model ends in the real two-peak ADC spectrum.
+     (The separate #gap "real spectra" slide that used to follow was removed on
+      2026-07-25 — see archive/2026-07-25-gap-spectra/.) ══════════════ -->
+<section class="slide theme-navy" id="demo" data-label="The Gap">
+  <div class="inner demo-cue">
+    <p class="kicker rv" data-t="demo.kicker"></p>
+    <h2 class="rv" data-t="demo.title"></h2>
+    <p class="lead rv" data-t="demo.body"></p>
+    <!-- exploded view: WebGL canvas + projected captions. Captions are real
+         markup so injectContent() picks up the data-t keys and they stay in
+         the accessibility tree even when WebGL never starts. -->
+    <div class="xv-wrap rv">
+      <!-- everything exploded.js owns is absolutely positioned, so it needs its
+           own positioned box; the signal chain sits beside it as a sibling -->
+      <div class="xv-stage">
+        <canvas id="xv-canvas"></canvas>
+        <svg class="xv-leaders" aria-hidden="true"></svg>
+        <div class="xv-caps">
+          <p class="xv-cap" data-g="scint"  data-t="det.g.scint"></p>
+          <p class="xv-cap" data-g="sensor" data-t="det.g.sensor"></p>
+          <p class="xv-cap" data-g="sipm"   data-t="det.g.sipm"></p>
+          <p class="xv-cap" data-g="pcb"    data-t="det.g.pcb"></p>
+          <p class="xv-cap" data-g="oled"   data-t="det.g.oled"></p>
+          <p class="xv-cap" data-g="jacks"  data-t="det.g.jacks"></p>
+          <p class="xv-cap" data-g="nano"   data-t="det.g.nano"></p>
+        </div>
+        <!-- narration for the detection animation: each label rides the stage it
+             describes and is anchored to where that stage happens in 3D -->
+        <div class="xv-steps">
+          <p class="xv-step s-muon"  data-fx="muon"    data-t="det.fx.muon"></p>
+          <p class="xv-step s-light" data-fx="photons" data-t="det.fx.light"></p>
+          <p class="xv-step s-sig"   data-fx="pulse"   data-t="det.fx.pulse"></p>
+          <p class="xv-step s-count" data-fx="oled"    data-t="det.fx.count"></p>
+        </div>
+        <button class="xv-replay" type="button" aria-label="Replay the exploded view">↻</button>
+        <img class="xv-poster" src="assets/img/cosmic-ray-detector-v2.png"
+             data-t-alt="det.alt" alt="">
+      </div>
+
+      <!-- signal chain (sigchain.js): picks up where the 3D leaves off — the
+           yellow pulse reaching the Arduino — and follows it all the way to the
+           spectrum. The TOP lane processes one pulse (raw → amplified → peak
+           hold → over threshold?); the held peak then drops into the ADC
+           HISTOGRAM below. Pulse after pulse, the histogram fills and splits
+           into a low-energy γ/β peak and a high-energy cosmic peak — which is
+           exactly the real plastic-scintillator spectrum the kit returns.
+           Lane + histogram share ONE <svg> so the dropping peak can travel
+           between them; the semantic labels are HTML overlays so they keep
+           --fs-floor instead of being scaled by the viewBox. -->
+      <aside class="sig" id="sigchain">
+        <p class="sig-kicker" data-t="sig.kicker"></p>
+
+        <div class="sig-graph">
+          <svg viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <!-- captions, positioned by sigchain.js beside each trace and revealed
+               one at a time as that trace is drawn during the slow intro -->
+          <span class="sig-cap sig-cap-raw"    data-t="sig.raw"></span>
+          <span class="sig-cap sig-cap-amp"    data-t="sig.amp"></span>
+          <span class="sig-cap sig-cap-hold"   data-t="sig.hold"></span>
+          <span class="sig-cap sig-cap-detect" data-t="sig.detect"></span>
+          <span class="sig-ov sig-ov-hist"   data-t="sig.hist"></span>
+          <span class="sig-ov sig-ov-gamma"  data-t="sig.gamma"></span>
+          <span class="sig-ov sig-ov-cosmic" data-t="sig.cosmic"></span>
+        </div>
+
+        <!-- the amplifier is the settable knob — where the two peaks land on the
+             ADC axis depends on it, so this is the "you set this" of the slide -->
+        <div class="sig-amp">
+          <b class="sig-gain-chip">&times;<span class="sig-gain-val">12</span></b>
+          <input class="sig-slider" id="sig-gain" type="range" min="1" max="50" step="1" value="12">
+          <span class="sig-hint" data-t="sig.gainHint"></span>
+        </div>
+
+        <div class="sig-thr">
+          <p class="sig-lab" data-t="sig.thr"></p>
+          <b class="sig-thr-val">40</b>
+          <input class="sig-slider" id="sig-thr" type="range" min="0" max="700" step="5" value="40">
+        </div>
+
+        <p class="sig-out">
+          <b class="sig-count">0</b><span data-t="sig.counts"></span>
+          <em class="sig-state"></em>
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 2 · THE MODEL ══════════════
+     The student journey as one continuous diagonal path, top-left to bottom-right.
+     Same aspect-locked frame as #anywhere / #research: every node is placed in %
+     of a 16:9 frame via --x/--y, and the connector SVG shares that coordinate
+     system (viewBox 1600x900, so X = --x*16 and Y = --y*9) — the arrows can
+     therefore never drift away from the discs.
+     Node table — keep in sync with the <svg> path data below:
+       n1  assemble   --x 10   --y 18   --d min(16.5cqw,300px)  LOW-RES source
+       n2  measure    --x 27   --y 40   --d 17cqw
+       n3  build      --x 44   --y 64   --d 17cqw
+       n4a beamline   --x 61   --y 39   --d 16.5cqw   label above (data-lab="t")
+       n4b balloon    --x 64.5 --y 72.5 --d 16.5cqw
+       n5  conference --x 88   --y 50   --d 11.5cqw label above (data-lab="t"),
+                      so n6 can take the space underneath it (.is-conf)
+       n6  mentors    --x 88   --y 77   --d 14cqw   the chain closing on itself
+       nG meet-ups    --x 13   --y 72   --d 16cqw     aside: off the diagonal
+       nZ mentoring   --x 43   --y 14   --d 11.5cqw   two-way partner of n2;
+                      x is pinned by its caption, which must clear n4a's disc -->
+<section class="slide theme-cream" id="model" data-label="The Model">
+  <div class="mflow">
+
+    <header class="mf-head rv">
+      <p class="kicker" data-t="model.kicker"></p>
+      <h2 data-t="model.title"></h2>
+    </header>
+
+    <!-- connectors, behind the discs; each segment is trimmed at both ends so
+         the arrowhead lands in the gutter rather than under a photo -->
+    <svg class="mlines rv" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="mArrow" viewBox="0 0 12 12" refX="10" refY="6"
+                markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M1 1 L11 6 L1 11 Z" fill="#e85058"/>
+        </marker>
+        <!-- blue twin of #mArrow, for the two-way mentoring link; the shared
+             orient="auto-start-reverse" is what lets one marker serve both ends -->
+        <marker id="mArrowZoom" viewBox="0 0 12 12" refX="10" refY="6"
+                markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M1 1 L11 6 L1 11 Z" fill="#3860a8"/>
+        </marker>
+      </defs>
+      <path class="mline" d="M273 244 L311 272"/>
+      <path class="mline" d="M545 450 L587 483"/>
+      <path class="mline" d="M815 484 L864 444"/>
+      <path class="mline" d="M844 609 L890 619"/>
+      <path class="mline" d="M1119 369 L1290 400"/>
+      <path class="mline" d="M1152 573 L1295 487"/>
+      <!-- conference → mentors: the only vertical hop, and the last one -->
+      <path class="mline" d="M1408 552 L1408 573"/>
+      <!-- aside tether: dashed, no arrowhead, ends in a dot -->
+      <path class="mline is-aside" d="M352 676 L474 660"/>
+      <circle class="mdot" cx="474" cy="660" r="7"/>
+      <!-- measure ⇄ mentoring: two-way, so it reads as an exchange running
+           alongside the measurement rather than as a sixth step -->
+      <path class="mline is-zoom" d="M544 257 L608 199"/>
+    </svg>
+
+    <figure class="mnode rv" style="--x:10%; --y:18%; --d:min(16.5cqw,300px)">
+      <span class="mdisc"><video src="assets/video/disc-assemble.mp4" poster="assets/video/disc-assemble.jpg"
+                                 muted loop playsinline preload="auto" disablepictureinpicture
+                                 data-t-alt="model.alt.assemble" data-zoom
+                                 data-zoom-still="assets/img/assembling-primary.jpg"></video></span>
+      <figcaption data-t="model.flow.1"></figcaption>
+    </figure>
+
+    <figure class="mnode rv" style="--x:27%; --y:40%; --d:17cqw; --op:50% 42%">
+      <span class="mdisc"><img src="assets/img/measurement.jpg" data-t-alt="model.alt.measure" data-zoom alt=""></span>
+      <figcaption data-t="model.flow.2"></figcaption>
+    </figure>
+
+    <!-- hangs off "measure at home" rather than off the chain: the Zoom session
+         runs *during* the measuring, which is what the two-way arrow says.
+         `mentoring-disc.png` is mentoring.png recut as a square 2x2 gallery so
+         all four faces survive the circular mask; disc-zoom.mp4 is the same
+         rebuild applied to the recording — each 320x180 gallery tile cropped
+         160x160 from its top, which also drops the burned-in name labels. -->
+    <figure class="mnode is-zoom rv" style="--x:43%; --y:14%; --d:11.5cqw">
+      <span class="mdisc"><video src="assets/video/disc-zoom.mp4" poster="assets/video/disc-zoom.jpg"
+                                 muted loop playsinline preload="auto" disablepictureinpicture
+                                 data-t-alt="model.alt.zoom" data-zoom
+                                 data-zoom-still="assets/img/mentoring-disc.png"
+                                 data-zoom-alt="assets/img/mentoring.png"></video></span>
+      <figcaption data-t="model.flow.zoom"></figcaption>
+    </figure>
+
+    <figure class="mnode rv" style="--x:44%; --y:64%; --d:17cqw; --op:50% 45%">
+      <span class="mdisc"><video src="assets/video/disc-build.mp4" poster="assets/video/disc-build.jpg"
+                                 muted loop playsinline preload="auto" disablepictureinpicture
+                                 data-t-alt="model.alt.build" data-zoom
+                                 data-zoom-still="assets/img/assembling.JPG"></video></span>
+      <figcaption data-t="model.flow.3"></figcaption>
+    </figure>
+
+    <figure class="mnode rv" data-lab="t" style="--x:61%; --y:39%; --d:16.5cqw; --op:45% 50%">
+      <span class="mdisc"><video src="assets/video/disc-beam.mp4" poster="assets/video/disc-beam.jpg"
+                                 muted loop playsinline preload="auto" disablepictureinpicture
+                                 data-t-alt="model.alt.beam" data-zoom
+                                 data-zoom-still="assets/img/j-parc-preparation.jpg"></video></span>
+      <figcaption data-t="model.flow.4a"></figcaption>
+    </figure>
+
+
+    <figure class="mnode rv" style="--x:64.5%; --y:72.5%; --d:16.5cqw">
+      <span class="mdisc"><img src="assets/img/balloon.png" data-t-alt="model.alt.balloon" data-zoom alt=""></span>
+      <figcaption data-t="model.flow.4b"></figcaption>
+    </figure>
+
+    <!-- sits lower and smaller than the other right-hand node: its label is three
+         lines tall and goes above the disc, and it has to clear the slide title -->
+    <figure class="mnode is-conf rv" data-lab="t" style="--x:88%; --y:50%; --d:11.5cqw; --op:55% 45%">
+      <span class="mdisc"><img src="assets/img/jpgu2026.webp" data-t-alt="model.alt.conf" data-zoom alt=""></span>
+      <figcaption data-t="model.flow.5"></figcaption>
+    </figure>
+
+    <!-- the chain closing on itself: the last step feeds back into the mentoring
+         that runs alongside step 2, which is why it sits under the conference -->
+    <figure class="mnode rv" style="--x:88%; --y:77%; --d:14cqw; --op:50% 40%">
+      <span class="mdisc"><img src="assets/img/mentor.jpg" data-t-alt="model.alt.mentors" data-zoom alt=""></span>
+      <figcaption data-t="model.flow.6"></figcaption>
+    </figure>
+
+    <!-- orthogonal to the chain: runs alongside the whole journey, all year -->
+    <figure class="mnode is-aside rv" style="--x:13%; --y:72%; --d:16cqw; --op:50% 40%">
+      <b class="mtag" data-t="model.flow.meet.tag"></b>
+      <span class="mdisc"><img src="assets/img/progress-report2025.JPG" data-t-alt="model.alt.meet" data-zoom alt=""></span>
+      <figcaption data-t="model.flow.meet"></figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ══════════════ 3 · RESEARCH MAP — full-bleed, edge to edge ══════════════ -->
+<!-- The artwork is the plain `-bg` illustration; every label is live HTML on top,
+     positioned in % of the 16:9 frame so the pins track the drawing at any size. -->
+<section class="slide bleed" id="research" data-label="Research map">
+  <div class="rmap">
+    <img class="rmap-bg" src="assets/img/research-example-bg.svg" data-t-alt="research.map.alt" alt="">
+
+    <div class="rmap-head rv">
+      <p class="kicker" data-t="rmap.kicker"></p>
+      <h2 data-t="rmap.title"></h2>
+    </div>
+
+    <!-- Twelve of the seventeen labels open a detail panel. `data-graph` takes
+         one or two paths separated by "|" — the photo first, then the plot, so
+         the panel always reads setup → result left to right. `data-graph-alt`
+         is the matching list of translation keys (one alt per image), and
+         `data-graph-kind="photo"` swaps the chart glyph for a photo glyph on
+         the two topics that ship no plot. -->
+
+    <!-- sky -->
+    <div class="rtag" style="--x:41%; --y:13%" data-side="r"><b data-t="rmap.weather"></b></div>
+    <div class="rtag has-graph" style="--x:45.5%; --y:29%" data-side="r"
+         data-graph="assets/img/langmuir-thunder.png|assets/img/cogamo-gamma-glow.png"
+         data-graph-cap="rgraph.lightning" data-graph-alt="rgraph.alt.lightning.a|rgraph.alt.lightning.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.lightning"></b></div>
+    <div class="rtag has-graph" style="--x:24%; --y:28%" data-side="b"
+         data-graph="assets/img/mtfuji.jpg|assets/img/fuji.svg"
+         data-graph-cap="rgraph.fuji" data-graph-alt="rgraph.alt.fuji.a|rgraph.alt.fuji.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.fuji"></b></div>
+    <div class="rtag" style="--x:92.5%;--y:8%"  data-side="l"><b data-t="rmap.solar"></b></div>
+    <div class="rtag has-graph" style="--x:74%; --y:17%" data-side="b"
+         data-graph="assets/img/goes.png|assets/img/forbush-goes.svg"
+         data-graph-cap="rgraph.satellite" data-graph-alt="rgraph.alt.satellite.a|rgraph.alt.satellite.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.satellite"></b></div>
+    <div class="rtag has-graph" style="--x:75.5%; --y:43%" data-side="r"
+         data-graph="assets/img/flight-measurement.jpg|assets/img/flight.svg"
+         data-graph-cap="rgraph.airplane" data-graph-alt="rgraph.alt.airplane.a|rgraph.alt.airplane.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.airplane"></b></div>
+    <div class="rtag has-graph" style="--x:60%; --y:38%" data-side="l"
+         data-graph="assets/img/muon-lifetime-photo.jpg|assets/img/muon-lifetime.svg"
+         data-graph-cap="rgraph.muon" data-graph-alt="rgraph.alt.muon.a|rgraph.alt.muon.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.muon"></b></div>
+
+    <!-- surface -->
+    <div class="rtag has-graph" style="--x:11%; --y:46%" data-side="r"
+         data-graph="assets/img/snow.png" data-graph-kind="photo"
+         data-graph-cap="rgraph.snow" data-graph-alt="rgraph.alt.snow"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.snow"></b></div>
+    <div class="rtag has-graph" style="--x:37.5%; --y:63%" data-side="t"
+         data-graph="assets/img/ceil-thickness.svg"
+         data-graph-cap="rgraph.ceiling" data-graph-alt="rgraph.alt.ceiling"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.ceiling"></b></div>
+    <div class="rtag has-graph" style="--x:41.5%; --y:68%" data-side="b"
+         data-graph="assets/img/proton-therapy.jpg|assets/img/proton-therapy.svg"
+         data-graph-cap="rgraph.medical" data-graph-alt="rgraph.alt.medical.a|rgraph.alt.medical.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.medical"></b></div>
+    <div class="rtag" style="--x:58%; --y:64%" data-side="r"><b data-t="rmap.eastwest"></b></div>
+    <div class="rtag has-graph" style="--x:84%; --y:63%" data-side="t"
+         data-graph="assets/img/ancient-tomb-muography.jpeg" data-graph-kind="photo"
+         data-graph-cap="rgraph.tombs" data-graph-alt="rgraph.alt.tombs"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.tombs"></b></div>
+
+    <!-- underground &amp; water -->
+    <div class="rtag has-graph" style="--x:22%; --y:61%" data-side="l"
+         data-graph="assets/img/radon-detector.jpg|assets/img/radon-spectrum.jpg"
+         data-graph-cap="rgraph.radon" data-graph-alt="rgraph.alt.radon.a|rgraph.alt.radon.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.radon"></b></div>
+    <div class="rtag" style="--x:25.5%; --y:83%" data-side="l"><b data-t="rmap.cave"></b></div>
+    <div class="rtag" style="--x:35%; --y:88.5%" data-side="b"><b data-t="rmap.sewer"></b></div>
+    <!-- ice-breaker.png is a 5-panel composite; cropped into photo + data so it
+         reads as a normal two-up topic rather than one illegible thumbnail -->
+    <div class="rtag has-graph" style="--x:64%; --y:84.5%" data-side="t"
+         data-graph="assets/img/ice-breaker-photo.png|assets/img/ice-breaker-data.png"
+         data-graph-cap="rgraph.polar" data-graph-alt="rgraph.alt.polar.a|rgraph.alt.polar.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.polar"></b></div>
+    <div class="rtag has-graph" style="--x:84%; --y:90%" data-side="l"
+         data-graph="assets/img/jamstec.jpg|assets/img/csi-spectrum.svg"
+         data-graph-cap="rgraph.deepsea" data-graph-alt="rgraph.alt.deepsea.a|rgraph.alt.deepsea.b"
+         tabindex="0" role="button" aria-controls="rgraph"><b data-t="rmap.deepsea"></b></div>
+
+    <!-- Shared detail panel. interactive.js fills both wells and picks which
+         corner of the frame to park it in, so it never covers the label that
+         opened it. The second well is hidden for single-image topics. -->
+    <figure class="rgraph" id="rgraph" hidden aria-live="polite">
+      <div class="rgraph-wells">
+        <span class="rg-well"><img alt=""></span>
+        <span class="rg-well" hidden><img alt=""></span>
+      </div>
+      <figcaption></figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- ══════════════ 5 · BEYOND THE KIT ══════════════ -->
+<section class="slide theme-white fill" id="research2" data-label="Beyond the Kit">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="research2.kicker"></p>
+      <h2 class="rv" data-t="research2.title"></h2>
+    </header>
+    <div class="stage grid-stage">
+      <p class="cs-title rv" data-t="research.cs.title"></p>
+      <div class="cs-grid">
+        <figure class="thumb rv"><img src="assets/img/sec3-muography.webp" data-zoom alt="Muography container on a hillside"><figcaption data-t="research.cs.1"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-thundercloud.webp" data-zoom alt="Student measuring on a rooftop under storm clouds"><figcaption data-t="research.cs.2"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-goldmine.webp" data-zoom alt="Group surveying in a forest near a gold mine"><figcaption data-t="research.cs.3"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-araon.webp" data-zoom alt="Icebreaker ARAON in polar sea ice"><figcaption data-t="research.cs.4"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-jamstec.webp" data-zoom alt="Students at a deep-sea research exhibit"><figcaption data-t="research.cs.5"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-fiber.webp" data-zoom alt="Students experimenting with scintillating fiber"><figcaption data-t="research.cs.6"></figcaption></figure>
+      </div>
+      <p class="cs-title rv" data-t="research.zoo.title"></p>
+      <div class="zoo-grid">
+        <figure class="thumb rv"><img src="assets/img/sec3-det-sakura.webp" data-zoom alt="Hand holding the palm-sized SAKURA imaging detector"><figcaption data-t="research.zoo.1"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-stack.webp" data-zoom alt="Detector wired to a cloud chamber, triggering the camera shutter when a particle passes"><figcaption data-t="research.zoo.2"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-triangle.webp" data-zoom alt="Triangular gamma-ray track detector"><figcaption data-t="research.zoo.3"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-tof.webp" data-zoom alt="Time-of-flight detector on a LEGO stand"><figcaption data-t="research.zoo.4"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-cherenkov.webp" data-zoom alt="Cherenkov detector made from a foil-wrapped acrylic block"><figcaption data-t="research.zoo.5"></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 6 · ACCELERATORS ══════════════ -->
+<section class="slide theme-cream fill" id="accel" data-label="Accelerators">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="accel.kicker"></p>
+      <div class="head-row">
+        <h2 class="rv" data-t="accel.title"></h2>
+        <p class="lead rv" data-t="accel.body"></p>
+      </div>
+    </header>
+    <div class="timeline" id="timeline">
+      <div class="tl-item rv"><img src="assets/img/sec4-cyric.webp" alt="Students at CYRIC, Tohoku University"><b data-t="accel.t1.name"></b><span data-t="accel.t1.year"></span><em data-t="accel.t1.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-uvsor.webp" alt="Student at the UVSOR synchrotron beamline"><b data-t="accel.t2.name"></b><span data-t="accel.t2.year"></span><em data-t="accel.t2.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-kek.webp" alt="Team at the KEK Photon Factory"><b data-t="accel.t3.name"></b><span data-t="accel.t3.year"></span><em data-t="accel.t3.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-cern.webp" alt="Sakura Particles team in helmets at CERN"><b data-t="accel.t4.name"></b><span data-t="accel.t4.year"></span><em data-t="accel.t4.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-jparc.webp" alt="Students overlooking the J-PARC experimental hall"><b data-t="accel.t5.name"></b><span data-t="accel.t5.year"></span><em data-t="accel.t5.beam"></em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 7 · GOING GLOBAL (full-bleed map) ══════════════ -->
+<section class="slide theme-blue fill" id="global" data-label="Going Global">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="global.kicker"></p>
+      <!-- the two numbers ride in the heading row, not on a row of their own:
+           every line of furniture up here comes straight off the map's height -->
+      <div class="head-row">
+        <h2 class="rv" data-t="global.title"></h2>
+        <p class="lead rv" data-t="global.body"></p>
+        <div class="stats mini">
+          <div class="stat rv" data-src="src.groups" tabindex="0"><span class="stat-n" data-count="112">0</span><span class="stat-l" data-t="global.stat.groups"></span></div>
+          <div class="stat rv" data-src="src.countries" tabindex="0"><span class="stat-n" data-count="28">0</span><span class="stat-l" data-t="global.stat.countries"></span></div>
+        </div>
+      </div>
+    </header>
+    <div class="stage global-stage">
+      <div class="map-wrap rv">
+        <div id="global-map" role="img" aria-label="World map with pins for Global Cosmic group member projects and Accel Kitchen partner sites"></div>
+      </div>
+      <p class="map-legend rv">
+        <span class="lg lg-network"></span><span data-t="global.legend.network"></span>
+        <span class="lg lg-partner"></span><span data-t="global.legend.partner"></span>
+        <span class="map-note" data-t="global.map.cap"></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 8 · THE STORM ══════════════ -->
+<section class="slide theme-navy fill" id="storm" data-label="The Storm" data-frags="2">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="storm.kicker"></p>
+      <div class="head-row">
+        <h2 class="rv" data-t="storm.title"></h2>
+        <p class="lead rv" data-t="storm.body"></p>
+      </div>
+    </header>
+    <div class="chips rv">
+      <span class="chip" data-t="storm.chip.1"></span>
+      <span class="chip" data-t="storm.chip.2"></span>
+      <span class="chip" data-t="storm.chip.3"></span>
+    </div>
+    <div class="stage storm-stage">
+      <figure class="chart-card dark rv">
+        <p class="chart-title" data-t="storm.chart.title"></p>
+        <div id="storm-chart" role="img" aria-label="Chart: muon rate at Chicago, Hawaii and Japan dipping together on May 11, 2024, compared with GOES solar proton flux"></div>
+      </figure>
+      <div class="storm-side">
+        <figure class="photo-card dark rv">
+          <img src="assets/img/sec6-zoom.webp" alt="Zoom call between Japanese and American high-school students">
+          <figcaption data-t="storm.cap.zoom"></figcaption>
+        </figure>
+        <p class="closing rv" data-t="storm.closing"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 9 · WORLD TOUR (full-bleed map) ══════════════ -->
+<section class="slide theme-cream fill" id="tour" data-label="World Tour">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="tour.kicker"></p>
+      <div class="head-row">
+        <h2 class="rv" data-t="tour.title"></h2>
+        <p class="lead rv" data-t="tour.body"></p>
+      </div>
+    </header>
+    <div class="stage">
+      <div class="map-wrap rv">
+        <div id="tour-map" role="img" aria-label="World map showing two delivery routes: 2026 Tokyo–Dakar–Natal–Neuquén–Santo Domingo, and 2025 Tokyo–Hong Kong–Chiang Mai–Yangon"></div>
+      </div>
+    </div>
+    <div class="tour-foot rv">
+      <p class="closing dark-text" data-t="tour.closing"></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ 11 · JOIN US ══════════════ -->
+<section class="slide theme-white fill" id="join" data-label="Join Us">
+  <div class="inner join-inner">
+    <p class="kicker rv" data-t="join.kicker"></p>
+    <h2 class="join-title rv" data-t="join.title"></h2>
+    <div class="quads rv">
+      <a class="quad q-blue" href="https://accel-kitchen.com/en/cosmicray/" target="_blank" rel="noopener">
+        <img src="assets/img/sec9-q-country.webp" alt="">
+        <b data-t="join.q1.head"></b><span data-t="join.q1.sub"></span>
+      </a>
+      <a class="quad q-red" href="https://shop.accel-kitchen.com/items/131852452" target="_blank" rel="noopener">
+        <img src="assets/img/sec9-q-detector.webp" alt="">
+        <b data-t="join.q2.head"></b><span data-t="join.q2.sub"></span>
+      </a>
+      <a class="quad q-yellow" href="https://accel-kitchen.com/event.html" target="_blank" rel="noopener">
+        <img src="assets/img/sec9-q-workshop.webp" alt="">
+        <b data-t="join.q3.head"></b><span data-t="join.q3.sub"></span>
+      </a>
+      <a class="quad q-olive" href="https://shop.accel-kitchen.com/" target="_blank" rel="noopener">
+        <img src="assets/img/sec9-q-handmade.webp" alt="">
+        <b data-t="join.q4.head"></b><span data-t="join.q4.sub"></span>
+      </a>
+    </div>
+    <p class="join-email rv"><a href="mailto:info@accel-kitchen.com" data-t="join.email"></a></p>
+    <div class="join-links rv">
+      <p data-t="join.links.title"></p>
+      <ul>
+        <li><a href="https://accel-kitchen.com/" target="_blank" rel="noopener" data-t="join.link.site"></a></li>
+        <li><a href="https://ippog.org/global-cosmic-rays-portal" target="_blank" rel="noopener" data-t="join.link.ippog"></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="slide-footer theme-navy" id="end" data-label="Thanks">
+  <div class="inner">
+    <svg class="footer-logo" role="img" aria-label="Accel Kitchen"><use href="#ak-logo"/></svg>
+    <p class="footer-ack" data-t="footer.ack"></p>
+    <p class="footer-credit"><span data-t="footer.credit"></span> · <span data-t="footer.help"></span></p>
+  </div>
+</footer>
+
+<!-- classic scripts (no modules) so the page also works when opened directly via file:// -->
+<script src="assets/js/content-en.js"></script>
+<script src="assets/data/worldmap-path.js"></script>
+<script src="assets/data/gcg-projects.js"></script>
+<script src="assets/data/detector-mesh.js"></script>
+<script src="assets/js/particles.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/exploded.js"></script>
+<script src="assets/js/sigchain.js"></script>
+<script src="assets/js/interactive.js"></script>
+<script src="assets/js/discvideo.js"></script>
+<script src="assets/js/presentation.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

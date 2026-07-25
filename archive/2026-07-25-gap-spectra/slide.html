@@ -1,0 +1,42 @@
+<!-- ============================================================
+     index.html から外した #gap スライド（2026-07-25）
+     戻すときは、この <section> を index.html の #demo と #model のあいだへ
+     そのまま貼り戻すだけでよい。CSS（.gap-* / .spectra-row / .spectrum /
+     .detector-fig / .det-badge）と文言（gap.*）は本体に残してある。
+     ============================================================ -->
+
+<!-- ══════════════ 3 · SPECTRA ══════════════ -->
+<section class="slide theme-white fill" id="gap" data-label="Spectra">
+  <!-- the exploded board runs the full slide height at left; the headline and the
+       spectra sit in the right column, as on the printed Japanese sheet -->
+  <div class="inner gap-inner">
+    <div class="gap-left">
+      <figure class="detector-fig rv">
+        <img src="assets/img/sec1-detector-v2.webp" data-t-alt="gap.alt.detector" data-zoom alt="">
+        <b class="det-badge badge-top" data-t="gap.badge.top"></b>
+      </figure>
+      <figure class="detector-fig rv">
+        <img src="assets/img/sec1-detector-v2-board.webp" data-t-alt="gap.alt.detector.board" data-zoom alt="">
+        <b class="det-badge badge-bottom" data-t="gap.badge.bottom"></b>
+      </figure>
+    </div>
+    <div class="gap-right">
+      <header class="slide-head">
+        <p class="kicker rv" data-t="gap.kicker"></p>
+        <h2 class="rv" data-t="gap.title"></h2>
+        <p class="lead rv" data-t="gap.body"></p>
+      </header>
+      <!-- side by side, no card frame: the plots themselves carry the slide -->
+      <div class="spectra-row">
+        <figure class="spectrum rv">
+          <figcaption data-t="gap.spec.plastic"></figcaption>
+          <img src="assets/img/plastic-spectrum.svg" data-t-alt="gap.alt.plastic" data-zoom alt="">
+        </figure>
+        <figure class="spectrum rv">
+          <figcaption data-t="gap.spec.csi"></figcaption>
+          <img src="assets/img/csi-spectrum.svg" data-t-alt="gap.alt.csi" data-zoom alt="">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

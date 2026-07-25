@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICHEP 2026 — 発表台本 / Talk Script</title>
+
+<style>
+/* ============================================================
+ * script.html — speaking script for the ICHEP 2026 talk.
+ * Standalone: no build, opens over file:// as well as http://.
+ * Design tokens mirror assets/css/style.css so the script reads
+ * as part of the same project — but the type is sized for
+ * READING ON PAPER, not for a projector.
+ * ============================================================ */
+
+@font-face {
+  font-family: 'Fredoka';
+  src: url('assets/fonts/fredoka-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('assets/fonts/inter-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --blue: #3860a8;
+  --blue-soft: #9dbcfb;
+  --red: #e85058;
+  --yellow: #f0b810;
+  --cream: #f0f0d8;
+  --navy: #141b2e;
+  --navy-card: #1e2745;
+  --ink: #161d2a;
+  --paper: #ffffff;
+  --muted: #55607a;
+
+  --head: 'Fredoka', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --jp: system-ui, 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 8px 26px rgba(20, 27, 46, .10);
+  --rule: rgba(20, 27, 46, .12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px 90px; }
+
+/* ---------- sticky toolbar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--navy); color: #fff;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 22px;
+  box-shadow: 0 2px 14px rgba(0,0,0,.28);
+}
+.bar .brand {
+  font-family: var(--head); font-weight: 600; font-size: 15px;
+  letter-spacing: .02em; margin-right: auto;
+}
+.bar .brand span { color: var(--blue-soft); font-weight: 400; }
+
+.tmr {
+  font-family: var(--head); font-weight: 600;
+  font-size: 26px; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  min-width: 96px; text-align: center;
+}
+.tmr.over { color: var(--red); }
+
+.bar button {
+  font: inherit; font-size: 13px; font-weight: 600;
+  padding: 6px 13px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(255,255,255,.08); color: #fff;
+  cursor: pointer;
+}
+.bar button:hover { background: rgba(255,255,255,.18); }
+.bar button.on { background: var(--red); border-color: var(--red); }
+
+.bar label {
+  font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; user-select: none;
+}
+
+/* ---------- masthead ---------- */
+.mast { padding: 40px 0 8px; }
+.mast .kick {
+  font-family: var(--head); font-size: 13px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--blue);
+}
+.mast h1 {
+  font-family: var(--head); font-weight: 600;
+  font-size: clamp(30px, 4.4vw, 46px); line-height: 1.14;
+  margin: 8px 0 14px;
+}
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden;
+}
+.facts div { background: var(--paper); padding: 11px 14px; }
+.facts dt {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.facts dd { margin: 3px 0 0; font-family: var(--head); font-weight: 600; font-size: 17px; }
+
+.callout {
+  margin: 20px 0 0; padding: 14px 18px;
+  border-left: 4px solid var(--yellow);
+  background: #fffaea; border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 15px;
+}
+.callout b { font-family: var(--head); }
+
+/* ---------- section rule ---------- */
+h2.sec {
+  font-family: var(--head); font-weight: 600;
+  font-size: 26px; margin: 52px 0 16px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--navy);
+}
+
+/* ---------- script card ---------- */
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 18px 0;
+  overflow: hidden;
+  border-left: 5px solid transparent;
+  transition: border-color .2s;
+}
+.card.now { border-left-color: var(--red); }
+
+.card-h {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 20px;
+  background: var(--navy-card); color: #fff;
+}
+.card.now .card-h { background: var(--red); }
+
+.num {
+  font-family: var(--head); font-weight: 600; font-size: 26px;
+  line-height: 1; opacity: .55; min-width: 34px;
+}
+.card-h .meta { flex: 1; min-width: 0; }
+.card-h .label {
+  font-family: var(--head); font-weight: 600; font-size: 17px;
+}
+.card-h .label code {
+  font: inherit; font-weight: 400; opacity: .6; font-size: 14px;
+}
+.card-h .onslide {
+  font-size: 13.5px; opacity: .78; margin-top: 3px;
+  font-style: italic;
+}
+.card-h .clock { text-align: right; flex-shrink: 0; }
+.card-h .tw {
+  display: block; font-family: var(--head); font-weight: 600;
+  font-size: 18px; font-variant-numeric: tabular-nums;
+}
+.card-h .budget { display: block; font-size: 11.5px; opacity: .72; margin-top: 2px; }
+.card-h .budget.warn { color: var(--yellow); opacity: 1; font-weight: 600; }
+
+.body { padding: 6px 20px 18px; }
+
+/* EN — the thing actually read aloud */
+.en {
+  font-size: 19.5px; line-height: 1.62;
+  padding: 14px 0 4px 16px;
+  border-left: 3px solid var(--blue);
+  margin: 12px 0;
+}
+.en p { margin: 0 0 .72em; }
+.en p:last-child { margin-bottom: 0; }
+.en b { font-weight: 700; color: var(--blue); }
+.en em { font-style: normal; background: #fff2c4; padding: 0 2px; border-radius: 3px; }
+
+/* JA — reference translation */
+.ja {
+  font-family: var(--jp);
+  font-size: 15px; line-height: 1.85; color: var(--muted);
+  padding: 10px 0 4px 16px;
+  border-left: 3px solid var(--rule);
+  margin: 12px 0;
+}
+.ja p { margin: 0 0 .55em; }
+.ja p:last-child { margin-bottom: 0; }
+body.hide-ja .ja { display: none; }
+
+/* NOTE / CUE strips */
+.note, .cue {
+  font-family: var(--jp);
+  font-size: 14px; line-height: 1.7;
+  padding: 9px 14px; border-radius: 9px; margin: 9px 0 0;
+  display: flex; gap: 9px; align-items: flex-start;
+}
+.note { background: #fffaea; }
+.cue  { background: #fdeef0; }
+.note::before { content: "💡"; flex-shrink: 0; }
+.cue::before  { content: "⌨"; flex-shrink: 0; font-size: 15px; }
+.note b, .cue b { font-family: var(--jp); }
+kbd {
+  font-family: var(--head); font-size: .88em; font-weight: 600;
+  background: #fff; border: 1px solid var(--rule);
+  border-bottom-width: 2px; border-radius: 5px; padding: 0 5px;
+}
+
+/* optional-expansion block */
+.opt {
+  margin: 12px 0 0; padding: 11px 15px;
+  border: 1px dashed var(--blue); border-radius: 9px;
+  background: #f4f8ff; font-size: 15px;
+}
+.opt .tag {
+  font-family: var(--head); font-weight: 600; font-size: 11px;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--blue);
+  display: block; margin-bottom: 4px;
+}
+.opt .oen { font-family: var(--body); }
+.opt .oja { font-family: var(--jp); color: var(--muted); font-size: 13.5px; margin-top: 5px; }
+body.hide-ja .opt .oja { display: none; }
+
+/* ---------- Q&A ---------- */
+.qa { background: var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.qa details { border-bottom: 1px solid var(--rule); }
+.qa details:last-child { border-bottom: 0; }
+.qa summary {
+  font-family: var(--jp); font-weight: 600; font-size: 15.5px;
+  padding: 13px 18px; cursor: pointer; list-style: none;
+  display: flex; gap: 10px; align-items: baseline;
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before {
+  content: "Q"; font-family: var(--head); color: var(--red);
+  font-size: 14px; flex-shrink: 0;
+}
+.qa summary:hover { background: #f7f9fd; }
+.qa .ans { padding: 0 18px 16px 40px; }
+.qa .ans .aen { font-size: 16.5px; line-height: 1.6; }
+.qa .ans .aja { font-family: var(--jp); font-size: 14px; color: var(--muted); margin-top: 7px; line-height: 1.8; }
+body.hide-ja .qa .ans .aja { display: none; }
+
+/* ---------- timing table ---------- */
+table.tt { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+table.tt th, table.tt td { padding: 8px 13px; text-align: left; border-bottom: 1px solid var(--rule); font-size: 14.5px; }
+table.tt th { background: var(--navy-card); color: #fff; font-family: var(--head); font-weight: 600; font-size: 13px; letter-spacing: .04em; }
+table.tt td.t { font-family: var(--head); font-weight: 600; font-variant-numeric: tabular-nums; }
+table.tt tr:last-child td { border-bottom: 0; }
+table.tt tr.now td { background: #fdeef0; }
+table.tt td.w { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.tot {
+  margin-top: 12px; font-family: var(--head); font-weight: 600; font-size: 17px;
+  padding: 12px 16px; background: var(--navy); color: #fff; border-radius: var(--radius);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+
+/* ---------- print ---------- */
+@media print {
+  body { background: #fff; font-size: 10.5pt; }
+  .bar, .callout { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .card, .qa, table.tt { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; page-break-inside: avoid; }
+  .card-h { background: #eee !important; color: #000 !important; }
+  .card.now { border-left-color: transparent; }
+  .en { font-size: 12pt; }
+  .qa details { break-inside: avoid; }
+  .qa .ans { display: block !important; }
+  h2.sec { break-after: avoid; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bar">
+  <div class="brand">ICHEP 2026 <span>· 発表台本 / speaking script</span></div>
+  <div class="tmr" id="tmr">0:00</div>
+  <button id="btnRun">▶ Start</button>
+  <button id="btnReset">Reset</button>
+  <label><input type="checkbox" id="cbJa" checked> 日本語対訳</label>
+</div>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kick">Education &amp; Outreach · Contribution 56</div>
+  <h1>Global Expansion of a Student-Built Cosmic-Ray Detector<br>and an International Observation Network for Schools</h1>
+  <dl class="facts">
+    <div><dt>発表者</dt><dd>TANAKA, Kazuo</dd></div>
+    <div><dt>日時</dt><dd>2026-07-31 (Fri) 10:00</dd></div>
+    <div><dt>会場</dt><dd>ICHEP 2026 · Natal, Brazil</dd></div>
+    <div><dt>持ち時間</dt><dd>15 min スロット</dd></div>
+    <div><dt>目標発話</dt><dd>12:00</dd></div>
+    <div><dt>スライド</dt><dd>12 ステップ</dd></div>
+  </dl>
+
+  <div class="callout">
+    <b>時間設計について。</b>
+    ICHEP のパラレルセッション 15 分枠は通例「12 分講演＋3 分質疑」。本台本は <b>12:00 ちょうど</b>を目標に組んであります。
+    発話速度は非ネイティブ・国際聴衆向けの <b>125 wpm</b> 想定（意識してゆっくり話す速度）。
+    もし座長から「15 分フルに使ってよい」と言われた場合は、各所の
+    <span style="border:1px dashed var(--blue);border-radius:5px;padding:0 5px;color:var(--blue);font-weight:600;">＋ 任意拡張</span>
+    ブロックを足してください（全部足して +2:40）。
+    <br><br>
+    <b style="color:var(--red)">未配分の 40 秒があります。</b>
+    「And it gives back real spectra.」（旧 <code>#gap</code>、3:10→3:50）をデッキから外したため、
+    その 40 秒がどのカードにも割り当てられていません。各カードの持ち時間は撤去前のままなので、
+    このままだと発話は <b>11:20</b> で終わります。12:00 ちょうどに戻すなら、40 秒をどこかへ
+    振ってください（実スペクトルの話は 02 <code>#demo</code> の右パネルに残っているので、
+    そこを厚くするのが素直です）。外したスライドと台本カードは
+    <code>archive/2026-07-25-gap-spectra/</code> にそのまま置いてあります。
+    <br><br>
+    上のタイマーを走らせると、今いるべきスライドのカードが<b style="color:var(--red)">赤</b>くハイライトされます。
+  </div>
+</header>
+
+<h2 class="sec">台本 / Script</h2>
+
+<!-- ============ 00 · HERO ============ -->
+<article class="card" data-start="0" data-end="50" data-slide="00" data-label="Hello · #hero">
+  <div class="card-h">
+    <div class="num">00</div>
+    <div class="meta">
+      <div class="label">Hello <code>#hero</code></div>
+      <div class="onslide">“Cosmic rays are falling on you — right now.”</div>
+    </div>
+    <div class="clock"><span class="tw">0:00→0:50</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>Good morning. Right now, while you are sitting here, <b>about one muon per second is passing through your head</b>. Through mine too. They started at a supernova, they hit the top of our atmosphere, and they end their journey in this room.</p>
+      <p>I'm Kazuo Tanaka, from Accel Kitchen and Waseda University, and I coordinate <b>IPPOG's Global Cosmic group</b>.</p>
+      <p>For the next twelve minutes I want to convince you of one thing: <em>school students can measure those particles themselves</em> — and once you put the tool in their hands, they do real research with it.</p>
+    </div>
+    <div class="ja">
+      <p>おはようございます。今この瞬間、みなさんが座っているあいだにも、毎秒1個ほどのミューオンが頭を通り抜けています。私の頭も同じです。超新星から出発し、大気の上端にぶつかり、そしてこの部屋で旅を終える。</p>
+      <p>Accel Kitchen と早稲田大学の田中和夫です。IPPOG の Global Cosmic グループの取りまとめもしています。</p>
+      <p>これからの12分で、ひとつだけ納得していただきたいことがあります。それは「高校生は自分でこの粒子を測れる」ということ。そして道具さえ手に渡せば、彼らはそれで本物の研究をする、ということです。</p>
+    </div>
+    <div class="note"><span><b>冒頭の "one muon per second" で手を頭上にかざす。</b>ここで一拍おいて会場を見渡す。星空アニメが背景で動いているので急がない。<br>自己紹介は速く。肩書きは3つ並べるだけで説明しない。</span></div>
+    <div class="cue"><span>タイトルスライドで開始。<b>まだ <kbd>→</kbd> は押さない。</b>“for the next twelve minutes…” を言い終えてから送る。</span></div>
+  </div>
+</article>
+
+<!-- ============ 01 · ANYWHERE ============ -->
+<article class="card" data-start="50" data-end="100" data-slide="01" data-label="Anywhere · #anywhere">
+  <div class="card-h">
+    <div class="num">01</div>
+    <div class="meta">
+      <div class="label">Anywhere <code>#anywhere</code></div>
+      <div class="onslide">“Cosmic rays reach everywhere. So anyone can measure them.”</div>
+    </div>
+    <div class="clock"><span class="tw">0:50→1:40</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>Cosmic rays have a property that almost nothing else in our field has. <b>They arrive everywhere.</b> You don't need a beamline. You don't need a permit. You don't need to be anywhere near a laboratory. A student in a classroom in Dakar and a student in Tokyo see the same particles.</p>
+      <p>That is the whole opportunity. <em>If the signal comes to you, then anyone can measure it</em> — as long as somebody puts a detector in their hands.</p>
+      <p>So far we have put about <b>three hundred</b> detectors into students' hands. <b>Two hundred</b> students are running their own studies. And <b>fifty</b> of those are projects the students proposed themselves.</p>
+    </div>
+    <div class="ja">
+      <p>宇宙線には、この分野の他のほとんど何にもない性質があります。どこにでも降ってくる。ビームラインも要らない、許可も要らない、研究所の近くにいる必要もない。ダカールの教室の生徒も、東京の生徒も、同じ粒子を見ています。</p>
+      <p>これが機会のすべてです。信号のほうから来てくれるなら、誰でも測れる。誰かが検出器を手渡しさえすれば。</p>
+      <p>これまでに約300台の検出器を生徒の手に渡しました。200人が自分の研究を走らせています。そのうち50件は、生徒自身が提案したテーマです。</p>
+    </div>
+    <div class="note"><span>数字カードはカウントアップ<b>アニメが走る</b>ので、300 / 200 / 50 は<b>アニメに合わせて一拍ずつ置く</b>ように読む。速く読むと数字が追いつかない。<br>19カ国の国旗列はここでは<b>触れない</b>（スライド08で回収する）。</span></div>
+    <div class="cue"><span>数字を言い終えたら <kbd>→</kbd>。</span></div>
+  </div>
+</article>
+
+<!-- ============ 02 · THE GAP ============ -->
+<article class="card" data-start="100" data-end="190" data-slide="02" data-label="The Gap · #demo">
+  <div class="card-h">
+    <div class="num">02</div>
+    <div class="meta">
+      <div class="label">The Gap <code>#demo</code></div>
+      <div class="onslide">“Chemistry has beakers. What does particle physics have?”</div>
+    </div>
+    <div class="clock"><span class="tw">1:40→3:10</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>Here is the problem we ran into. In a chemistry class, every student gets a beaker. In biology, a microscope. <b>What does a school get for particle physics?</b> Usually a video — or a photograph of a detector somebody else built.</p>
+      <p>So we built the beaker. It's palm-sized, the students assemble it themselves, and it plugs into any laptop over USB.</p>
+      <p>Let me take it apart. A <b>plastic scintillator</b> on top. Underneath, a <b>silicon photomultiplier</b> on its own board. The main board carries an OLED counter, coincidence ports so you can stack two of them, and an Arduino with an SD logger — so it runs standalone, with no computer, for weeks.</p>
+      <p>And this is what happens inside. A muon arrives. It leaves a flash of scintillation light. The SiPM turns that flash into an electrical pulse. The counter goes up by one.</p>
+      <p>That's it. <em>That is the entire physics of the instrument</em> — and a fifteen-year-old can hold all of it in their head.</p>
+    </div>
+    <div class="ja">
+      <p>私たちがぶつかった問題はこれです。化学の授業では生徒全員にビーカーが配られる。生物なら顕微鏡。では素粒子物理で学校は何を手にするのか。たいていは動画か、誰か他人が作った検出器の写真です。</p>
+      <p>だから、そのビーカーを作りました。手のひらサイズ、組み立てるのは生徒自身、USBでどのノートPCにもつながります。</p>
+      <p>分解してみます。上にプラスチックシンチレータ。その下に、専用基板に載ったシリコン光電子増倍素子（SiPM）。メイン基板にはOLEDのカウンタ、2台重ねるための同時計数ポート、そしてArduinoとSDロガー。だからPCなしで単体のまま何週間も動きます。</p>
+      <p>中で起きていることはこうです。ミューオンが飛び込む。シンチレーション光が光る。SiPMがそれを電気パルスに変える。カウンタが1つ増える。</p>
+      <p>それだけです。これがこの装置の物理のすべてで、15歳が頭のなかに丸ごと入れられる量です。</p>
+    </div>
+    <div class="note"><span><b>この talk で一番長いスライド（90秒）。焦らない。</b><br>
+    "What does a school get…?" のあとに<b>2秒の沈黙</b>を置く。ここが問題提起の核。<br>
+    部品を挙げるときは、<b>3D上のラベルが出る順に</b>指で追う（scintillator → sensor board → SiPM → main board → OLED → coincidence → Arduino）。<br>
+    「A muon arrives / light / pulse / count」の4段は<b>3Dアニメの4ステージと同期</b>させる。1段ずつ短く切って読む。<br>
+    右の <b>PULSE → SPECTRUM</b> は、3Dの黄色いパルスが Arduino に届いた瞬間から動き出す。上のレーンで最初の1〜2発を<b>ゆっくり</b>処理して見せ（生波形 → 増幅 → ピークホールド → 閾値でピーク値を取得）、そのあとパルスが<b>次々に流れて下の ADC ヒストグラムが埋まっていく</b>。<b>γ/β の低エネルギー側と宇宙線の高エネルギー側の2山に分かれていく</b>のがヤマ。この2山が、<b>実機が返してくる本物のスペクトルそのもの</b>（実スペクトルの専用スライドは外したので、<b>その話はここで完結させる</b>）。<b>ここは黙って見せてよい</b>。<br>
+    時間が余ったときだけスライダーを触る：<b>GAIN を上げる → 2山が右へ寄り宇宙線側が飽和（saturating）</b>、<b>Threshold を上げる → γ/β の山が削れて消える</b>。触ると自動再生は止まり、以後は手動。</span></div>
+    <div class="cue"><span>アニメが終わっていたら <b>replay ボタン</b>を押してから語りに入る（3Dと右パネルが両方とも頭から流れ、ヒストグラムも空から埋め直す）。<br>語り終えて <kbd>→</kbd>。</span></div>
+    <div class="opt">
+      <span class="tag">＋ 任意拡張 (+25s)</span>
+      <div class="oen">“And the cost matters here. A commercial cosmic-ray teaching setup runs into the thousands of euros. This one is built from parts a school can actually afford — which is the only reason we can lend three hundred of them out at no charge.”</div>
+      <div class="oja">「そしてここではコストが効いてきます。市販の宇宙線教材は数千ユーロ規模。これは学校が現実に手が届く部品でできている。300台を無償で貸し出せている理由はそこにあります。」</div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ 03 · THE MODEL ============ -->
+<article class="card" data-start="230" data-end="320" data-slide="03" data-label="The Model · #model">
+  <div class="card-h">
+    <div class="num">03</div>
+    <div class="meta">
+      <div class="label">The Model <code>#model</code></div>
+      <div class="onslide">“A research lab in your living room”</div>
+    </div>
+    <div class="clock"><span class="tw">3:50→5:20</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>So here is the model — and this is really the heart of the talk.</p>
+      <p>About <b>three hundred students a year</b> assemble a detector. <em>We lend them free of charge; the student pays nothing.</em> Roughly a hundred of them go on to measure something at home — and while they measure, <b>we join them on Zoom</b>. A mentor sits with them while the run is going.</p>
+      <p>Some outgrow the kit and <b>design and build a detector of their own</b>. Those students take it to a beamline, or fly it under a weather balloon.</p>
+      <p>Then they present: about <b>a hundred conference talks a year, and around three papers</b>.</p>
+      <p>And here is the part that makes it sustainable. <b>The graduates come back as mentors.</b> The students who were measuring in their living room three years ago are the ones now on the Zoom call with the next cohort. <em>We are not the bottleneck — they are the capacity.</em></p>
+    </div>
+    <div class="ja">
+      <p>これがモデルです。ここがこの発表の核心です。</p>
+      <p>年に約300人が検出器を組み立てます。貸し出しは無償で、生徒の負担はゼロ。そのうち約100人が自宅で何かを測りに進みます。そして測っているあいだ、私たちはZoomで一緒にいる。測定が走っている最中に、メンターが横についている。</p>
+      <p>何人かはキットを卒業して、自分の検出器を設計して作ります。その生徒たちはそれをビームラインに持ち込むか、気球で飛ばす。</p>
+      <p>そして発表する。年間およそ100件の学会発表と、3本ほどの論文です。</p>
+      <p>そして、この仕組みを持続可能にしているのがここ。卒業生がメンターとして戻ってくる。3年前にリビングで測っていた生徒が、いま次の代とZoomで話している。ボトルネックは私たちではなく、彼らこそが供給能力なのです。</p>
+    </div>
+    <div class="note"><span><b>「無償貸与」はスライドに一切書かれていない。必ず口で言う。</b>ここを落とすと質疑が全部コストの話になる。<br>
+    円形ノードのループを<b>指でなぞりながら</b>話すと図が読める。最後の "graduates come back as mentors" で<b>ループの矢印を指す</b>。<br>
+    締めの一文 “We are not the bottleneck — they are the capacity.” は<b>ゆっくり、強く</b>。この talk で一番効く1文。</span></div>
+    <div class="cue"><span>締めの1文のあと一拍おいて <kbd>→</kbd>。</span></div>
+    <div class="opt">
+      <span class="tag">＋ 任意拡張 (+20s)</span>
+      <div class="oen">“The community runs year-round on Discord — that's where the mentoring actually lives, not in scheduled classes. And once a year we all meet in person, nationwide.”</div>
+      <div class="oja">「コミュニティは Discord で通年動いています。メンタリングが実際に起きているのは授業ではなくそこです。年に一度は全国で集まって直接会います。」</div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ 04 · RESEARCH MAP ============ -->
+<article class="card" data-start="320" data-end="370" data-slide="04" data-label="Research map · #research">
+  <div class="card-h">
+    <div class="num">04</div>
+    <div class="meta">
+      <div class="label">Research map <code>#research</code></div>
+      <div class="onslide">“Seventeen fields of student research” — full-bleed 図</div>
+    </div>
+    <div class="clock"><span class="tw">5:20→6:10</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>So what do they actually study? <b>Seventeen fields</b> so far — and I want to be clear: <em>we did not assign these. The students proposed them.</em></p>
+      <p>Let me pick four. One team logged the muon flux every minute while <b>climbing Mount Fuji</b>, and measured a factor of four at the summit. Another watched for <b>gamma-ray glows</b> as a thundercloud passed overhead. A third did <b>muography of a kofun</b> — a fifteen-hundred-year-old Japanese burial mound — from a hut built against the slope. And one student sailed on an <b>icebreaker to both poles</b>, tracking how the geomagnetic cutoff rigidity shifted along the way.</p>
+    </div>
+    <div class="ja">
+      <p>では実際に何を研究しているのか。これまでに17分野。はっきり言っておきたいのは、これらは私たちが割り当てたテーマではないということ。生徒が提案したものです。</p>
+      <p>4つだけ挙げます。あるチームは富士山を登りながら毎分ミューオンフラックスを記録し、山頂で4倍を測定した。別のチームは雷雲が頭上を通過するあいだガンマ線グローを狙った。3組目は古墳のミューオグラフィ。1500年前の日本の墳墓を、斜面に建てた小屋から測った。そしてある生徒は砕氷船で両極へ航海し、航路に沿って地磁気カットオフ剛性がどう変わるかを追いました。</p>
+    </div>
+    <div class="note"><span><b>17個すべてを読み上げない。</b>4つだけ。残りは絵が語る。<br>
+    “we did not assign these” を<b>強調</b>。教員主導ではないことがこの talk の主張の一部。<br>
+    このスライドは全面イラストなので、<b>4例それぞれのラベルを指し示す</b>と場所が伝わる。</span></div>
+    <div class="cue"><span>時間に余裕がなければ<b>ピンはクリックしない</b>（詳細パネルは開かない）。開くと戻す操作が要り、確実に押す。4例を言い終えたら <kbd>→</kbd>。</span></div>
+    <div class="opt">
+      <span class="tag">＋ 任意拡張 (+25s) — ピンを1つだけ開く</span>
+      <div class="oen">“Let me open one. [click <b>Satellite data</b>] GOES fixes the timing of a solar flare from orbit; the student's own ground counts then show the Forbush decrease that follows. A school detector and a NOAA satellite, on the same plot.”</div>
+      <div class="oja">「ひとつ開いてみます。［Satellite data をクリック］GOESが軌道上からフレアの時刻を決め、生徒自身の地上カウントがそのあとのフォーブッシュ減少を示す。学校の検出器とNOAAの衛星が同じプロットに載っています。」<br>※ この拡張を使うとスライド09への伏線になる。閉じるのは <kbd>Esc</kbd>。</div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ 05 · BEYOND THE KIT ============ -->
+<article class="card" data-start="370" data-end="410" data-slide="05" data-label="Beyond the Kit · #research2">
+  <div class="card-h">
+    <div class="num">05</div>
+    <div class="meta">
+      <div class="label">Beyond the Kit <code>#research2</code></div>
+      <div class="onslide">“Real labs — and detectors they design themselves”</div>
+    </div>
+    <div class="clock"><span class="tw">6:10→6:50</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>Two things grow out of that.</p>
+      <p>First, <b>real laboratories start taking them seriously</b> — Tokyo for muography, Kyoto for thunderclouds, JAMSTEC for deep-sea samples, Kuraray for scintillating fibres. These are collaborations, not field trips.</p>
+      <p>Second — and this is my favourite part — <b>when the kit isn't enough, they build what they need.</b> A gamma-ray tracker. A time-of-flight system. A Cherenkov block. A camera trigger for a cloud chamber. <em>All designed by school students.</em></p>
+    </div>
+    <div class="ja">
+      <p>そこから2つのことが育ちます。</p>
+      <p>ひとつめ。本物の研究室が彼らを真剣に相手にしはじめる。ミューオグラフィなら東京、雷雲なら京都、深海試料ならJAMSTEC、シンチレーションファイバーならクラレ。これは社会科見学ではなく共同研究です。</p>
+      <p>ふたつめ。これが私のいちばん好きな部分ですが、キットで足りなくなると、彼らは必要なものを自分で作る。ガンマ線トラッカー、飛行時間測定系、チェレンコフブロック、霧箱のカメラトリガー。すべて高校生の設計です。</p>
+    </div>
+    <div class="note"><span>“collaborations, not field trips” は<b>間を置いて</b>言う。ここは聴衆（研究者）に効く。<br>自作機の列挙は<b>速く畳みかける</b>——量で押すところ。</span></div>
+    <div class="cue"><span>列挙を言い切ってすぐ <kbd>→</kbd>（勢いをスライド07に渡す）。</span></div>
+  </div>
+</article>
+
+<!-- ============ 06 · ACCELERATORS ============ -->
+<article class="card" data-start="410" data-end="450" data-slide="06" data-label="Accelerators · #accel">
+  <div class="card-h">
+    <div class="num">06</div>
+    <div class="meta">
+      <div class="label">Accelerators <code>#accel</code></div>
+      <div class="onslide">“Student-designed experiments at real accelerators”</div>
+    </div>
+    <div class="clock"><span class="tw">6:50→7:30</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>And some of those designs end up on <b>real beams</b>. Heavy ions at CYRIC. X-rays at UVSOR. Electrons at KEK Photon Factory. Muons at CERN. And muons again at J-PARC, this year and next.</p>
+      <p><em>Every one of these experiments was proposed by a school student.</em></p>
+      <p>The CERN one is <b>Beamline for Schools</b> — our team won it, out of <b>four hundred and sixty-one</b> teams worldwide. They designed the experiment, and then they ran it with a real beam.</p>
+    </div>
+    <div class="ja">
+      <p>そしてその設計のいくつかは、本物のビームに載ります。CYRICで重イオン、UVSORでX線、KEK Photon Factoryで電子、CERNでミューオン。そしてJ-PARCで今年と来年、またミューオン。</p>
+      <p>これらの実験はすべて、高校生が提案したものです。</p>
+      <p>CERNのものは Beamline for Schools。私たちのチームが、世界461チームのなかから優勝しました。実験を設計し、そして本物のビームで走らせた。</p>
+    </div>
+    <div class="note"><span><b>BL4S の「461チーム中優勝」はスライドに小さくしか出ていない。必ず口で言う。</b>この聴衆（CERN関係者が多い）に最も刺さる実績。<br>加速器名は<b>タイムライン上を左から右へ指でなぞる</b>。</span></div>
+    <div class="cue"><span>“…with a real beam.” のあと <kbd>→</kbd>。ここから話が国際展開に切り替わる。</span></div>
+  </div>
+</article>
+
+<!-- ============ 07 · GOING GLOBAL ============ -->
+<article class="card" data-start="450" data-end="520" data-slide="07" data-label="Going Global · #global">
+  <div class="card-h">
+    <div class="num">07</div>
+    <div class="meta">
+      <div class="label">Going Global <code>#global</code></div>
+      <div class="onslide">“A worldwide network of cosmic-ray classrooms”</div>
+    </div>
+    <div class="clock"><span class="tw">7:30→8:40</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>Now — none of this is specific to Japan. Cosmic rays don't respect borders, and neither should the programme.</p>
+      <p>Accel Kitchen coordinates <b>IPPOG's Global Cosmic group</b>. We have supported students in <b>nineteen countries</b> directly — detectors, data, and students shared across borders.</p>
+      <p>And the wider community is bigger still. At <b>International Cosmic Day last year, a hundred and twelve groups took part, from twenty-eight countries</b>.</p>
+      <p>Every pin on this map is a project you could join tomorrow. The blue pins are IPPOG Global Cosmics members — Cosmic Ray e-Lab in the US, Netzwerk Teilchenwelt in Germany, OCRA and EEE in Italy, CREDO in Poland, CosMIX in France, CallioLab fourteen hundred metres down a Finnish mine. The red pins are our own partner institutions.</p>
+      <p><em>If you work on outreach in your country, there is very likely already a node near you.</em></p>
+    </div>
+    <div class="ja">
+      <p>さて、ここまでの話は日本に固有のものではありません。宇宙線は国境を尊重しないし、このプログラムもそうあるべきではない。</p>
+      <p>Accel Kitchen は IPPOG の Global Cosmic グループの取りまとめをしています。私たちが直接支援した生徒がいるのは19カ国。検出器も、データも、生徒自身も国境を越えて共有されています。</p>
+      <p>そしてより広いコミュニティはもっと大きい。昨年の International Cosmic Day には、28カ国から112グループが参加しました。</p>
+      <p>この地図のピンはどれも、明日にでも参加できるプロジェクトです。青いピンは IPPOG Global Cosmics のメンバー。米国の Cosmic Ray e-Lab、ドイツの Netzwerk Teilchenwelt、イタリアの OCRA と EEE、ポーランドの CREDO、フランスの CosMIX、フィンランドの鉱山地下1444メートルの CallioLab。赤いピンは私たち自身のパートナー機関です。</p>
+      <p>もしあなたが自国でアウトリーチをしているなら、すでに近くにノードがある可能性が高い。</p>
+    </div>
+    <div class="note"><span><b>⚠ 19カ国と28カ国を絶対に混同しない。</b><br>
+    ・<b>19カ国</b>＝Accel Kitchen が直接支援した実績<br>
+    ・<b>28カ国 / 112グループ</b>＝International Cosmic Day 2025 の参加規模（他団体を含む全体）<br>
+    2つを<b>別の文</b>として言い切る。ひと息で続けると同一の数字だと誤解される。<br><br>
+    プロジェクト名の列挙は<b>速く</b>。全部覚えてもらう必要はなく「たくさんある」が伝わればよい。<br>
+    最後の1文で<b>会場を見渡す</b>——ここが Education &amp; Outreach セッションで一番の勧誘ポイント。</span></div>
+    <div class="cue"><span>ピンは<b>クリックしない</b>（ポップオーバーが開くと <kbd>→</kbd> が効かなくなる。開いてしまったら <kbd>Esc</kbd>）。<br>最後の1文のあと <kbd>→</kbd>。</span></div>
+  </div>
+</article>
+
+<!-- ============ 08 · THE STORM ============ -->
+<article class="card" data-start="520" data-end="600" data-slide="08" data-label="The Storm · #storm">
+  <div class="card-h">
+    <div class="num">08</div>
+    <div class="meta">
+      <div class="label">The Storm <code>#storm</code> · <b style="color:#f0b810">2回送り</b></div>
+      <div class="onslide">“Teenagers caught the Sun pushing back the Galaxy”</div>
+    </div>
+    <div class="clock"><span class="tw">8:40→10:00</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>Let me finish the science with one story.</p>
+      <p><b>May 2024.</b> The strongest geomagnetic storm since 2003 — a G5. Most of the world experienced it as auroras, further south than anyone alive remembers.</p>
+      <p><em>Our students experienced something else.</em></p>
+    </div>
+    <div class="ja">
+      <p>科学のパートは、ひとつの物語で締めます。</p>
+      <p>2024年5月。2003年以来最強の地磁気嵐、G5。世界の大半はこれをオーロラとして経験しました。誰も見たことがないほど南まで出たオーロラとして。</p>
+      <p>私たちの生徒は、別のものを経験していた。</p>
+    </div>
+    <div class="cue"><span><b>ここで1回目の <kbd>→</kbd>。</b>このスライドはフラグメントが2つある（<code>data-frags="2"</code>）。押すとチャートが出る。<b>次のスライドには行かない。</b></span></div>
+    <div class="en">
+      <p>When a coronal mass ejection sweeps past Earth, <b>its magnetic field pushes galactic cosmic rays away from us</b>. The muon rate at ground level drops. It's called a <b>Forbush decrease</b>.</p>
+      <p>Students in <b>Japan</b> and students in <b>Chicago</b> both caught it — independently, on opposite sides of the Pacific. About a fifteen percent dip, and roughly four days to recover. You can see the GOES proton flux rising just before the muon rate falls.</p>
+      <p>Then they got on a call together and <b>compared their two datasets</b>.</p>
+      <p><em>Teenagers, with a free detector, measured the Sun pushing back the Galaxy.</em> That is the whole argument of this talk, in one plot.</p>
+    </div>
+    <div class="ja">
+      <p>コロナ質量放出が地球のそばを通過すると、その磁場が銀河宇宙線を我々から押しのけます。地上のミューオン計数率が下がる。これがフォーブッシュ減少です。</p>
+      <p>日本の生徒と、シカゴの生徒が、太平洋の反対側で、それぞれ独立にこれを捉えました。落ち込みは約15％、回復に約4日。ミューオン計数率が下がる直前にGOESの陽子フラックスが立ち上がっているのが見えます。</p>
+      <p>そして彼らは通話でつながって、2つのデータセットを比較した。</p>
+      <p>10代の子どもたちが、無償の検出器で、太陽が銀河を押し返すのを測った。この発表の主張のすべてが、この1枚のプロットに入っています。</p>
+    </div>
+    <div class="note"><span><b>この talk の山場。ここに一番時間を使ってよい。</b><br>
+    “Our students experienced something else.” のあと<b>3秒黙る</b>。それから <kbd>→</kbd> を押す。この間がいちばん効く。<br>
+    Forbush decrease の物理は<b>1文で正確に</b>——聴衆は物理屋なので雑にすると信用を失う。<br>
+    グラフでは<b>GOESの立ち上がり → ミューオンの落ち込み</b>の順に指す（因果の順）。<br>
+    最後の2文は<b>スライドの本文を読み上げない</b>。目を上げて会場に向かって言う。</span></div>
+    <div class="cue"><span>語り終えたら <b>2回目の <kbd>→</kbd></b> で次のスライドへ。<br>※ 押した回数を見失ったら、右端のプログレスドットで現在位置を確認できる。</span></div>
+  </div>
+</article>
+
+<!-- ============ 09 · WORLD TOUR ============ -->
+<article class="card" data-start="600" data-end="650" data-slide="09" data-label="World Tour · #tour">
+  <div class="card-h">
+    <div class="num">09</div>
+    <div class="meta">
+      <div class="label">World Tour <code>#tour</code></div>
+      <div class="onslide">“We deliver detectors around the world” · YOU ARE HERE</div>
+    </div>
+    <div class="clock"><span class="tw">10:00→10:50</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>Which brings me to why I am standing here.</p>
+      <p>We are taking detectors around the world <b>in person</b>. Two summers, one lap. Last year: Hong Kong, Chiang Mai, Yangon. This year: <b>Dakar</b> — done, two weeks ago. <b>Natal</b> — today. Then <b>Neuquén</b> in Argentina, and <b>Santo Domingo</b> in the Dominican Republic.</p>
+      <p>Every stop leaves behind a detector <em>and a team that knows how to use it</em>. Not a donation — a node.</p>
+      <p><b>You are here.</b> This pin is this room.</p>
+      <p><em>Your school could be the next pin.</em></p>
+    </div>
+    <div class="ja">
+      <p>そして、なぜ私がここに立っているのか、という話になります。</p>
+      <p>私たちは検出器を、自分で運んで世界を回っています。二夏で一周。昨年は香港、チェンマイ、ヤンゴン。今年はダカール——2週間前に完了。ナタール——今日。そのあとアルゼンチンのネウケン、ドミニカ共和国のサントドミンゴ。</p>
+      <p>どの寄港地にも、検出器と、それを使える人のチームを残してきます。寄付ではなく、ノードです。</p>
+      <p>あなたは今ここにいる。このピンがこの部屋です。</p>
+      <p>あなたの学校が、次のピンになりうる。</p>
+    </div>
+    <div class="note"><span><b>“Natal — today.” で YOU ARE HERE マーカーを指す。</b>会場が沸くポイント。ここで一拍。<br>
+    “Not a donation — a node.” は<b>切って強く</b>。援助ではなく協働だという position 表明。<br>
+    最後の1文で<b>次のスライド（Join Us）への橋渡し</b>になっているので、言い終えてすぐ送る。</span></div>
+    <div class="cue"><span>“…the next pin.” と同時に <kbd>→</kbd>。</span></div>
+    <div class="opt">
+      <span class="tag">＋ 任意拡張 (+20s)</span>
+      <div class="oen">“Each visit is about a week: we install the detector, run a build workshop with the students, take a first joint measurement with a Japanese school, and leave the local team running. After that they're on the network — the mentoring continues online.”</div>
+      <div class="oja">「訪問は1回およそ1週間。検出器を設置し、生徒と組み立てワークショップをやり、日本の学校と最初の共同測定をし、現地チームが自走する状態にして離れます。そのあとはネットワークの一員で、メンタリングはオンラインで続きます。」</div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ 10 · JOIN US ============ -->
+<article class="card" data-start="650" data-end="690" data-slide="10" data-label="Join Us · #join">
+  <div class="card-h">
+    <div class="num">10</div>
+    <div class="meta">
+      <div class="label">Join Us <code>#join</code></div>
+      <div class="onslide">“CONTACT ME!” · info@accel-kitchen.com</div>
+    </div>
+    <div class="clock"><span class="tw">10:50→11:30</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>So — please talk to me. Four things I would genuinely like to hear about.</p>
+      <p>If you do <b>outreach in your country</b>, let's build the next node together. If you <b>teach</b>, I can get a detector to your classroom — <em>free of charge</em>. If you want a <b>workshop</b>, we can go from soldering to a student's first muon in a single afternoon. And the students make <b>handmade particle-physics goods</b> — I have some with me.</p>
+      <p>That's my email. <b>I'll be here all week.</b></p>
+    </div>
+    <div class="ja">
+      <p>というわけで、ぜひ声をかけてください。とくに聞きたいことが4つあります。</p>
+      <p>自国でアウトリーチをされているなら、次のノードを一緒に作りましょう。教えている方なら、教室に検出器を届けられます——無償で。ワークショップをご希望なら、はんだ付けから生徒の最初のミューオンまで、一つの午後で到達できます。そして生徒たちは素粒子物理の手作りグッズを作っています——いくつか持ってきています。</p>
+      <p>これが私のメールアドレスです。今週はずっとここにいます。</p>
+    </div>
+    <div class="note"><span>ここは<b>勧誘であって要約ではない</b>。4項目を淡々と読むのではなく、<b>会場に呼びかける</b>調子で。<br>
+    “free of charge” を<b>もう一度</b>言う（スライド04で一度言っているが、ここが行動につながる場所）。<br>
+    グッズを実際に持参しているなら<b>掲げて見せる</b>と確実に人が来る。<br>
+    “I'll be here all week.” は質疑の時間を節約する効果もある。</span></div>
+    <div class="cue"><span>メールアドレスは<b>読み上げない</b>（スライドに大きく出ている）。「That's my email」で指すだけ。<br>そのまま <kbd>→</kbd>。</span></div>
+  </div>
+</article>
+
+<!-- ============ 11 · THANKS ============ -->
+<article class="card" data-start="690" data-end="720" data-slide="11" data-label="Thanks · #end">
+  <div class="card-h">
+    <div class="num">11</div>
+    <div class="meta">
+      <div class="label">Thanks <code>#end</code> (footer)</div>
+      <div class="onslide">謝辞 · クレジット</div>
+    </div>
+    <div class="clock"><span class="tw">11:30→12:00</span><span class="budget"></span></div>
+  </div>
+  <div class="body">
+    <div class="en">
+      <p>This work is supported by the <b>Mitsubishi Mirai Ikusei Foundation</b>, and was recognised with a <b>MEXT Minister's Commendation</b> this past year. Thank you to CYRIC, KEK, J-PARC, CERN, UVSOR, IPPOG and QuarkNet — and to every school in the network.</p>
+      <p><em>Cosmic rays are falling on you right now. Someone in your neighbourhood should be measuring them.</em></p>
+      <p><b>Thank you.</b></p>
+    </div>
+    <div class="ja">
+      <p>この活動は三菱みらい育成財団のご支援を受けており、昨年度は文部科学大臣表彰をいただきました。CYRIC、KEK、J-PARC、CERN、UVSOR、IPPOG、QuarkNet の皆さま、そしてネットワークのすべての学校に感謝します。</p>
+      <p>宇宙線は今この瞬間もあなたに降り注いでいます。あなたの近所の誰かが、それを測っているべきなのです。</p>
+      <p>ありがとうございました。</p>
+    </div>
+    <div class="note"><span>謝辞は<b>速く</b>、しかし三菱みらい育成財団と文科大臣表彰は<b>はっきり</b>（資金提供元への義務）。<br>
+    最後の2文で<b>冒頭のフックに戻る</b>——ここで手を頭上にかざす動作を<b>もう一度</b>すると円環が閉じる。<br>
+    “Thank you.” のあとは<b>黙って立つ</b>。拍手を待つ。すぐ質疑に入ろうとしない。</span></div>
+    <div class="cue"><span>スライド操作はここで終了。<b>フルスクリーンのまま</b>質疑へ（連絡先スライドに戻したければ <kbd>←</kbd> で #join に戻す）。</span></div>
+  </div>
+</article>
+
+<!-- ============ TIMING TABLE ============ -->
+<h2 class="sec">タイムキーピング表</h2>
+<table class="tt" id="tt">
+  <thead>
+    <tr><th style="width:44px">#</th><th>スライド</th><th style="width:110px">開始</th><th style="width:70px">配分</th><th style="width:150px">語数 / 実測</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<div class="tot" id="tot"></div>
+
+<!-- ============ Q&A ============ -->
+<h2 class="sec">質疑応答 想定問答</h2>
+<div class="qa">
+
+<details>
+  <summary>検出器1台いくらですか？ 資金はどこから？</summary>
+  <div class="ans">
+    <div class="aen">“The parts cost is low enough that we can lend them out at no charge to the student — that's the design constraint, not an afterthought. The programme is funded by the Mitsubishi Mirai Ikusei Foundation, with support from the universities and labs we work with. Students never pay.”</div>
+    <div class="aja">部品原価が「無償貸与できる水準」に収まるよう設計している、という順序で答える。資金源は三菱みらい育成財団＋連携大学・研究所。<b>具体的な金額を聞かれた場合に備え、現時点の実原価を事前に確認しておくこと。</b></div>
+  </div>
+</details>
+
+<details>
+  <summary>海外の学校はどうやって入手すればいいですか？</summary>
+  <div class="ans">
+    <div class="aen">“Two routes. If there's an IPPOG Global Cosmics node in your country already — and there probably is — start there; they may have hardware locally. If not, email me. We ship, and more importantly we come and run the first workshop with you, the way we're doing in Dakar, Natal, Neuquén and Santo Domingo this summer.”</div>
+    <div class="aja">「まず自国のノードへ、なければ直接メールを」。<b>単に送るのではなく最初のワークショップまでやる</b>点を必ず添える（これが差別化）。</div>
+  </div>
+</details>
+
+<details>
+  <summary>教員の負担はどれくらいですか？ 研修は必要？</summary>
+  <div class="ans">
+    <div class="aen">“Deliberately close to zero. The mentoring load sits on our university-student mentors, not on the schoolteacher. A teacher doesn't need a particle-physics background — the students go to the Discord community for physics questions. What we ask of the teacher is space, a power socket, and permission.”</div>
+    <div class="aja">「負担は意図的にほぼゼロ。物理の指導は大学生メンターとDiscordが担う。教員に必要なのは場所と電源と許可だけ」。<b>教員のスケーリング限界を回避した設計であることが答えの本体。</b></div>
+  </div>
+</details>
+
+<details>
+  <summary>データの品質は？ 較正や系統誤差はどう扱っていますか？</summary>
+  <div class="ans">
+    <div class="aen">“Honest answer: it varies, and we treat that as part of the education. Each detector is characterised against a reference unit before it goes out. For anything a student wants to publish, a mentor goes through the systematics with them — pressure and temperature corrections in particular, since those dominate at ground level. The Forbush measurement you saw was cross-checked between two independent sites, which is exactly why that dataset is convincing.”</div>
+    <div class="aja">誇張しない。「ばらつきはある、それを教育の一部として扱う」→出荷前の基準機との比較、気圧・温度補正、公開データはメンターが系統誤差を一緒に確認、太平洋を挟んだ独立2地点のクロスチェック、の順。<b>ごまかすとこの聴衆には即座に見抜かれる。</b></div>
+  </div>
+</details>
+
+<details>
+  <summary>生徒はどうやって集めているのですか？ 選抜していますか？</summary>
+  <div class="ans">
+    <div class="aen">“Open application, no selection by grades. Most come through schools and through students who already took part — the network recruits itself. We deliberately don't filter for the strongest physics students; several of the best projects came from students who had no intention of studying physics.”</div>
+    <div class="aja">成績による選抜なし・公募・口コミが主。「物理志望でなかった生徒から最良のプロジェクトが出ている」は<b>アウトリーチの聴衆に非常に効く</b>ので必ず添える。</div>
+  </div>
+</details>
+
+<details>
+  <summary>Discord コミュニティの運営は実際どうなっていますか？ 安全面は？</summary>
+  <div class="ans">
+    <div class="aen">“Mentors are university students, many of them our own graduates, and the channels are moderated. It runs year-round rather than in scheduled sessions, which is why a student can ask a question at eleven at night when their run does something strange — that's when the learning actually happens.”</div>
+    <div class="aja">「メンターは大学生（多くが卒業生）、チャンネルはモデレート済み、通年運用」。<b>未成年保護を聞かれたら、モデレーションと運営体制の話を先に</b>。</div>
+  </div>
+</details>
+
+<details>
+  <summary>IPPOG との関係は？ 役割分担はどうなっていますか？</summary>
+  <div class="ans">
+    <div class="aen">“Accel Kitchen coordinates the Global Cosmic group within IPPOG. IPPOG gives us the international frame and the connection to the other national programmes; we bring the hardware, the mentoring model, and the joint-measurement campaigns. We're not trying to replace anyone's national programme — we want to connect them.”</div>
+    <div class="aja">「IPPOG が国際的な枠組みと各国プログラムへの接続、Accel Kitchen がハードウェア・メンタリング・共同観測」。<b>「既存プログラムを置き換えない、つなぐ」</b>と明言することが重要（縄張り警戒への先回り）。</div>
+  </div>
+</details>
+
+<details>
+  <summary>日本語以外の学校では言語が障壁になりませんか？</summary>
+  <div class="ans">
+    <div class="aen">“It's the real bottleneck, yes. The detector interface and the analysis are language-light — it's counts and plots. The mentoring is where language bites. That's why we go in person for the first workshop, and why we're building local mentor teams rather than mentoring everything from Tokyo. Five of our mentors now work outside Japan.”</div>
+    <div class="aja">正直に「これが本当のボトルネック」と認めたうえで、①装置と解析は言語依存が小さい ②対面初回ワークショップ ③現地メンターチームの育成、の3段で答える。<b>海外メンター5名の実績</b>を添える。</div>
+  </div>
+</details>
+
+<details>
+  <summary>これはスケールしますか？ 持続可能性は？</summary>
+  <div class="ans">
+    <div class="aen">“The bottleneck was never the hardware — it's mentoring capacity. That's why the graduates-return-as-mentors loop matters so much: capacity grows with the programme instead of being consumed by it. Each new country adds its own mentors rather than drawing on ours.”</div>
+    <div class="aja">スライド04の締め（"We are not the bottleneck — they are the capacity."）をそのまま展開する。<b>この質問は必ず来る。</b>「新しい国は自前のメンターを増やす側に回る」まで言い切る。</div>
+  </div>
+</details>
+
+<details>
+  <summary>生徒の論文は査読を通っているのですか？</summary>
+  <div class="ans">
+    <div class="aen">“Around three a year, in venues that accept student research, and about a hundred conference presentations — including domestic geoscience and physics meetings where they present alongside professionals. I'd rather be precise than oversell: these are not PRL papers. But they are real write-ups of real measurements, reviewed by someone other than their teacher.”</div>
+    <div class="aja">誇張しないこと。年3本＋学会発表約100件、JpGU等で professional と並んで発表。<b>「PRL ではない」と自分から言う</b>のが最も信用される答え方。</div>
+  </div>
+</details>
+
+<details>
+  <summary>今日この場で連携するには何をすればいいですか？</summary>
+  <div class="ans">
+    <div class="aen">“Easiest thing: find me during the coffee break — I'm here all week, and I have a detector with me. If you'd rather do it later, info@accel-kitchen.com. What I need from you is just the country and roughly what age group you work with; we'll take it from there.”</div>
+    <div class="aja">その場で完結させる。<b>検出器の実機を持参しているなら必ず言う。</b>相手に求める情報を「国」と「対象年齢」の2つだけに絞ると連絡が来やすい。</div>
+  </div>
+</details>
+
+</div>
+
+<div class="callout" style="margin-top:26px;border-left-color:var(--red);background:#fdeef0;">
+  <b>本番前の最終チェック。</b>
+  ① 座長に「12分＋3分質疑」でよいか開始前に確認（違えば任意拡張ブロックの採否を決める）。
+  ② デッキを <kbd>F</kbd> でフルスクリーンにしておく。
+  ③ <code>#storm</code> は <kbd>→</kbd> 2回。ここだけ回数が違う。
+  ④ 検出器の実機とグッズを演台に置く（スライド11で使う）。
+  ⑤ 上の JA トグルを OFF にして、英語だけで1回通す。
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ============================================================
+ * No dependencies. Three jobs:
+ *   1. word-count each EN block and flag over-budget cards
+ *   2. build the timing table from the cards themselves
+ *   3. rehearsal timer that highlights the card you should be on
+ * ============================================================ */
+(function () {
+  'use strict';
+
+  var WPM = 125;                       // non-native, international audience
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+
+  function mmss(s) {
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  /* ---- 1 · word counts ------------------------------------ */
+  var totalWords = 0, totalAlloc = 0;
+
+  cards.forEach(function (card) {
+    var words = 0;
+    [].forEach.call(card.querySelectorAll('.en'), function (en) {
+      var t = en.textContent.trim();
+      if (t) words += t.split(/\s+/).length;
+    });
+
+    var alloc = +card.dataset.end - +card.dataset.start;
+    var need  = words / WPM * 60;       // seconds at target rate
+    card._words = words;
+    card._need  = need;
+
+    totalWords += words;
+    totalAlloc += alloc;
+
+    var el = card.querySelector('.budget');
+    el.textContent = words + ' words · ~' + mmss(need);
+    if (need > alloc * 1.15) el.classList.add('warn');
+  });
+
+  /* ---- 2 · timing table ----------------------------------- */
+  var tb = document.querySelector('#tt tbody');
+  cards.forEach(function (card) {
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="t">' + card.dataset.slide + '</td>' +
+      '<td>' + card.dataset.label + '</td>' +
+      '<td class="t">' + mmss(+card.dataset.start) + '</td>' +
+      '<td class="w">' + (+card.dataset.end - +card.dataset.start) + 's</td>' +
+      '<td class="w">' + card._words + ' w · ~' + mmss(card._need) + '</td>';
+    tb.appendChild(tr);
+    card._row = tr;
+  });
+
+  var totalNeed = totalWords / WPM * 60;
+  document.getElementById('tot').innerHTML =
+    '<span>合計 ' + totalWords + ' words</span>' +
+    '<span>@' + WPM + ' wpm → ' + mmss(totalNeed) + '</span>' +
+    '<span>配分合計 ' + mmss(totalAlloc) + '</span>';
+
+  /* ---- 3 · rehearsal timer -------------------------------- */
+  var t0 = null, acc = 0, tick = null;
+  var out    = document.getElementById('tmr');
+  var btnRun = document.getElementById('btnRun');
+
+  function elapsed() { return acc + (t0 === null ? 0 : (Date.now() - t0) / 1000); }
+
+  function paint() {
+    var e = elapsed();
+    out.textContent = mmss(e);
+    out.classList.toggle('over', e > totalAlloc);
+
+    cards.forEach(function (card) {
+      var on = t0 !== null && e >= +card.dataset.start && e < +card.dataset.end;
+      card.classList.toggle('now', on);
+      card._row.classList.toggle('now', on);
+    });
+  }
+
+  btnRun.addEventListener('click', function () {
+    if (t0 === null) {                 // start / resume
+      t0 = Date.now();
+      tick = setInterval(paint, 250);
+      btnRun.textContent = '❚❚ Pause';
+      btnRun.classList.add('on');
+    } else {                           // pause
+      acc = elapsed(); t0 = null;
+      clearInterval(tick);
+      btnRun.textContent = '▶ Resume';
+      btnRun.classList.remove('on');
+    }
+    paint();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function () {
+    acc = 0; t0 = null;
+    clearInterval(tick);
+    btnRun.textContent = '▶ Start';
+    btnRun.classList.remove('on');
+    paint();
+  });
+
+  /* ---- JA toggle ------------------------------------------ */
+  document.getElementById('cbJa').addEventListener('change', function () {
+    document.body.classList.toggle('hide-ja', !this.checked);
+  });
+
+  paint();
+})();
+</script>
+
+</body>
+</html>

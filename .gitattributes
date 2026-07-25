@@ -1,0 +1,28 @@
+# テキストは repo 内で LF に正規化、作業ツリーは OS ネイティブのまま
+* text=auto
+
+# ---- Git LFS ----
+# ここに載るのは「Git 管理下に入った」バイナリだけ。動画は .gitignore で
+# disc-*.mp4（デッキが実際に読む4本）に絞ってあるので、LFS に行くのもその4本と
+# CAD だけになる。撮って出しの元素材はそもそも追跡していない
+# （経緯は assets/video/SOURCES.md）。
+# 新しく disc-*.mp4 を足したら、このルールで自動的に LFS に載る。
+*.mp4  filter=lfs diff=lfs merge=lfs -text
+*.MP4  filter=lfs diff=lfs merge=lfs -text
+*.mov  filter=lfs diff=lfs merge=lfs -text
+*.MOV  filter=lfs diff=lfs merge=lfs -text
+*.stl  filter=lfs diff=lfs merge=lfs -text
+*.STL  filter=lfs diff=lfs merge=lfs -text
+*.STEP filter=lfs diff=lfs merge=lfs -text
+*.step filter=lfs diff=lfs merge=lfs -text
+
+# ---- バイナリ扱い（改行変換をさせない）----
+*.png  binary
+*.jpg  binary
+*.JPG  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.pdf  binary
+*.docx binary
+*.woff2 binary
