@@ -56,8 +56,14 @@
     boxImg.dataset.primary = src;
     boxImg.setAttribute('src', src);
     boxImg.setAttribute('alt', img.getAttribute('alt') || img.getAttribute('aria-label') || '');
-    boxCap.innerHTML = cap ? cap.innerHTML : '';
-    boxCap.hidden = !cap;
+    /* data-zoom-note names a copy key with the longer explanation. On the slide
+       the thumbnail keeps its one-line label; enlarging it is what asks for more,
+       so the note only exists here. */
+    const note = img.dataset.zoomNote ? T()[img.dataset.zoomNote] : '';
+    if (img.dataset.zoomNote && !note) console.warn('missing zoom note:', img.dataset.zoomNote);
+    boxCap.innerHTML = (cap ? cap.innerHTML : '') +
+      (note ? '<span class="lb-note">' + note + '</span>' : '');
+    boxCap.hidden = !cap && !note;
     box.hidden = false;
     window.OVERLAY_OPEN = true;
     box.querySelector('.lb-close').focus();
@@ -251,20 +257,32 @@
       window.OVERLAY_OPEN = !!tag;
     }
 
+    function toggle(tag) {
+      clearTimeout(openTimer);
+      clearTimeout(closeTimer);
+      if (latched === tag) { setLatch(null); panel.hidden = true; }
+      else { setLatch(tag); show(tag); }
+    }
+
     tags.forEach((tag) => {
       tag.setAttribute('aria-expanded', 'false');
       tag.addEventListener('mouseenter', () => hoverOpen(tag));
       tag.addEventListener('mouseleave', hoverClose);
       tag.addEventListener('focus', () => { if (!latched) openNow(tag); });
       tag.addEventListener('blur', () => { if (!latched) closeNow(); });
-      tag.addEventListener('click', () => {
-        clearTimeout(openTimer);
-        clearTimeout(closeTimer);
-        if (latched === tag) { setLatch(null); panel.hidden = true; }
-        else { setLatch(tag); show(tag); }
+      /* Toggle on the press, NOT on the click. Pressing a label focuses it,
+         which opens the panel — and the panel can land under the cursor, so the
+         button comes back up over the panel instead of over the label. mousedown
+         and mouseup on different elements makes the browser fire `click` on the
+         nearest ancestor they share, i.e. the artwork, so the label's own click
+         listener never ran and the panel never latched. pointerdown is the one
+         event that is guaranteed to reach the label the user actually pressed. */
+      tag.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        toggle(tag);
       });
       tag.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tag.click(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(tag); }
       });
     });
 
@@ -272,9 +290,43 @@
     panel.addEventListener('mouseenter', () => clearTimeout(closeTimer));
     panel.addEventListener('mouseleave', hoverClose);
 
+    /* Where the press that produced the current click landed.
+       A click only counts as "on" something if the press was on it too. Opening
+       the panel puts it under the pointer, so a press on a LABEL can release
+       over the panel — and the browser then reports that click against whatever
+       the two share (the artwork), or, on a phone where the panel lands right
+       under the thumb, against a panel IMAGE. Judging by the click target alone
+       therefore both closes the panel on the press that opened it and zooms an
+       image nobody aimed at. Every handler below asks where the press was. */
+    let pressed = null;
+    document.addEventListener('pointerdown', (e) => { pressed = e.target; }, true);
+
+    const onPanel = (t) => !!(t instanceof Element &&
+      t.closest('#rgraph, #research .rtag.has-graph, .lightbox'));
+
+    /* Click away to dismiss. Esc and a second press on the label already closed
+       it, but the panel parks in whichever corner clears that label, so "press
+       the thing you pressed" means hunting back across the artwork for it —
+       clicking away is the reflex, and on a touch screen it is the only one.
+       Exempt: the labels, which own their toggle; and the lightbox, which is an
+       overlay ON the panel, so dismissing a zoomed image has to drop you back
+       on the panel rather than clear both at once. */
+    document.addEventListener('click', (e) => {
+      const from = pressed;
+      pressed = null;
+      if (!latched) return;
+      /* no press at all means a keyboard click, which has Esc for this */
+      if (!from || onPanel(from) || onPanel(e.target)) return;
+      setLatch(null);
+      panel.hidden = true;
+    });
+
     /* the dense polar figure and the satellite render only really read at full
-       size — one delegated handler rather than 24 per-image ones */
-    panel.querySelector('.rgraph-wells').addEventListener('click', (e) => {
+       size — one delegated handler rather than 24 per-image ones. Runs before
+       the document handler above clears `pressed`, since it is bound closer in. */
+    const wellsBox = panel.querySelector('.rgraph-wells');
+    wellsBox.addEventListener('click', (e) => {
+      if (!(pressed instanceof Element) || !wellsBox.contains(pressed)) return;
       if (e.target.tagName === 'IMG' && e.target.src) openLightbox(e.target);
     });
     imgs.forEach((img) => {

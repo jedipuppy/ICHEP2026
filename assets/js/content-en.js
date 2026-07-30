@@ -21,16 +21,26 @@ window.CONTENT.T = {
   /* ---------- HERO ---------- */
   'hero.kicker': 'ICHEP 2026 · Natal · July 31',
   'hero.title':
-    '<span class="hl-blue">Cosmic rays</span> are falling on <span class="hl-red">you</span> — <span class="hl-yellow">right&nbsp;now</span>.',
-  'hero.subtitle': 'Student-built detectors, and the school network growing around the world',
+    '<span class="hl-blue">Student-built detectors</span>, and the <span class="hl-yellow">school network</span> growing around the world',
   'hero.author': 'Kazuo Tanaka',
   'hero.affil': 'Accel Kitchen · Waseda University · IPPOG Global Cosmics',
   'hero.hint': 'press <kbd>→</kbd>',
+
+  /* ---------- always-on QR dock ---------- */
+  'qr.talk': 'This talk',
+  /* one line each: a second line makes the dock taller than the codes need */
+  'qr.course': 'Programme',
+  'qr.alt.talk': 'QR code linking to accel-kitchen.com/event/ICHEP2026, the page for this talk',
+  'qr.alt.course': 'QR code linking to accel-kitchen.com/cosmicray, the Accel Kitchen cosmic-ray programme',
 
   /* ---------- 1 · ANYWHERE ---------- */
   'aw.kicker': 'WHY COSMIC RAYS',
   'aw.title':
     'Cosmic rays reach <span class="hl-yellow">everywhere</span>.<br>So <span class="hl-red">anyone</span> can measure them.',
+  /* these two captions sat under the globe and under the photo. This deck
+     dropped them on 2026-07-31 — the headline above already says both, and the
+     globe took their space (.aw-nocap) — but the Neuquén deck reads this same
+     file for its English mode and still shows them, so the keys stay. */
   'aw.globe': 'Arriving <b>ANYWHERE</b>',
   'aw.shot': 'Measured <b>BY YOURSELF</b>',
   'aw.s1': 'detectors in students’ hands',
@@ -38,7 +48,7 @@ window.CONTENT.T = {
   'aw.s3': 'research projects they proposed',
   'aw.net': 'A network across <b>19 countries</b>',
   'aw.alt.bg': 'Illustration of the Earth with cosmic-ray air showers striking points all over its surface, and high-energy particle tracks crossing the whole frame',
-  'aw.alt.shot': 'Isometric illustration of a student at a shelf rack holding stacked scintillator detectors, a laptop and a readout board, with cosmic rays coming down from above',
+  'aw.alt.shot': 'Four students crouched on the pavement around a detector and a laptop, reading out the counts themselves',
 
   /* ---------- 3 · SPECTRA (archived) ----------
      The slide these keys belong to was taken out of the deck on 2026-07-25 and
@@ -67,6 +77,12 @@ window.CONTENT.T = {
      enough to touch the next disc down the chain */
   'model.flow.1': 'Assemble it<span class="mstat">~300 students<br>a year</span>',
   'model.flow.2': 'Measure at home<span class="mstat">~100 students<br>a year</span>',
+  /* the duration is the point of this step, so it rides above the disc as a pill
+     (.mkey) instead of becoming a third stat line — at 1.8cqw it is readable
+     from the back of the room, which a stat line at the same size would not be
+     once three of them stack up. Keep it short: see the geometry note in
+     index.html — anything longer runs into the mentoring arrow. */
+  'model.flow.2.key': 'FOR 1+ YEAR',
   /* not "upgrade the kit" — students design and build a detector of their own,
      with the kit as the starting point */
   'model.flow.3': 'Design and build<br>their own detector',
@@ -74,8 +90,10 @@ window.CONTENT.T = {
   'model.flow.4b': 'Or fly it on a balloon',
   'model.flow.5': 'Present the results<span class="mstat">~100 conference talks<br>and ~3 papers a year</span>',
   'model.flow.6': 'Graduates come back as mentors',
-  /* two-way partner of flow.2 — happens during the measuring, not after it */
-  'model.flow.zoom': 'We join by Zoom<br>while you measure',
+  /* two-way partner of flow.2 — happens during the measuring, not after it.
+     The stat line is the claim that makes the year above believable, and the
+     reason the model travels: none of this support is on-site. */
+  'model.flow.zoom': 'A mentor on Zoom<br>while you measure<span class="mstat">almost all of it online</span>',
   /* runs alongside the whole chain rather than after it */
   'model.flow.meet': 'Online all year —<br>we meet up nationwide',
   'model.flow.meet.tag': 'Throughout',
@@ -92,7 +110,7 @@ window.CONTENT.T = {
   /* ---------- 3 · RESEARCH MAP (full-bleed) + BEYOND THE KIT ---------- */
   /* labels sit on the illustration — keep every one to a single short line */
   'rmap.kicker': 'ONE DETECTOR',
-  'rmap.title': 'Seventeen fields of<br>student research',
+  'rmap.title': 'Various fields of<br>student research',
   'rmap.weather': 'Weather &amp; pressure',
   'rmap.lightning': 'Thundercloud gamma rays',
   'rmap.fuji': 'Up Mt. Fuji',
@@ -153,6 +171,10 @@ window.CONTENT.T = {
   'research.map.alt':
     'Illustrated landscape — mountain, thundercloud, city, cave, river, pyramids, sea and sky — with a cosmic-ray air shower raining down on it, labelled with seventeen fields of student research',
 
+  /* ---------- citizen-science row (archived) ----------
+     The row these six belong to was taken off #research2 on 2026-07-30 and kept
+     in archive/2026-07-30-research2-citizen-science/. Nothing reads them right
+     now; they stay so that restoring the row is a paste, not a rewrite. */
   'research.cs.title': 'Citizen science, with real labs',
   'research.cs.1': 'Muography · Tokyo',
   'research.cs.2': 'Thunderclouds · Kyoto',
@@ -160,6 +182,7 @@ window.CONTENT.T = {
   'research.cs.4': 'Both poles · <i>ARAON</i>',
   'research.cs.5': 'Deep sea · JAMSTEC',
   'research.cs.6': 'Fibers · Kuraray',
+
   'research2.kicker': 'BEYOND THE KIT',
   'research2.title': 'Real labs — and detectors <span class="hl-blue">they design themselves</span>',
   'research.zoo.title': 'When the kit isn’t enough',
@@ -168,6 +191,56 @@ window.CONTENT.T = {
   'research.zoo.3': 'γ-ray tracker',
   'research.zoo.4': 'Time-of-flight',
   'research.zoo.5': 'Cherenkov block',
+  'research.zoo.6': 'Segmented detector',
+  /* Shown only in the zoomed view (data-zoom-note), under the thumbnail's own
+     caption — the label on the slide stays one short line, and the explanation
+     waits until somebody enlarges the photo. Two sentences at most: the
+     lightbox caption is centred and capped at 80ch. */
+  'research.zoo.note.1':
+    'Palm-sized, and an imaging detector rather than a counter: it maps <b>where</b> the radiation comes from, not just how much of it there is.',
+  'research.zoo.note.2':
+    'A counter wired into a cloud chamber’s camera. When a particle crosses it, the shutter fires — so the photograph catches the track instead of an empty chamber.',
+  'research.zoo.note.3':
+    'Three scintillator arms in a triangle. Which arms light up together narrows down the direction the gamma ray came from.',
+  'research.zoo.note.4':
+    'Two counters a fixed distance apart, on a LEGO stand. The few nanoseconds between their pulses give the particle’s speed.',
+  'research.zoo.note.5':
+    'An acrylic block wrapped in foil. Only particles faster than light travels in acrylic make Cherenkov light in it, so the block picks out the fast ones and ignores the rest.',
+  'research.zoo.note.6':
+    'One block cut into layers, each wrapped in reflective tape and read out by the board on top — so the detector shows how deep a particle got, not just that it passed.',
+
+  /* ---------- 5 · PUBLISHED ----------
+     Two of the detectors on the row above became papers this year, with a
+     school student as first author on each. Everything printed on the slide is
+     taken from the papers themselves (assets/misc/), NOT from the press
+     releases — the releases quote a draft's resolution and a yen price that
+     the published versions do not.
+
+     'papers.2.ref' is the one line here with a shelf life: the Physics
+     Education paper is accepted but has no volume or DOI yet. When the version
+     of record appears, that line is the only thing to change. */
+  'papers.kicker': 'PEER-REVIEWED · 2026',
+  'papers.title': 'Two papers in ten weeks — <span class="hl-yellow">both first-authored by school students</span>',
+
+  'papers.1.title': 'A compact two-dimensional radiation detector for educational applications',
+  'papers.1.auth': 'C. Matsushita <i>et al.</i><br><b>Joshigakuin Senior High School</b>, Tokyo',
+  'papers.1.ref': 'Nucl. Instrum. Methods A <b>1090</b> (2026) 171664<br>May 2026 · doi:10.1016/j.nima.2026.171664',
+
+  'papers.2.title': 'Using consumer cameras to observe scintillation light from radiation',
+  'papers.2.auth': 'Y. Sasaki <i>et al.</i><br><b>Osaka Kitano High School</b> (now UWC Adriatic)',
+  'papers.2.ref': 'Physics Education (IOP)<br>accepted 2026',
+
+  /* Same idiom as research.zoo.note.*: the slide carries the citation, and the
+     physics waits until somebody enlarges the sheet. Clicking again in the
+     lightbox turns the page to the figures (data-zoom-alt). */
+  'papers.note.1':
+    'SAKURA: twenty-five CsI crystals read out by <b>four</b> SiPMs, under 1,000 USD. Its resolution — 16.5 mm in x, 7.93 mm in y — was measured on the 5 GeV/c muon beam in CERN’s T10.',
+  'papers.note.2':
+    'Scintillation light photographed directly, with an ordinary digital camera and a cheap cooled astronomy camera. <b>No SiPM, no photomultiplier</b> — and how far the light spreads tells you the energy of the source.',
+  'papers.alt.1':
+    'First page of the SAKURA paper in Nuclear Instruments and Methods in Physics Research A',
+  'papers.alt.2':
+    'First page of the consumer-camera scintillation paper, accepted by Physics Education',
 
   /* ---------- 4 · ACCELERATORS ---------- */
   'accel.kicker': 'KITCHEN TABLE TO BEAMLINE',

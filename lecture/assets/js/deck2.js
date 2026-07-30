@@ -1,9 +1,9 @@
 /* ============================================================
- * deck2.js — 8画面（扉＋しくみ・信号処理・はじめに＋課題A〜D）の切り替え
+ * deck2.js — 9画面（扉＋宇宙線・しくみ・信号処理・はじめに＋課題A〜D）の切り替え
  *
  *   ・WAI-ARIA tabs パターン（ロービング tabindex、←/→、Home/End）
  *   ・ハッシュでディープリンク（#s-floors など）
- *   ・キー: Shift+←/→ で画面送り、0〜7 でジャンプ（0=扉）
+ *   ・キー: Shift+←/→ で画面送り、0〜8 でジャンプ（0=扉）
  *   ・スクロールを起こしうるキー（Space / PageDown / 矢印）は握りつぶす
  *
  * 画面が切り替わったことは onChange で main2.js に伝える。
@@ -20,14 +20,15 @@
 
   /* 画面ID → 読み物版のアンカー */
   var MANUAL = {
-    's-cover': 'lecture.html#intro-choose',
-    's-det': 'lecture.html#intro-setup',
-    's-sig': 'lecture.html#intro-histo',
-    's-intro': 'lecture.html#intro',
-    's-floors': 'lecture.html#task-a',
-    's-zenith': 'lecture.html#task-b',
-    's-shield': 'lecture.html#task-c',
-    's-distance': 'lecture.html#task-d'
+    's-cover': 'legacy/lecture.html#intro-choose',
+    's-cosmic': 'legacy/lecture.html#intro',
+    's-det': 'legacy/lecture.html#intro-setup',
+    's-sig': 'legacy/lecture.html#intro-histo',
+    's-intro': 'legacy/lecture.html#intro',
+    's-floors': 'legacy/lecture.html#task-a',
+    's-zenith': 'legacy/lecture.html#task-b',
+    's-shield': 'legacy/lecture.html#task-c',
+    's-distance': 'legacy/lecture.html#task-d'
   };
 
   function indexOf(id) {

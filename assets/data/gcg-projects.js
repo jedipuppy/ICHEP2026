@@ -136,7 +136,8 @@ window.TOURS = [
     id: '2026', year: '2026', color: '#e85058', dash: null,
     stops: [
       { id: 'tokyo', name: 'Tokyo', lat: 35.68, lon: 139.70, dx: 0, dy: -18, state: 'start' },
-      { id: 'dakar', name: 'Dakar · UCAD', lat: 14.693, lon: -17.463, dx: 17, dy: -14, state: 'done' },
+      { id: 'dakar', name: 'Dakar · UCAD', lat: 14.693, lon: -17.463, dx: 17, dy: -14, state: 'done',
+        photo: { src: 'assets/img/senegal.jpeg', dx: -80, dy: -66 } },
       { id: 'natal', name: 'Natal · ICHEP 2026', lat: -5.79, lon: -35.2, dx: 18, dy: 8, state: 'here' },
       { id: 'neuquen', name: 'Neuquén · Comahue', lat: -38.951, lon: -68.059, dx: -9, dy: 27, state: 'next',
         photo: { src: 'assets/img/argentina.jpg', dx: -161, dy: -70 } },

@@ -1,0 +1,389 @@
+/* ============================================================
+   intro.css — the two self-introduction slides added for the
+   Neuquén lecture (#origin and #branches). Loaded after
+   ../../assets/css/style.css and ADDITIVE ONLY: every selector
+   here is new, so the ICHEP deck is untouchable from this file.
+
+   Everything reuses the shared tokens (--blue, --red, --head,
+   --fs-floor, --radius, --shadow …). The one rule that matters
+   most is inherited too: nothing may be set below --fs-floor.
+   If a slide overflows, cut words — do not shrink type.
+   ============================================================ */
+
+/* ══════════ 1 · ORIGIN — the exotic atoms ══════════
+   Four equal columns, laid out with plain flex. #research and #model use the
+   aspect-locked container-query frame because their labels have to stay glued
+   to a fixed background illustration; there is no background here (the atoms
+   are generated), so ordinary flow is simpler and cannot push text off-frame.
+
+   Column order, top to bottom: generated atom art → name → place → photo. The
+   art carries the atom's own symbol and the names of its constituents, which
+   is why there is no separate "made of" line — seeing p̄ and e⁺ snap together
+   IS the explanation. */
+
+.xrow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 26px);
+}
+.xstop {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(3px, .55vh, 10px);
+  cursor: pointer;
+  border-radius: var(--radius);
+  outline-offset: 4px;
+}
+
+/* The photograph carries the slide. These are the actual places — a CERN
+   beamline, a shielded room at J-PARC, the francium laser table, the n2EDM
+   coil at PSI — and they say "this happened" in a way a diagram cannot.
+   4:3 rather than a square: all four are landscape, and a square crop throws
+   away the half of each frame that shows the apparatus. */
+.xshot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  flex: none;
+}
+.xshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--op, 50% 50%);
+  border-radius: clamp(10px, 1vw, 18px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  transition: transform .3s ease;
+}
+.xstop:hover .xshot img { transform: translateY(-3px) scale(1.012); }
+
+/* The atom rides the photo's top-left corner as a small medallion — present,
+   identifying, and deliberately quiet. It used to be the whole slide; the
+   photographs are the evidence and it is the caption. */
+.xart {
+  position: absolute;
+  left: -4%;
+  top: -6.5%;
+  width: 37%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* opaque, not a wash: half of this disc sits over the photograph and half
+     over the navy slide, and a translucent fill made it read as a bite taken
+     out of the corner rather than a badge pinned to it */
+  background: #131a2e;
+  border: 2px solid rgba(157, 188, 251, .45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .55);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.xart svg { width: 94%; height: 94%; display: block; }
+
+.xname {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  text-align: center;
+}
+.xwhere {
+  font-size: var(--fs-floor);
+  color: var(--muted-dark);
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Two brackets, each spanning one pair of columns, carrying the question that
+   pair was really asking. flex:1 on two children over four equal columns lands
+   the bracket edges under stations 1–2 and 3–4 automatically. */
+.xgroups {
+  display: flex;
+  gap: clamp(8px, 1.2vw, 26px);
+  margin-top: clamp(4px, .8vh, 14px);
+}
+.xgroup {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3px, .5vh, 9px);
+}
+.xbracket {
+  width: 76%;
+  height: clamp(7px, 1.05vh, 15px);
+  border: 2px solid var(--blue-soft);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  opacity: .45;
+}
+.xgroup p {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: var(--fs-floor);
+  color: var(--yellow);
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* ---- the generated atom art (classes are set by exotic.js) ---- */
+.xa-orbit { fill: none; stroke: rgba(157, 188, 251, .34); stroke-width: 1.6; }
+.xa-part-label {
+  font-family: var(--head);
+  font-weight: 600;
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.xa-sym {
+  font-family: var(--head);
+  font-weight: 700;
+  fill: var(--yellow);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* the H of antihydrogen wants its bar; drawn as a real line by exotic.js so it
+   does not depend on the font carrying U+0304 */
+.xa-symbar { stroke: var(--yellow); stroke-width: 2.4; stroke-linecap: round; }
+.xa-laser { stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; opacity: .85; }
+.xa-spin  { stroke: var(--yellow); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.xa-flash { fill: #fff; }
+
+/* ══════════ 2 · BRANCHES — one detector, three directions ══════════
+   A single cross-section — sky, street, soil — with the three photographs set
+   into the layer each one belongs to. The drawing carries the argument, so the
+   text is down to a label and a tag per direction.
+
+   Aspect-locked to the artwork's 16:9, the same idiom as .rmap and .aw: the
+   cards must stay in their stratum of the illustration at every size, so they
+   are placed in % of the frame and sized in cqw (1cqw = 1% of the frame's
+   width), never in viewport units. `inline-size` containment, never `size`:
+   below 1100px .slide becomes height:auto and size containment needs a
+   definite height to resolve. */
+#branches { display: flex; align-items: center; justify-content: center; background: var(--navy); }
+.bscene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc(100vh * 16 / 9));
+  container-type: inline-size;
+  overflow: hidden;
+}
+.bscene > * { position: absolute; }
+.bscene-bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Top left, over open sky. The scrim keeps the headline readable without
+   dimming the whole illustration — anchored to the very corner and faded out
+   on the open sides, so no edge of it is ever visible as a panel. */
+.bscene-head {
+  left: 0;
+  top: 0;
+  /* narrow enough to clear the top disc at --x:49% — the headline used to run
+     under it and lose its last word */
+  width: 45%;
+  padding: 4.5cqw 3cqw 7cqw 3.6cqw;
+  background: radial-gradient(115% 125% at 8% 14%,
+              rgba(9, 14, 28, .93) 0%, rgba(9, 14, 28, .74) 42%,
+              rgba(9, 14, 28, .34) 66%, rgba(9, 14, 28, 0) 82%);
+}
+.bscene-head .kicker {
+  margin: 0 0 .5cqw;
+  font-size: 1.85cqw;
+  color: var(--yellow);
+}
+.bscene-head h2 {
+  margin: 0;
+  font-size: 4.2cqw;
+  line-height: 1.06;
+  color: #fff;
+}
+
+/* The detector hub used to stand at street level here, captioned "the same
+   detector", with connector lines running from it to each disc. It was taken
+   off the slide: the discs carry it now and the hub was one object too many.
+   Kept, unreferenced, in case it comes back — as with the unused rules in
+   ../../assets/css/style.css. assets/js/branches.js, which drew the
+   connectors, is likewise kept but no longer loaded. */
+.bhub { left: var(--x); top: var(--y); width: 0; height: 0; margin: 0; z-index: 2; }
+/* Square and dark-filled, exactly like the three destination frames: a lone
+   white circle among them read as a hole punched in the drawing rather than as
+   the same kind of object. Slightly smaller than they are — it is the origin,
+   not a fourth destination, and the connectors already point at it. */
+.bhub-disc {
+  position: absolute;
+  left: 0; top: 0;
+  transform: translate(-50%, -50%);
+  width: 9.5cqw;
+  aspect-ratio: 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #0d1526;
+  border: .3cqw solid #fff;
+  box-shadow: 0 1cqw 2.4cqw rgba(0, 0, 0, .55);
+}
+.bhub-disc img { width: 92%; height: 92%; object-fit: contain; }
+/* caption ABOVE the disc: below it would land on the cream soil band, where
+   white-on-light stops being readable however much shadow you throw at it */
+.bhub figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 6.6cqw;
+  transform: translateX(-50%);
+  width: 16cqw;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 1.85cqw;
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 .2cqw .8cqw rgba(0, 0, 0, .9);
+}
+
+/* One disc per layer of the drawing. Round rather than square, and large: the
+   pictures are the substance of the slide, so they get the room. */
+.bstop {
+  left: var(--x);
+  top: var(--y);
+  width: 51cqw;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  z-index: 2;
+}
+/* The bottom label has to clear the soil bands, so it hangs at the foot of its
+   disc instead of at the middle. See the note in index.html. */
+.bstop[data-dir="down"] { align-items: flex-end; }
+.bstop[data-dir="down"] figcaption { padding-bottom: .4cqw; font-size: 2.5cqw; }
+
+.bshot {
+  flex: none;
+  position: relative;
+  width: 15cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  /* No ring and no plate. These illustrations already sit on the same night
+     navy as the sky behind them, so a feathered edge lets them settle into the
+     scene rather than being pasted onto it — which is the whole difference
+     between a picture IN the drawing and a thumbnail ON it. */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, .35) 88%, transparent 100%);
+          mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, .35) 88%, transparent 100%);
+}
+.bshot img { width: 100%; height: 100%; object-fit: cover; }
+/* a faint inner lift so the disc still reads as an object in low light */
+.bshot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 4cqw 1.4cqw rgba(9, 14, 28, .55);
+  pointer-events: none;
+}
+.bstop figcaption {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 2.7cqw;
+  line-height: 1.14;
+  color: #fff;
+  /* the type sits on artwork, not on a plate — two shadows, one tight for the
+     edge and one wide for the halo, keep it legible wherever it lands */
+  text-shadow: 0 .12cqw .35cqw rgba(0, 0, 0, .95),
+               0 .3cqw 1.4cqw rgba(0, 0, 0, .85);
+}
+.barrow { font-style: normal; line-height: 1; flex: none; }
+.bstop[data-dir="up"]   .barrow { color: var(--blue-soft); }
+.bstop[data-dir="in"]   .barrow { color: #ff9aa0; }
+.bstop[data-dir="down"] .barrow { color: var(--yellow); }
+
+/* the connectors from the detector to each card, drawn by branches.js */
+#brlines {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+.brline {
+  fill: none;
+  stroke-width: .28cqw;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+  opacity: .75;
+}
+
+/* ══════════ language switch ══════════
+   Mirrors #dots on the opposite corner: small, always reachable, never in the
+   way of the artwork. */
+#langsw {
+  position: fixed;
+  top: clamp(12px, 1.8vh, 26px);
+  right: clamp(12px, 1.4vw, 30px);
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+}
+#langsw button {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3.4vh, 48px);
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-radius: 6px;
+  background: rgba(20, 27, 46, .3);
+  cursor: pointer;
+  opacity: .5;
+  transition: opacity .2s ease, transform .2s ease, border-color .2s ease;
+}
+#langsw button:hover { opacity: .85; transform: translateY(-1px); }
+#langsw button.active {
+  opacity: 1;
+  border-color: var(--yellow);
+}
+#langsw svg { width: 100%; height: 100%; display: block; border-radius: 3px; }
+
+/* on the light slides the white hairline disappears — darken it there */
+.theme-white ~ #langsw,
+#langsw.on-light button { border-color: rgba(20, 27, 46, .35); background: rgba(255, 255, 255, .55); }
+
+/* ══════════ narrow screens ══════════
+   Below 1100px style.css lets .slide grow to height:auto; #origin follows by
+   wrapping into two rows. #branches keeps its aspect-locked frame at every
+   size — the cards are pinned to layers of a drawing, and any reflow that
+   moves them out of their layer loses the slide's whole point; the frame just
+   letterboxes instead. */
+@media (max-width: 1100px) {
+  .xrow { flex-wrap: wrap; }
+  .xstop { flex: 1 1 44%; }
+  .xgroups { display: none; }            /* the brackets stop lining up — drop them */
+}
+@media (max-width: 700px) {
+  .xstop { flex: 1 1 100%; }
+}
+
+/* ══════════ reduced motion ══════════
+   exotic.js and branches.js both draw their finished frame instead of
+   animating when this matches; these rules kill the CSS-side motion too. */
+@media (prefers-reduced-motion: reduce) {
+  .xstop, .xshot img, #langsw button { transition: none; }
+}

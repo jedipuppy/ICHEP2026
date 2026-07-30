@@ -14,6 +14,12 @@
 
   const NS = 'http://www.w3.org/2000/svg';
   const T = () => window.CONTENT.T;
+  /* The asset paths in this file (flag pins, photo bubbles) are document-
+     relative, so a deck living in a subdirectory would resolve them against
+     its own folder. Such a deck sets `window.ASSET_BASE = '../'` before
+     loading this file — see argentina/index.html. Unset means '', i.e. this
+     deck's own behaviour, unchanged. */
+  const A = (p) => (window.ASSET_BASE || '') + p;
   /* ?static (or reduced motion): skip all hide/draw animation states */
   const STATIC = /[?&](static|noanim)/.test(location.search)
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -162,7 +168,15 @@
   function buildStorm() {
     const host = document.getElementById('storm-chart');
     if (!host) return;
-    const W = 640, H = 450, L = 84, R = 18;
+    /* The card is far wider than it is tall, so a fixed 640×450 viewBox used to
+       letterbox the drawing inside it — about 40 % of the card's width was empty
+       margin. Take the height from the box we are actually given and the chart
+       fills the frame; `L`/`R` are only the room the first and last date label
+       need, since this chart has no y axis. */
+    const W = 640, L = 40, R = 20;
+    const box = host.getBoundingClientRect();
+    const ratio = box.width > 0 ? box.height / box.width : 450 / 640;
+    const H = Math.round(W * Math.min(0.9, Math.max(0.34, ratio)));
     const iw = W - L - R;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}` }, host);
     const x = t => L + ((t - 9) / 7) * iw;
@@ -172,13 +186,26 @@
       { name: 'HAWAII', depth: 0.064, seed: 33 },
       { name: 'JAPAN', depth: 0.044, seed: 44 },
     ];
-    const PH = 66, GAP = 10, TOP = 8;
+    /* vertical layout, derived from H rather than hard-coded: the four station
+       panels and the GOES panel below them split whatever is left after the top
+       inset, the "cosmic-ray dip" caption line and the date axis. The 1.313 is
+       the panels-to-GOES ratio the chart was designed with (294 : 92), so at the
+       old H = 450 this lands back on the original geometry. */
+    const GAP = 10, TOP = 8, CAP = 18, AX = 28;   /* AX = one line of date labels */
+    const stack = (H - TOP - CAP - AX) / 1.313;
+    const PH = (stack - 3 * GAP) / 4;
+    /* Annotation size in viewBox units, so it tracks the panels instead of the
+       old fixed 21: a shorter panel needs a smaller label, and every label is
+       hung from the TOP of its panel — the flat part of each trace runs through
+       the panel's middle, and a baseline below that line put the type straight
+       across the data. */
+    const FS = Math.min(21, Math.max(14, Math.round(PH * 0.42)));
     const paths = [];
 
     stations.forEach((st, i) => {
       const py = TOP + i * (PH + GAP);
       el('rect', { x: L, y: py, width: iw, height: PH, fill: 'rgba(255,255,255,.045)', rx: 6 }, svg);
-      el('text', { x: L + 10, y: py + 19, 'font-size': 21, fill: '#dfe6f7', class: 'chart-anno' }, svg)
+      el('text', { x: L + 10, y: py + FS - 3, 'font-size': FS, fill: '#dfe6f7', class: 'chart-anno' }, svg)
         .textContent = st.name;
       const rnd = mulberry32(st.seed);
       let d = '';
@@ -192,12 +219,12 @@
       paths.push(makeDrawable(p, 0.25 * i));
     });
 
-    // GOES panel
-    const gy = TOP + 4 * (PH + GAP) + 18;
-    const GH = 92;
+    // GOES panel — takes the height the station stack left over
+    const gy = TOP + 4 * (PH + GAP) + CAP;
+    const GH = H - AX - gy;
     el('rect', { x: L, y: gy, width: iw, height: GH, fill: 'rgba(255,255,255,.045)', rx: 6 }, svg);
     const goesG = el('g', {}, svg);
-    el('text', { x: L + 10, y: gy + 19, 'font-size': 21, fill: '#f0b810', class: 'chart-anno' }, goesG)
+    el('text', { x: L + 10, y: gy + FS, 'font-size': FS, fill: '#f0b810', class: 'chart-anno' }, goesG)
       .textContent = T()['storm.chart.goes'];
     const rndg = mulberry32(55);
     let gd = 'M' + x(9) + ' ' + (gy + GH - 4);
@@ -211,20 +238,25 @@
     }
     gd += 'L' + x(16) + ' ' + (gy + GH - 4) + 'Z';
     el('path', { d: gd, fill: 'rgba(255,255,255,.75)', stroke: 'none' }, goesG);
-    const arrive = el('text', { x: x(10.9) + 10, y: gy + 40, 'font-size': 21, fill: '#f0b810', class: 'chart-anno' }, goesG);
+    /* sits under the GOES label, in the panel's own proportions */
+    const arrive = el('text', { x: x(10.9) + 10, y: gy + Math.round(GH * 0.44), 'font-size': FS,
+      fill: '#f0b810', class: 'chart-anno' }, goesG);
     arrive.textContent = '← ' + T()['storm.chart.arrive'];
 
-    // x axis labels
+    // x axis labels. The month comes from the copy file when it is there, so a
+    // translated deck does not leave an English "May" on an otherwise
+    // translated chart; absent the key this is the same string it always was.
+    const month = T()['storm.chart.month'] || 'May';
     for (let d9 = 9; d9 <= 15; d9++) {
-      el('text', { x: x(d9), y: H - 7, 'text-anchor': 'middle', 'font-size': 21, fill: '#8d99b8' }, svg)
-        .textContent = 'May ' + d9;
+      el('text', { x: x(d9), y: H - 8, 'text-anchor': 'middle', 'font-size': FS, fill: '#8d99b8' }, svg)
+        .textContent = month + ' ' + d9;
     }
 
     // dip highlight band (phase 1)
     const band = el('g', {}, svg);
     el('rect', { x: x(10.72), y: TOP, width: x(11.9) - x(10.72), height: 4 * (PH + GAP) - GAP,
       fill: 'rgba(240,184,16,.14)', stroke: 'rgba(240,184,16,.7)', 'stroke-dasharray': '5 4', rx: 4 }, band);
-    el('text', { x: x(11.31), y: TOP + 4 * (PH + GAP) + 4, 'text-anchor': 'middle', 'font-size': 22,
+    el('text', { x: x(11.31), y: TOP + 4 * (PH + GAP) + 4, 'text-anchor': 'middle', 'font-size': FS,
       fill: '#f0b810', class: 'chart-anno' }, band).textContent = '↓ ' + T()['storm.chart.dip'];
 
     storm.parts = { paths, band: fadeGroup(band), goes: fadeGroup(goesG) };
@@ -358,7 +390,7 @@
       el('circle', { cx: cx, cy: cy, r: PHOTO_R }, cp);
       // `slice` = cover: fills the circle and crops the overflow
       el('image', {
-        href: pr.photo.src, x: cx - PHOTO_R, y: cy - PHOTO_R,
+        href: A(pr.photo.src), x: cx - PHOTO_R, y: cy - PHOTO_R,
         width: PHOTO_R * 2, height: PHOTO_R * 2,
         preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#' + clipId + ')',
       }, g);
@@ -393,7 +425,7 @@
       // the circle-flags SVGs arrive pre-masked to a circle, so no clip needed;
       // the coloured ring is what keeps the legend readable
       el('image', {
-        href: 'assets/img/flags/' + (pr.flag || 'jp') + '.svg',
+        href: A('assets/img/flags/' + (pr.flag || 'jp') + '.svg'),
         x: px - style.r, y: py - style.r,
         width: style.r * 2, height: style.r * 2, class: 'pin-flag',
       }, a);
@@ -441,9 +473,14 @@
   const TOUR_PHOTO_R = 58;
 
   function routeSegment(p1, p2) {
-    // sample a quadratic arc; handle antimeridian wrap (eastward)
+    /* Sample a quadratic arc, going whichever way round the globe is shorter.
+       That is what sends the Santo Domingo → Tokyo return leg over the Pacific:
+       eastward across the Atlantic it would run 582 map units, westward only
+       418, so it wraps at the antimeridian instead of retracing the outbound. */
+    const W = window.WORLDMAP.W;
     let x2 = p2[0];
-    if (x2 - p1[0] < -window.WORLDMAP.W / 2) x2 += window.WORLDMAP.W; // wrap east
+    if (x2 - p1[0] < -W / 2) x2 += W;        // wrap east across the antimeridian
+    else if (x2 - p1[0] > W / 2) x2 -= W;    // wrap west across it
     const dx = x2 - p1[0], dy = p2[1] - p1[1];
     const dist = Math.hypot(dx, dy) || 1;
     // bulge to the left of the direction of travel (great-circle look)
@@ -456,8 +493,8 @@
       const t = i / N;
       let xx = (1 - t) * (1 - t) * p1[0] + 2 * (1 - t) * t * mx + t * t * x2;
       const yy = (1 - t) * (1 - t) * p1[1] + 2 * (1 - t) * t * my + t * t * p2[1];
-      if (xx > window.WORLDMAP.W) {
-        xx -= window.WORLDMAP.W;
+      if (xx > W || xx < 0) {     // ran off either edge — bring it back round
+        xx += xx > W ? -W : W;
         if (!wrapped) {           // start a new run once, at the antimeridian
           wrapped = true;
           if (runs[runs.length - 1].length) runs.push([]);
@@ -518,7 +555,7 @@
         el('circle', { cx: cx, cy: cy, r: TOUR_PHOTO_R }, cp);
         // `slice` = cover: fills the circle and crops the overflow
         el('image', {
-          href: stop.photo.src, x: cx - TOUR_PHOTO_R, y: cy - TOUR_PHOTO_R,
+          href: A(stop.photo.src), x: cx - TOUR_PHOTO_R, y: cy - TOUR_PHOTO_R,
           width: TOUR_PHOTO_R * 2, height: TOUR_PHOTO_R * 2,
           preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#' + clipId + ')',
         }, g);

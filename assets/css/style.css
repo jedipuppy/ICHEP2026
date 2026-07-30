@@ -54,6 +54,16 @@
   --radius: 20px;
   --shadow: 0 12px 34px rgba(20, 27, 46, .14);
   --gap: clamp(10px, 1.6vh, 22px);
+
+  /* always-on QR dock (see .qr-dock). Published as tokens so the three slides
+     whose top band runs the full width can reserve exactly the dock's width
+     instead of a guessed number. */
+  --qr-col: clamp(46px, 5.2vw, 86px);
+  --qr-pad: clamp(6px, .7vw, 11px);
+  --qr-w: calc(2 * var(--qr-col) + 3 * var(--qr-pad));
+  /* what a slide must keep free on its right: the dock, its 12px offset from the
+     edge, and a gap so type does not end flush against the card */
+  --qr-clear: calc(var(--qr-w) + 32px);
 }
 
 /* ---------- base ---------- */
@@ -228,6 +238,73 @@ h2 { font-size: var(--fs-h2); }
 }
 #dots button:hover { border-color: var(--red); }
 
+/* ---------- always-on QR dock ----------
+   Sits in the same right-hand chrome column as the dots, above them. White card
+   on purpose: it has to stay scannable over navy, cream and white slides alike,
+   and a phone wants a quiet zone of plain white around the code. Sized in vw so
+   it keeps the same share of the projection at any resolution. */
+.qr-dock {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 40;              /* same layer as the dots: under .tip and .lightbox */
+  display: flex;
+  gap: var(--qr-pad);
+  padding: var(--qr-pad);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(20, 27, 46, .28);
+}
+.qr-dock .qr {
+  display: block;
+  width: var(--qr-col);
+  text-decoration: none;
+  color: var(--navy);
+}
+.qr-dock img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;          /* the SVGs carry a viewBox and no intrinsic size */
+}
+/* These slides run type across the whole top band, and where it wraps depends on
+   the window: at some widths the last line slid under the dock. Reserving the
+   dock's own width keeps the corner clear at every size — it costs one earlier
+   wrap in the headline, nothing else.
+   NOT #global: there the header's height comes straight off the map, which is
+   meant to be the whole slide, and reserving width made the lead wrap two lines
+   longer — 86 px of map gone at 1440×810. That slide moves the dock instead.
+   Scoped to body.has-qr, because the Neuquén deck shares this stylesheet and has
+   no dock — it keeps its full-width top band. */
+.has-qr #research2 .slide-head,
+.has-qr #papers .slide-head,
+.has-qr #storm .slide-head { padding-right: var(--qr-clear); }
+
+/* These put type in their own top-right corner (or, on #global, cannot spare the
+   width), so the dock steps aside there. body[data-slide] is stamped by
+   presentation.js; with JS off the dock just stays in the corner — it is never
+   hidden. On #global the bottom right of the map is open water at every size. */
+body[data-slide="research"] .qr-dock,
+body[data-slide="global"] .qr-dock,
+body[data-slide="tour"] .qr-dock,
+body[data-slide="end"] .qr-dock { top: auto; bottom: 12px; }
+/* the model flow fills its frame corner to corner; the one clear patch is the
+   low band between the community disc and the "design and build" caption —
+   hence the odd left offset, which was measured, not guessed */
+body[data-slide="model"] .qr-dock { top: auto; bottom: 12px; right: auto; left: 22%; }
+
+.qr-dock span {
+  display: block;
+  margin-top: .35em;
+  font-family: var(--head);
+  font-weight: 600;
+  /* deliberately below --fs-floor: this is a caption on a scannable code, not
+     something the room has to read from the back */
+  font-size: clamp(7px, .78vw, 13px);
+  line-height: 1.15;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
 /* ══════════ HERO ══════════ */
 /* an empty night sky sits under the particle canvas — the air shower itself is
    drawn by particles.js, so the art must stay free of it. The gradient is a
@@ -240,7 +317,9 @@ h2 { font-size: var(--fs-h2); }
 }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .hero-inner { text-align: center; align-items: center; justify-content: center; }
-#hero h1 { max-width: 20ch; margin: .1em auto .05em; }
+/* the title runs long, so it needs a wider measure than a short punchline
+   would — 24ch keeps it to three lines without shrinking the type */
+#hero h1 { max-width: 24ch; margin: .1em auto .05em; }
 .hero-sub {
   font-size: clamp(1.3rem, 2.4vw, 2.55rem);
   color: #ccd7f0;
@@ -322,7 +401,10 @@ h2 { font-size: var(--fs-h2); }
   flex-direction: column;
   min-height: 0;
 }
-.thumb img { width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+/* --op nudges the crop, same idiom as .mdisc: these cells are much wider than
+   they are tall, so a photo whose subject is not in the middle band needs to say
+   where to look */
+.thumb img { width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: var(--op, 50% 50%); }
 .thumb figcaption {
   padding: 8px 11px 10px;
   font-size: var(--fs-small);
@@ -377,7 +459,10 @@ h2 { font-size: var(--fs-h2); }
 }
 .aw-globe b { display: block; font-size: 2.5cqw; color: #fff; letter-spacing: .02em; }
 
-/* light disc keeps the isometric art readable on the dark slide */
+/* photo disc: the shot is cropped into a circle, and the white ring is the same
+   idiom as the model-flow discs (.mdisc) — it keeps a photograph from reading as
+   a hole punched in the dark slide. The plate underneath still shows through for
+   a moment while the JPEG loads. */
 .aw-shot {
   left: 39%;
   top: 28.5%;
@@ -386,12 +471,15 @@ h2 { font-size: var(--fs-h2); }
   margin: 0;
   border-radius: 50%;
   background: #e8ecf3;
+  border: .55cqw solid #fff;
   box-shadow: 0 1.2cqw 3cqw rgba(0, 0, 0, .45);
   display: grid;
   place-items: center;
   overflow: hidden;
 }
-.aw-shot img { width: 55%; height: 74%; object-fit: contain; }
+/* 4:3 source into a square box, so the crop takes the sides and object-position
+   only matters horizontally — centred keeps the detector and the laptop in */
+.aw-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .aw-shot-cap {
   left: 37.5%;
   top: 80%;
@@ -403,6 +491,26 @@ h2 { font-size: var(--fs-h2); }
   text-align: center;
 }
 .aw-shot-cap b { display: block; font-size: 2.5cqw; color: #fff; letter-spacing: .02em; }
+
+/* ---------- .aw-nocap: the ICHEP deck, without the two art captions ----------
+   With `Arriving ANYWHERE` / `Measured BY YOURSELF` gone the whole band below
+   the globe is free, so the globe grows into it. The globe is drawn at 23.32%
+   / 49.15% of the artwork and is 27.63% of its width, so scaling about that
+   point grows it in place; the translate then parks its centre at 20.5% /
+   56.5% of the frame — left edge and headline keep the same 4.5% margin, and
+   the bottom reaches 86% instead of 77%. The photo disc slides right by the
+   same amount the globe gained, so the two keep their gap.
+   Not folded into .aw itself: the Neuquén deck shares this file and still
+   shows both captions, where a bigger globe would sit on top of them. */
+.aw-nocap .aw-bg {
+  transform-origin: 23.32% 49.15%;
+  transform: translate(-2.82%, 7.35%) scale(1.2);
+}
+/* the disc used to hang above its caption; with the caption gone it drops to
+   the globe's centre line, so the middle column doesn't leave a hole under it */
+.aw-nocap .aw-shot { left: 40.5%; top: 38.5%; width: 20%; }
+/* and the stats follow it down, to sit against the taller globe */
+.aw-nocap .aw-stats { top: 30%; }
 
 .aw-stats {
   right: 4.5%;
@@ -687,6 +795,31 @@ h2 { font-size: var(--fs-h2); }
   color: #a17a00;
 }
 
+/* the duration badge over "measure at home". Same position idiom as .mtag but a
+   different job: .mtag is a quiet qualifier ("Throughout") set below the floor
+   size, while this is a headline number the back row has to read — so it sits at
+   1.8cqw like every caption, and takes the outlined-pill shape used for .chip on
+   #storm. White backing because it overlaps the drawing's open sky. */
+.mkey {
+  position: absolute;
+  left: 0;
+  /* 1.5cqw, not the 1.2cqw the captions use: the mentoring arrow passes just
+     below and to the right of this pill, and the extra .3cqw is what keeps the
+     two apart at 1280 as well as at 1920 */
+  bottom: calc(var(--d, 12cqw) / 2 + 1.5cqw);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.8cqw;
+  letter-spacing: .1em;
+  padding: .3cqw 1cqw;
+  border: .18cqw solid var(--red);
+  border-radius: 999px;
+  color: var(--red);
+  background: rgba(255, 255, 255, .82);
+}
+
 .mf-head { right: 3.5%; top: 3.5%; width: 38%; text-align: right; z-index: 2; }
 .mf-head .kicker { font-size: 1.85cqw; margin: 0 0 .3em; }
 .mf-head h2 { font-size: 3.5cqw; line-height: 1.1; margin: 0; }
@@ -796,8 +929,123 @@ h2 { font-size: var(--fs-h2); }
 }
 .grid-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
 .cs-grid, .zoo-grid { display: grid; gap: clamp(9px, 1.2vw, 18px); flex: 1; min-height: 0; }
+/* .cs-grid is used only by archive/2026-07-30-research2-citizen-science/ now */
 .cs-grid { grid-template-columns: repeat(6, 1fr); }
-.zoo-grid { grid-template-columns: repeat(5, 1fr); }
+/* Now that this row owns the whole stage, six across would each be a narrow
+   column and `cover` would slice these landscape photos into vertical strips.
+   Three by two instead: the cells stay wider than they are tall, which is the
+   shape the photographs actually are. */
+.zoo-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; }
+
+/* ══════════ 4b · PUBLISHED ══════════
+   Two papers, each drawn as a pile of sheets. The point of the slide is that
+   there are physically two of them, so the piles carry it and the type below
+   only names them. Built on .stage, which already stacks the two columns
+   below 1100px. */
+.papers-stage { justify-content: center; gap: clamp(20px, 3.2vw, 64px); }
+/* Full half-width, deliberately. Narrowing the column looks like it should pull
+   the pair together, but the caption is what sets the column's text measure:
+   at 620px the paper titles go to three lines, that height comes off the pile,
+   and the two piles end up different sizes. The pair is held together by
+   centring instead — see figcaption below. */
+/* the gap is wider than the deck default on purpose: the fan below throws its
+   lowest sheet well past the bottom of .sheets, and that has to land in space
+   rather than in the paper's title */
+.pstack {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4.4vh, 54px);
+}
+
+/* The A4 box. Height comes from flex, aspect-ratio returns the width — looking
+   like paper is the whole job here, so the ratio is the one thing that must not
+   drift with the viewport. tools/render_paper_pages.py pads both renders to
+   this same 1:1.4142, so `cover` never actually crops one. */
+.sheets {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1.4142;
+  max-width: 100%;
+  margin: 0 auto;
+  /* The box is one page wide but the spread is ~1.5 pages, all of it hanging
+     off the right — 156% of a page wide in all. Nudging back by half the
+     overhang puts the spread's optical centre where the box's centre is, so it
+     sits over the centred caption instead of drifting right. A transform, not a
+     margin: the layout must not move, or the two piles stop being symmetric
+     about the slide. */
+  transform: translateX(-28%);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .48);
+  object-fit: cover;
+}
+
+/* THE FAN. Four real pages, spread far enough that you can read what is on the
+ * ones underneath — a strip about a fifth of a page wide, which is why
+ * render_paper_pages.py picks figure pages for the three behind the cover.
+ * A narrower spread only exposes the page margin, i.e. blank paper.
+ *
+ * It opens to the RIGHT, so the sheets come out in reading order: the cover
+ * sits leftmost and fully visible, p2, p3, p4 step out behind it. Opening left
+ * would run the pages backwards.
+ *
+ * One direction, not alternating: sheets thrown out to both sides read as an
+ * untidy heap, whereas a single sweep reads as a deliberate spread and keeps
+ * every exposed edge parallel.
+ *
+ * The rotation steps grow (2.3° → 1.8° → 1.5° apart is what the numbers below
+ * come to) rather than staying equal, so the sheets do not fan so hard at the
+ * far end that the last one lies almost sideways.
+ *
+ * All percentages, and rotation scales on its own, so the spread holds its
+ * shape at any projector size. It does NOT change the pile's layout box: only
+ * .sheet.top sits square in it and the rest hang out to the right, which the
+ * translateX on .sheets re-centres — see there. */
+.sheet.s4 { transform: rotate(5.4deg) translate(50%, 3.4%); box-shadow: 0 6px 16px rgba(0, 0, 0, .34); }
+.sheet.s3 { transform: rotate(3.6deg) translate(33.5%, 2.2%); box-shadow: 0 8px 20px rgba(0, 0, 0, .38); }
+.sheet.s2 { transform: rotate(1.8deg) translate(17%, 1.1%); box-shadow: 0 10px 25px rgba(0, 0, 0, .42); }
+.sheet.top { transform: rotate(-.5deg); transition: transform .22s ease; }
+.sheets:hover .sheet.top,
+.sheet.top:focus-visible { transform: rotate(-.5deg) translateY(-8px); }
+
+/* Centred, so the pile and its citation stack up as one object. Left-ranging
+   the text would leave the pile floating in the middle of its own lane. */
+.pstack figcaption { flex: none; display: flex; flex-direction: column; gap: .3em; text-align: center; }
+/* Every block reserves its two lines whether it needs them or not. The sheets
+   are `flex: 1`, so ANY difference in caption height between the two columns
+   comes straight off one pile and not the other, and the pair stops matching —
+   the same reservation .thumb figcaption makes, for the same reason. */
+.p-title {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  color: #fff;
+  line-height: 1.16;
+  min-height: calc(2 * 1.16em);
+}
+.p-auth {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: #e2e9f9;
+  line-height: 1.35;
+  min-height: calc(2 * 1.35em);
+}
+.p-auth b { color: var(--yellow); font-weight: 600; }
+.p-ref {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--muted-dark);
+  line-height: 1.3;
+  min-height: calc(2 * 1.3em);
+}
 
 /* ══════════ 5 · ACCELERATORS ══════════ */
 .timeline {
@@ -844,7 +1092,9 @@ h2 { font-size: var(--fs-h2); }
 .tl-item span { display: block; font-weight: 700; font-size: var(--fs-lead); }
 .tl-item em { display: block; font-style: normal; color: var(--muted); font-size: var(--fs-cap); }
 
-/* ══════════ 6 · SAKURA ══════════ */
+/* ══════════ 6 · SAKURA ══════════
+   Nothing selects .sakura-stage / .story / .story-steps any more — the slide
+   they belonged to predates archive/. Kept per the "don't delete" policy. */
 .sakura-stage { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(14px, 2vw, 34px); }
 .story {
   background: #fdf2f3;
@@ -901,8 +1151,12 @@ h2 { font-size: var(--fs-h2); }
 #global .stat-n { font-size: clamp(1.7rem, 3.3vw, 3.3rem); }
 #global h2 { font-size: clamp(1.7rem, 3.15vw, 3.15rem); }   /* keeps the title on one line */
 #global .head-row { align-items: center; }
-#global .head-row > h2 { flex: 1 1 40%; }
-#global .head-row > .lead { flex: 1 1 34%; min-width: 20ch; }
+/* The lead is the tallest thing in this header, and the header's height is map
+   height: at 40/34 it wrapped to six lines on a 1440-wide screen. Giving it the
+   width instead buys the map ~40 px there and ~50 px at 1080p, and the title
+   still gets its own two lines. */
+#global .head-row > h2 { flex: 1 1 32%; }
+#global .head-row > .lead { flex: 1 1 46%; min-width: 20ch; max-width: none; }
 #global .map-note { margin: -2px 0; }
 
 /* ══════════ 3 · RESEARCH MAP ══════════
@@ -1547,8 +1801,11 @@ h2 { font-size: var(--fs-h2); }
 .tip .tip-src { display: block; color: #cdd8f0; }
 
 /* lightbox */
-img[data-zoom] { cursor: zoom-in; }
-img[data-zoom]:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+/* not img[data-zoom]: the film discs on #model are <video>, and they open the
+   lightbox too, so the affordance has to follow the attribute rather than the
+   tag or those four are the only zoomables on the deck with no zoom cursor */
+[data-zoom] { cursor: zoom-in; }
+[data-zoom]:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1576,13 +1833,30 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--red); outline-offset: 3p
   border-radius: 14px;
   background: #fff;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  /* the picture gives up height so the caption always fits: with a two-line
+     explanation under it (.lb-note) a fixed 82vh image pushed the last line off
+     the bottom of the screen. `contain` keeps the aspect while it shrinks. */
+  flex: 0 1 auto;
+  min-height: 0;
+  object-fit: contain;
 }
+.lb-fig figcaption { flex: none; }
 .lb-fig figcaption {
   color: #dbe3f7;
   font-size: var(--fs-cap);
   max-width: 80ch;
   text-align: center;
 }
+/* the longer explanation (data-zoom-note): reads as a second line under the
+   thumbnail's own caption, so the caption stays the title of the two */
+.lb-note {
+  display: block;
+  margin-top: .5em;
+  font-size: .82em;
+  line-height: 1.45;
+  color: #b9c6e2;
+}
+.lb-note b { color: #dbe3f7; font-weight: 600; }
 .lb-close {
   position: absolute;
   top: clamp(14px, 2.5vh, 30px);
@@ -1626,6 +1900,16 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--red); outline-offset: 3p
   .spectra-row { grid-template-columns: 1fr; margin-right: 0; }
   .chart-float { position: static; width: auto; }
   .cs-grid, .zoo-grid { grid-template-columns: repeat(3, 1fr); }
+  /* The pile is sized off the leftover HEIGHT on a slide-shaped screen. Here the
+     slide grows to fit its content instead, so there is no height to take a
+     share of — and because every child of .sheets is absolutely positioned, its
+     content height is 0, so `flex: 1` + `min-height: 0` collapses the paper to
+     nothing. Below this breakpoint the width is what's definite: pin it and let
+     aspect-ratio supply the height.
+     52%, not 100%: the spread is 156% of a page wide and .slide clips
+     (overflow: hidden), so the box can be at most 1/1.564 = 64% of the column
+     before the outermost sheet is cut. 52% leaves a real margin either side. */
+  .sheets { flex: none; width: min(52%, 340px); }
   .stats { grid-template-columns: repeat(3, 1fr); }
   /* the two numbers ride in #global's heading row on a 16:9 screen; there is
      no width for that here, so the row unstacks and they get their own line */
@@ -1692,6 +1976,12 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--red); outline-offset: 3p
   }
   .mnode .mstat { font-size: var(--fs-small); }
   .mtag { position: static; transform: none; font-size: var(--fs-small); }
+  /* the pill keeps its outline in the stack — it is still the badge on this
+     step, and the discs are far enough apart here that it cannot collide */
+  .mkey {
+    position: static; transform: none; font-size: var(--fs-small);
+    padding: 4px 14px; border-width: 2px;
+  }
   .mf-head { text-align: left; width: 100%; }
   .mf-head .kicker { font-size: var(--fs-kicker); }
   .mf-head h2 { font-size: var(--fs-h2); }
@@ -1725,6 +2015,8 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--red); outline-offset: 3p
   #demo-flash.flash { animation: none; }
   .xv-cap { transition: none; }
   .xv-replay { display: none; }   /* nothing to replay: one static frame */
+  /* the sheet still lifts on hover, it just arrives there at once */
+  .sheet.top { transition: none; }
   /* the sliders still work — they are controls, not animation — but nothing
      eases or sweeps on its own */
   .sig-hint { transition: none; }

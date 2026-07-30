@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cosmic Rays Are Falling on You — Accel Kitchen @ ICHEP 2026</title>
+<title>Student-Built Detectors, and the School Network Growing Around the World — Accel Kitchen @ ICHEP 2026</title>
 <meta name="description" content="Global expansion of a student-built cosmic-ray detector and an international observation network for secondary-school students. ICHEP 2026, Natal, Brazil.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -14,7 +14,10 @@
   URL switches: ?static = disable all animation · ?only=<id> = show one slide
 -->
 </head>
-<body>
+<!-- has-qr: this deck carries the always-on QR dock, so its slides reserve room
+     for it. The Neuquén deck shares this stylesheet and has no dock — the class
+     is what keeps the reservation from being applied there too. -->
+<body class="has-qr">
 
 <!-- Accel Kitchen logo (white version), inlined as a <symbol> so the
      wordmark can use the bundled Fredoka face; an <img>-loaded SVG
@@ -64,13 +67,29 @@
 <!-- progress dots (populated by presentation.js) -->
 <nav id="dots" aria-label="Sections"></nav>
 
+<!-- Always-on QR pair: the talk page and the programme page. Fixed chrome, like
+     the dots, so it rides over every slide and the audience can scan at any
+     moment. The codes are local SVGs (segno, EC level M) — nothing here reaches
+     the network, so it still works from file:// at the venue.
+     presentation.js stamps body[data-slide] with the section in view, which is
+     the hook for moving the dock on a slide whose top-right is occupied. -->
+<aside class="qr-dock" aria-label="Links">
+  <a class="qr" href="https://accel-kitchen.com/event/ICHEP2026">
+    <img src="assets/img/qr-talk.svg" data-t-alt="qr.alt.talk" alt="">
+    <span data-t="qr.talk"></span>
+  </a>
+  <a class="qr" href="https://accel-kitchen.com/cosmicray/">
+    <img src="assets/img/qr-course.svg" data-t-alt="qr.alt.course" alt="">
+    <span data-t="qr.course"></span>
+  </a>
+</aside>
+
 <!-- ══════════════ 0 · HERO ══════════════ -->
 <section class="slide theme-navy" id="hero" data-label="Hello">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="inner hero-inner">
     <p class="kicker rv" data-t="hero.kicker"></p>
     <h1 class="rv" data-t="hero.title"></h1>
-    <p class="hero-sub rv" data-t="hero.subtitle"></p>
     <div class="hero-byline rv">
       <svg class="hero-logo" role="img" aria-label="Accel Kitchen"><use href="#ak-logo"/></svg>
       <div>
@@ -88,7 +107,9 @@
      full-bleed; the frame is locked to its 16:9 so the overlays keep their
      relationship with the globe. -->
 <section class="slide theme-navy" id="anywhere" data-label="Anywhere">
-  <div class="aw">
+  <!-- aw-nocap: this deck dropped the two art captions, so the globe takes the
+       band they used to sit in. The Neuquén deck still carries them. -->
+  <div class="aw aw-nocap">
     <img class="aw-bg" src="assets/img/earth-cosmicray.svg" data-t-alt="aw.alt.bg" alt="">
 
     <header class="aw-head rv">
@@ -96,12 +117,12 @@
       <h2 data-t="aw.title"></h2>
     </header>
 
-    <p class="aw-globe rv" data-t="aw.globe"></p>
-
     <figure class="aw-shot rv">
-      <img src="assets/img/measurement-cosmicray.svg" data-t-alt="aw.alt.shot" alt="">
+      <!-- the "measure at home" photo (same shot as the model-flow step), not the
+           isometric drawing: on the slide that claims anyone can measure them,
+           real students measuring carries it better than an illustration -->
+      <img src="assets/img/measurement.jpg" data-t-alt="aw.alt.shot" data-zoom alt="">
     </figure>
-    <p class="aw-shot-cap rv" data-t="aw.shot"></p>
 
     <ul class="aw-stats rv">
       <li><b>300<i>+</i></b><span data-t="aw.s1"></span></li>
@@ -232,8 +253,18 @@
                       so n6 can take the space underneath it (.is-conf)
        n6  mentors    --x 88   --y 77   --d 14cqw   the chain closing on itself
        nG meet-ups    --x 13   --y 72   --d 16cqw     aside: off the diagonal
-       nZ mentoring   --x 43   --y 14   --d 11.5cqw   two-way partner of n2;
-                      x is pinned by its caption, which must clear n4a's disc -->
+       nZ mentoring   --x 43   --y 14   --d 14cqw     two-way partner of n2;
+                      x is pinned by its caption, which must clear n4a's disc
+     Geometry budget for the two things this slide has to shout — the year and
+     the fact that the year is supported online. Frame units below are the SVG's
+     (X = --x*16, Y = --y*9, 1cqw = 16):
+       .mkey pill over n2   x 302–561   the mentoring arrow passes y≈242 at
+                                        x=561, so a longer string hits it
+       nZ caption (4 lines) x 544–832   n4a's disc starts at x=844
+                            y 257–398   n3's disc starts at y=440
+     If either has to grow, move nZ to --x:41% and redraw .mline.is-zoom. -->
+
+
 <section class="slide theme-cream" id="model" data-label="The Model">
   <div class="mflow">
 
@@ -269,8 +300,10 @@
       <path class="mline is-aside" d="M352 676 L474 660"/>
       <circle class="mdot" cx="474" cy="660" r="7"/>
       <!-- measure ⇄ mentoring: two-way, so it reads as an exchange running
-           alongside the measurement rather than as a sixth step -->
-      <path class="mline is-zoom" d="M544 257 L608 199"/>
+           alongside the measurement rather than as a sixth step. The upper end
+           stops at 594,212 — nZ's disc grew to 14cqw (r 112), so the old
+           608,199 would now sit under the photo and swallow the arrowhead. -->
+      <path class="mline is-zoom" d="M544 257 L594 212"/>
     </svg>
 
     <figure class="mnode rv" style="--x:10%; --y:18%; --d:min(16.5cqw,300px)">
@@ -281,7 +314,12 @@
       <figcaption data-t="model.flow.1"></figcaption>
     </figure>
 
+    <!-- the pill above the disc is the one number on this slide that is not a
+         head-count: how long a student keeps the run going once the detector is
+         home. It is the step the rest of the chain hangs off, so it gets the
+         only badge in the figure. -->
     <figure class="mnode rv" style="--x:27%; --y:40%; --d:17cqw; --op:50% 42%">
+      <b class="mkey" data-t="model.flow.2.key"></b>
       <span class="mdisc"><img src="assets/img/measurement.jpg" data-t-alt="model.alt.measure" data-zoom alt=""></span>
       <figcaption data-t="model.flow.2"></figcaption>
     </figure>
@@ -292,7 +330,7 @@
          all four faces survive the circular mask; disc-zoom.mp4 is the same
          rebuild applied to the recording — each 320x180 gallery tile cropped
          160x160 from its top, which also drops the burned-in name labels. -->
-    <figure class="mnode is-zoom rv" style="--x:43%; --y:14%; --d:11.5cqw">
+    <figure class="mnode is-zoom rv" style="--x:43%; --y:14%; --d:14cqw">
       <span class="mdisc"><video src="assets/video/disc-zoom.mp4" poster="assets/video/disc-zoom.jpg"
                                  muted loop playsinline preload="auto" disablepictureinpicture
                                  data-t-alt="model.alt.zoom" data-zoom
@@ -448,29 +486,79 @@
       <p class="kicker rv" data-t="research2.kicker"></p>
       <h2 class="rv" data-t="research2.title"></h2>
     </header>
+    <!-- One row now: the students' own detectors. The "Citizen science, with real
+         labs" row that used to sit above them was taken out on 2026-07-30 —
+         see archive/2026-07-30-research2-citizen-science/.
+         data-zoom-note names the copy key with the longer explanation, which the
+         lightbox prints under the thumbnail's own caption. -->
     <div class="stage grid-stage">
-      <p class="cs-title rv" data-t="research.cs.title"></p>
-      <div class="cs-grid">
-        <figure class="thumb rv"><img src="assets/img/sec3-muography.webp" data-zoom alt="Muography container on a hillside"><figcaption data-t="research.cs.1"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-thundercloud.webp" data-zoom alt="Student measuring on a rooftop under storm clouds"><figcaption data-t="research.cs.2"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-goldmine.webp" data-zoom alt="Group surveying in a forest near a gold mine"><figcaption data-t="research.cs.3"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-araon.webp" data-zoom alt="Icebreaker ARAON in polar sea ice"><figcaption data-t="research.cs.4"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-jamstec.webp" data-zoom alt="Students at a deep-sea research exhibit"><figcaption data-t="research.cs.5"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-fiber.webp" data-zoom alt="Students experimenting with scintillating fiber"><figcaption data-t="research.cs.6"></figcaption></figure>
-      </div>
       <p class="cs-title rv" data-t="research.zoo.title"></p>
       <div class="zoo-grid">
-        <figure class="thumb rv"><img src="assets/img/sec3-det-sakura.webp" data-zoom alt="Hand holding the palm-sized SAKURA imaging detector"><figcaption data-t="research.zoo.1"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-det-stack.webp" data-zoom alt="Detector wired to a cloud chamber, triggering the camera shutter when a particle passes"><figcaption data-t="research.zoo.2"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-det-triangle.webp" data-zoom alt="Triangular gamma-ray track detector"><figcaption data-t="research.zoo.3"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-det-tof.webp" data-zoom alt="Time-of-flight detector on a LEGO stand"><figcaption data-t="research.zoo.4"></figcaption></figure>
-        <figure class="thumb rv"><img src="assets/img/sec3-det-cherenkov.webp" data-zoom alt="Cherenkov detector made from a foil-wrapped acrylic block"><figcaption data-t="research.zoo.5"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-sakura.webp" data-zoom data-zoom-note="research.zoo.note.1" alt="Hand holding the palm-sized SAKURA imaging detector"><figcaption data-t="research.zoo.1"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-stack.webp" data-zoom data-zoom-note="research.zoo.note.2" alt="Detector wired to a cloud chamber, triggering the camera shutter when a particle passes"><figcaption data-t="research.zoo.2"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-triangle.webp" data-zoom data-zoom-note="research.zoo.note.3" alt="Triangular gamma-ray track detector"><figcaption data-t="research.zoo.3"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-tof.webp" data-zoom data-zoom-note="research.zoo.note.4" alt="Time-of-flight detector on a LEGO stand"><figcaption data-t="research.zoo.4"></figcaption></figure>
+        <figure class="thumb rv"><img src="assets/img/sec3-det-cherenkov.webp" data-zoom data-zoom-note="research.zoo.note.5" alt="Cherenkov detector made from a foil-wrapped acrylic block"><figcaption data-t="research.zoo.5"></figcaption></figure>
+        <!-- --op: the readout board sits high in this frame, so the crop looks
+             above the middle band or the thumbnail is all white tape -->
+        <figure class="thumb rv"><img src="assets/img/segmented-detector-photo.jpg" style="--op: 50% 18%" data-zoom data-zoom-note="research.zoo.note.6" alt="Hand holding a segmented detector: a stack of scintillator layers wrapped in white reflective tape, with the readout board on top"><figcaption data-t="research.zoo.6"></figcaption></figure>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════ 6 · ACCELERATORS ══════════════ -->
+<!-- ══════════════ 6 · PUBLISHED ══════════════
+     What became of the detectors on the row above. Two piles of paper rather
+     than a bullet list, because the claim is a physical one: there are two of
+     them, they went through referees, and a school student is first author on
+     each. Navy so the white sheets carry the slide — and it breaks the
+     white → cream run either side of it.
+
+     The sheet renders come from tools/render_paper_pages.py. data-zoom-alt
+     turns the page: clicking the enlarged sheet swaps to the figures, which is
+     what gets asked for in Q&A. -->
+<section class="slide theme-navy fill" id="papers" data-label="Published">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="papers.kicker"></p>
+      <h2 class="rv" data-t="papers.title"></h2>
+    </header>
+    <div class="stage papers-stage">
+      <figure class="pstack rv">
+        <div class="sheets">
+          <img class="sheet s4" src="assets/img/paper-sakura-p4.webp" alt="" aria-hidden="true">
+          <img class="sheet s3" src="assets/img/paper-sakura-p3.webp" alt="" aria-hidden="true">
+          <img class="sheet s2" src="assets/img/paper-sakura-p2.webp" alt="" aria-hidden="true">
+          <img class="sheet top" src="assets/img/paper-sakura-p1.webp"
+               data-zoom data-zoom-alt="assets/img/paper-sakura-p2.webp"
+               data-zoom-note="papers.note.1" data-t-alt="papers.alt.1" alt="">
+        </div>
+        <figcaption>
+          <p class="p-title" data-t="papers.1.title"></p>
+          <p class="p-auth" data-t="papers.1.auth"></p>
+          <p class="p-ref" data-t="papers.1.ref"></p>
+        </figcaption>
+      </figure>
+      <figure class="pstack rv">
+        <div class="sheets">
+          <img class="sheet s4" src="assets/img/paper-camera-p4.webp" alt="" aria-hidden="true">
+          <img class="sheet s3" src="assets/img/paper-camera-p3.webp" alt="" aria-hidden="true">
+          <img class="sheet s2" src="assets/img/paper-camera-p2.webp" alt="" aria-hidden="true">
+          <img class="sheet top" src="assets/img/paper-camera-p1.webp"
+               data-zoom data-zoom-alt="assets/img/paper-camera-p2.webp"
+               data-zoom-note="papers.note.2" data-t-alt="papers.alt.2" alt="">
+        </div>
+        <figcaption>
+          <p class="p-title" data-t="papers.2.title"></p>
+          <p class="p-auth" data-t="papers.2.auth"></p>
+          <p class="p-ref" data-t="papers.2.ref"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 7 · ACCELERATORS ══════════════ -->
 <section class="slide theme-cream fill" id="accel" data-label="Accelerators">
   <div class="inner">
     <header class="slide-head">
@@ -481,16 +569,16 @@
       </div>
     </header>
     <div class="timeline" id="timeline">
-      <div class="tl-item rv"><img src="assets/img/sec4-cyric.webp" alt="Students at CYRIC, Tohoku University"><b data-t="accel.t1.name"></b><span data-t="accel.t1.year"></span><em data-t="accel.t1.beam"></em></div>
-      <div class="tl-item rv"><img src="assets/img/sec4-uvsor.webp" alt="Student at the UVSOR synchrotron beamline"><b data-t="accel.t2.name"></b><span data-t="accel.t2.year"></span><em data-t="accel.t2.beam"></em></div>
-      <div class="tl-item rv"><img src="assets/img/sec4-kek.webp" alt="Team at the KEK Photon Factory"><b data-t="accel.t3.name"></b><span data-t="accel.t3.year"></span><em data-t="accel.t3.beam"></em></div>
-      <div class="tl-item rv"><img src="assets/img/sec4-cern.webp" alt="Sakura Particles team in helmets at CERN"><b data-t="accel.t4.name"></b><span data-t="accel.t4.year"></span><em data-t="accel.t4.beam"></em></div>
-      <div class="tl-item rv"><img src="assets/img/sec4-jparc.webp" alt="Students overlooking the J-PARC experimental hall"><b data-t="accel.t5.name"></b><span data-t="accel.t5.year"></span><em data-t="accel.t5.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-cyric.webp" data-zoom alt="Students at CYRIC, Tohoku University"><b data-t="accel.t1.name"></b><span data-t="accel.t1.year"></span><em data-t="accel.t1.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-uvsor.webp" data-zoom alt="Student at the UVSOR synchrotron beamline"><b data-t="accel.t2.name"></b><span data-t="accel.t2.year"></span><em data-t="accel.t2.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-kek.webp" data-zoom alt="Team at the KEK Photon Factory"><b data-t="accel.t3.name"></b><span data-t="accel.t3.year"></span><em data-t="accel.t3.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-cern.webp" data-zoom alt="Sakura Particles team in helmets at CERN"><b data-t="accel.t4.name"></b><span data-t="accel.t4.year"></span><em data-t="accel.t4.beam"></em></div>
+      <div class="tl-item rv"><img src="assets/img/sec4-jparc.webp" data-zoom alt="Students overlooking the J-PARC experimental hall"><b data-t="accel.t5.name"></b><span data-t="accel.t5.year"></span><em data-t="accel.t5.beam"></em></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════ 7 · GOING GLOBAL (full-bleed map) ══════════════ -->
+<!-- ══════════════ 8 · GOING GLOBAL (full-bleed map) ══════════════ -->
 <section class="slide theme-blue fill" id="global" data-label="Going Global">
   <div class="inner">
     <header class="slide-head">
@@ -519,7 +607,7 @@
   </div>
 </section>
 
-<!-- ══════════════ 8 · THE STORM ══════════════ -->
+<!-- ══════════════ 9 · THE STORM ══════════════ -->
 <section class="slide theme-navy fill" id="storm" data-label="The Storm" data-frags="2">
   <div class="inner">
     <header class="slide-head">
@@ -541,7 +629,7 @@
       </figure>
       <div class="storm-side">
         <figure class="photo-card dark rv">
-          <img src="assets/img/sec6-zoom.webp" alt="Zoom call between Japanese and American high-school students">
+          <img src="assets/img/sec6-zoom.webp" data-zoom alt="Zoom call between Japanese and American high-school students">
           <figcaption data-t="storm.cap.zoom"></figcaption>
         </figure>
         <p class="closing rv" data-t="storm.closing"></p>
@@ -550,7 +638,7 @@
   </div>
 </section>
 
-<!-- ══════════════ 9 · WORLD TOUR (full-bleed map) ══════════════ -->
+<!-- ══════════════ 10 · WORLD TOUR (full-bleed map) ══════════════ -->
 <section class="slide theme-cream fill" id="tour" data-label="World Tour">
   <div class="inner">
     <header class="slide-head">

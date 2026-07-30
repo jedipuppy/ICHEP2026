@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初期講習 — 宇宙線探究をはじめる4つの課題 | 加速キッチン</title>
+<meta name="description" content="加速キッチンの宇宙線探究、最初の一歩。共通準備と4つの観測課題を、動く図とシミュレーションで学べる講習資料。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/lecture.css">
+<!--
+  初期講習.docx をインタラクティブ化した講習ページ。
+  ・完全オフライン（file:// 直開きで動作）。外部リクエストは一切なし。
+  ・?static を付けるとアニメーションを停止し、結果を即時表示（授業投影用）。
+  ・ローカルサーバで見る場合: python -m http.server 8000
+-->
+</head>
+<body>
+
+<a class="skip" href="#main">本文へスキップ</a>
+
+<!-- ══════════ 共有SVGシンボル ══════════
+     検出器・線源・アイコン類。各シーンから <use href="#..."> で配置する。
+     file:// では外部ファイルの <use> が使えないため、すべて同一文書内に置く。 -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-scint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd4ff"/><stop offset="1" stop-color="#6d8fd8"/>
+    </linearGradient>
+    <linearGradient id="g-alu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8ecf2"/><stop offset=".45" stop-color="#aeb8c8"/>
+      <stop offset=".55" stop-color="#cdd5e0"/><stop offset="1" stop-color="#98a3b5"/>
+    </linearGradient>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1428"/><stop offset="1" stop-color="#22304f"/>
+    </linearGradient>
+    <radialGradient id="g-flash" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#9dbcfb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 検出器1台（正面やや斜め）: 緑のPCB + 青いシンチレータ + SiPM + USB -->
+  <symbol id="det-unit" viewBox="0 0 120 48">
+    <!-- 影 -->
+    <ellipse cx="60" cy="45" rx="46" ry="3.4" fill="#000" opacity=".18"/>
+    <!-- シンチレータ（プラスチック）: 上面 + 前面 -->
+    <polygon class="det-scint-top" points="20,14 104,14 96,8 28,8" fill="#cfe0ff" opacity=".85"/>
+    <rect class="det-scint" x="20" y="14" width="84" height="16" rx="2" fill="url(#g-scint)" opacity=".8"/>
+    <!-- SiPM -->
+    <rect x="56" y="26" width="12" height="8" rx="1.5" fill="#141b2e"/>
+    <rect x="58.5" y="28" width="7" height="4" rx="1" fill="#3860a8"/>
+    <!-- 基板 -->
+    <rect x="12" y="32" width="96" height="9" rx="2.5" fill="#2f7d55"/>
+    <rect x="12" y="32" width="96" height="3" rx="1.5" fill="#3d9468" opacity=".8"/>
+    <g fill="#f0b810" opacity=".9">
+      <rect x="18" y="36.5" width="3" height="2.6" rx=".6"/><rect x="24" y="36.5" width="3" height="2.6" rx=".6"/>
+      <rect x="30" y="36.5" width="3" height="2.6" rx=".6"/><rect x="88" y="36.5" width="3" height="2.6" rx=".6"/>
+      <rect x="94" y="36.5" width="3" height="2.6" rx=".6"/>
+    </g>
+    <!-- USBコネクタ -->
+    <rect x="104" y="34" width="7" height="5" rx="1" fill="#9aa6bb"/>
+  </symbol>
+
+  <!-- 検出器2台重ね（同時測定）: 上下の検出器 + 貫通を示す軸 -->
+  <symbol id="det-stack" viewBox="0 0 120 92">
+    <use href="#det-unit" x="0" y="0" width="120" height="48"/>
+    <use href="#det-unit" x="0" y="44" width="120" height="48"/>
+  </symbol>
+
+  <!-- モナズ石（線源）: 鉱物のかけら -->
+  <symbol id="src-monazite" viewBox="0 0 40 34">
+    <polygon points="6,26 3,15 12,6 26,4 36,13 33,26 20,31" fill="#8a6a4a"/>
+    <polygon points="12,6 26,4 36,13 24,16" fill="#a8845e"/>
+    <polygon points="6,26 12,6 24,16 20,31" fill="#6f523a"/>
+    <polygon points="24,16 36,13 33,26 20,31" fill="#5d4530"/>
+    <circle cx="17" cy="14" r="2.2" fill="#f0b810" opacity=".55"/>
+    <circle cx="27" cy="21" r="1.6" fill="#f0b810" opacity=".4"/>
+  </symbol>
+
+  <!-- 準備物アイコン -->
+  <symbol id="ic-pc" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2 26h28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-plate" viewBox="0 0 32 32"><rect x="3" y="12" width="26" height="4" rx="1" fill="currentColor" opacity=".85"/><rect x="3" y="18" width="26" height="4" rx="1" fill="currentColor" opacity=".5"/></symbol>
+  <symbol id="ic-ruler" viewBox="0 0 32 32"><rect x="2" y="11" width="28" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 11v4M14 11v6M20 11v4M26 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-angle" viewBox="0 0 32 32"><path d="M4 26h24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 26L24 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 26a12 12 0 0 0 3.6-8.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ic-sheet" viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-det" viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="19" width="24" height="5" rx="1.5" fill="currentColor" opacity=".7"/></symbol>
+  <symbol id="ic-stack" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="4" y="18" width="24" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 1v3M16 12v6M16 25v5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2.5"/></symbol>
+  <symbol id="ic-src" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.4" fill="currentColor"/><path d="M16 12.6a3.4 3.4 0 0 1 2.9 1.7L26 10a11.7 11.7 0 0 0-10-5.7z" fill="currentColor" opacity=".75"/><path d="M18.9 17.7a3.4 3.4 0 0 1-2.9 1.7v8.3a11.7 11.7 0 0 0 10-5.7z" fill="currentColor" opacity=".75"/><path d="M13.1 17.7a3.4 3.4 0 0 0 2.9 1.7v8.3A11.7 11.7 0 0 1 6 22z" fill="currentColor" opacity=".75" transform="rotate(180 16 16)"/></symbol>
+</svg>
+
+<!-- ══════════ ヘッダー + タブ ══════════ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#intro">
+      <span class="brand-mark" aria-hidden="true">🍳</span>
+      <span class="brand-txt"><b>Accel Kitchen</b><i>初期講習</i></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="講習の内容">
+      <button role="tab" id="tab-intro" aria-controls="intro" aria-selected="true"  tabindex="0"  data-accent="intro"><em>準備</em>はじめに</button>
+      <button role="tab" id="tab-task-a" aria-controls="task-a" aria-selected="false" tabindex="-1" data-accent="a"><em>課題A</em>フロア数</button>
+      <button role="tab" id="tab-task-b" aria-controls="task-b" aria-selected="false" tabindex="-1" data-accent="b"><em>課題B</em>天頂角</button>
+      <button role="tab" id="tab-task-c" aria-controls="task-c" aria-selected="false" tabindex="-1" data-accent="c"><em>課題C</em>遮へい</button>
+      <button role="tab" id="tab-task-d" aria-controls="task-d" aria-selected="false" tabindex="-1" data-accent="d"><em>課題D</em>距離</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══════════════════════════════════════════════════════
+     はじめに（共通準備）
+     ══════════════════════════════════════════════════════ -->
+<section class="panel" id="intro" role="tabpanel" aria-labelledby="tab-intro" data-accent="intro">
+
+  <div class="hero">
+    <div class="hero-txt">
+      <p class="kicker">全員必須・第1段階</p>
+      <h1>はじめに<br><span class="hero-sub">共通準備</span></h1>
+      <p class="lead">宇宙線は、いま、この瞬間もあなたの上を降り注いでいます。<br>
+        それを自分の手で数えるための、最初の3ステップ。</p>
+    </div>
+    <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+  </div>
+
+  <nav class="stepnav" aria-label="このタブの目次">
+    <a href="#intro-flow">全体像</a>
+    <a href="#intro-setup">① セットアップ</a>
+    <a href="#intro-histo">② 測定値の確認</a>
+    <a href="#intro-temp">③ 温度補正</a>
+    <a href="#intro-error">測定の誤差</a>
+    <a href="#intro-choose">課題の選び方</a>
+    <a href="#intro-words">用語集</a>
+  </nav>
+
+  <div class="wrap">
+
+    <section class="block" id="intro-flow">
+      <h2>この講習の全体像</h2>
+      <p>加速キッチンの素粒子計測課題は、次の2段階で進みます。</p>
+
+      <div class="flow">
+        <div class="flow-stage">
+          <p class="flow-h"><span class="stage-num">1</span>共通準備<em>このタブ・全員必須</em></p>
+          <ul class="ticks">
+            <li>検出器のセットアップ</li>
+            <li>測定値の確認</li>
+            <li>温度補正の実施</li>
+          </ul>
+        </div>
+        <div class="flow-arrow" aria-hidden="true"></div>
+        <div class="flow-stage">
+          <p class="flow-h"><span class="stage-num">2</span>個別課題<em>グループごとに選ぶ</em></p>
+          <ul class="flow-tasks">
+            <li><a href="#task-a"><b>A</b>フロア数によって宇宙線の到来頻度はどう違う？</a></li>
+            <li><a href="#task-b"><b>B</b>宇宙線の到来頻度は天頂角度でどう違う？</a></li>
+            <li><a href="#task-c"><b>C</b>アルミ板を重ねると放射線はどのくらい減る？</a></li>
+            <li><a href="#task-d"><b>D</b>線源から離れると放射線はどのくらい弱くなる？</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">共通準備が終わってから個別課題に進んでください。準備で確認した内容（自分の検出器のADC範囲、温度の影響）は、<b>すべての課題で使います</b>。</p>
+    </section>
+
+    <section class="block" id="intro-setup">
+      <h2><span class="step-num">1</span>検出器のセットアップ</h2>
+      <div class="do">
+        <p class="do-h">やること</p>
+        <ol>
+          <li>検出器マニュアルを見ながら検出器をセットアップする</li>
+          <li>線源などを何も置かない状態で、<b>数時間程度</b>のバックグラウンド測定を行う</li>
+        </ol>
+      </div>
+      <p class="check">完了チェック：測定データのファイルが保存されていて、測定した時間ぶんのデータが入っている</p>
+    </section>
+
+    <section class="block" id="intro-histo">
+      <h2><span class="step-num">2</span>測定値の確認</h2>
+      <div class="do">
+        <p class="do-h">やること</p>
+        <ol>
+          <li>測定データのファイルを開き、各列が何のデータかを検出器マニュアルで確認する</li>
+          <li>宇宙線解析演習１（<code>cosmicray-analysis-lec1.ipynb</code>）を使って、ADCのヒストグラムをプロットする</li>
+          <li>γ線・β線の山と宇宙線の山を見分けて、<b>それぞれのADC値の範囲をメモする</b></li>
+        </ol>
+      </div>
+
+      <figure class="scene-card wide">
+        <figcaption class="scene-cap">
+          <b>やってみよう</b>検出器に粒子が入るたびに、その粒子が落としたエネルギー（ADC値）がヒストグラムに1つずつ積まれていきます。測定を進めて、2つの「山」が分かれてくる様子を見てください。
+        </figcaption>
+        <div class="scene" id="scene-histogram" data-scene="histogram"></div>
+      </figure>
+
+      <div class="cols">
+        <div class="tipbox">
+          <p class="tip-h">ポイント</p>
+          <ul>
+            <li>十分長い時間測定していれば、γ線・β線の成分と宇宙線の成分が<b>分かれて</b>見えます</li>
+            <li>ADC範囲には<b>検出器ごとの個体差</b>があります。必ず自分の検出器で調べた値を記録してください</li>
+            <li>以後の課題で「宇宙線だけ」を数えたいときは宇宙線のADC範囲に、「γ線・β線」を数えたいときはγ線・β線のADC範囲に絞って解析します</li>
+          </ul>
+        </div>
+        <div class="tipbox alt">
+          <p class="tip-h">なぜ山が2つに分かれる？</p>
+          <p>シンチレータを通る粒子は、通り道の長さと粒子の種類に応じてエネルギーを落とします。γ線・β線は少しだけ、宇宙線ミュオンは板を突き抜けながら<b>決まった量</b>を落とすので、ADC値の大きいところに広い山ができます。</p>
+        </div>
+      </div>
+
+      <p class="check">完了チェック：自分の検出器の「γ線・β線のADC範囲」「宇宙線のADC範囲」を記録した</p>
+    </section>
+
+    <!-- 元の docx にはステップ3の本文が無く、目次と用語集（SiPM）からのみ
+         参照されている。リンク先が消えないよう、最小限の橋渡しを置いてある。
+         正式な手順が決まったら、ここを差し替えること。 -->
+    <section class="block" id="intro-temp">
+      <h2><span class="step-num">3</span>温度補正の実施</h2>
+      <p>検出器の中で光を電気信号に変える<b>SiPM は温度に敏感</b>です。気温が変わると同じ粒子でも出てくる信号の大きさが変わり、ADC値の山の位置がずれてしまいます。フロアや測定日をまたいで比べる課題では、この<b>ずれを補正</b>してから比較します。</p>
+      <p class="note">具体的な補正の手順（測るべき温度・補正式・使うノートブック）は<b>検出器マニュアル</b>に従ってください。どの課題でも、考察の「系統的な不確かさ」として温度の違いを検討することになります。</p>
+      <p class="check">完了チェック：測定中の温度を記録し、マニュアルの手順で補正できる状態になっている</p>
+    </section>
+
+    <section class="block" id="intro-error">
+      <h2>測定の誤差と「差がある」の判断<em class="h-note">全課題共通・重要</em></h2>
+      <p>放射線や宇宙線は「いつ来るか」が<b>完全にランダム</b>です。そのため、まったく同じ条件で測ってもカウント数は毎回少しずつ違います。これが<b>統計誤差</b>です。</p>
+
+      <div class="formula">
+        <p class="formula-main">カウント数が <var>N</var> のとき、統計誤差はおよそ <b>±√<var>N</var></b></p>
+        <ul class="formula-ex">
+          <li><span>100 カウント</span><b>100 ± 10</b><em>誤差 10%</em></li>
+          <li><span>10000 カウント</span><b>10000 ± 100</b><em>誤差 1%</em></li>
+        </ul>
+        <p class="formula-note">カウント数が多いほど誤差の割合は小さくなる。つまり<b>「長く測るほど正確になる」</b>。レートで比べるときは <var>(N ± √N) ÷ 測定時間</var>。</p>
+      </div>
+
+      <p>2つの測定値に「本当に差がある」と言えるのは、<b>差がエラーバーに比べて十分大きいとき</b>（目安：エラーバーの2倍以上）です。差がエラーバー程度しかなければ、それは「測定のばらつき」かもしれず、実在する差とは言えません。</p>
+
+      <figure class="scene-card">
+        <figcaption class="scene-cap"><b>測定時間の逆算</b>どのくらい測れば「差がある」と言い切れるのか。スライダーを動かして、2つの棒のエラーバーが離れる条件を探してみましょう。</figcaption>
+        <div class="scene" id="scene-stats" data-scene="stats"></div>
+      </figure>
+
+      <div class="tipbox">
+        <p class="tip-h">測定時間の決め方（逆算のコツ）</p>
+        <ol>
+          <li>まず<b>10分ほど試し測定</b>して、カウント数からレートを見積もる</li>
+          <li>欲しい精度から必要カウント数を逆算する（誤差10%なら100カウント、5%なら400カウント、1%なら10000カウント）</li>
+          <li>必要カウント数 ÷ レート ＝ 必要な測定時間</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="intro-choose">
+      <h2>個別課題の選び方</h2>
+      <div class="pick">
+        <a class="pick-card" href="#task-a" data-accent="a">
+          <p class="pick-id">課題A</p>
+          <h3>フロア数</h3>
+          <p class="pick-q">フロア数によって宇宙線の到来頻度はどう違う？</p>
+          <dl><dt>測る対象</dt><dd>宇宙線</dd><dt>必要な機材</dt><dd>検出器2台（同時測定）</dd></dl>
+        </a>
+        <a class="pick-card" href="#task-b" data-accent="b">
+          <p class="pick-id">課題B</p>
+          <h3>天頂角</h3>
+          <p class="pick-q">宇宙線の到来頻度は天頂角度でどう違う？</p>
+          <dl><dt>測る対象</dt><dd>宇宙線</dd><dt>必要な機材</dt><dd>検出器2台（同時測定）＋角度を測るもの</dd></dl>
+        </a>
+        <a class="pick-card" href="#task-c" data-accent="c">
+          <p class="pick-id">課題C</p>
+          <h3>アルミ遮蔽</h3>
+          <p class="pick-q">アルミ板を重ねると放射線はどのくらい減る？</p>
+          <dl><dt>測る対象</dt><dd>β線・γ線</dd><dt>必要な機材</dt><dd>検出器1台＋モナズ石＋アルミ板（または硬貨など）</dd></dl>
+        </a>
+        <a class="pick-card" href="#task-d" data-accent="d">
+          <p class="pick-id">課題D</p>
+          <h3>距離</h3>
+          <p class="pick-q">線源から離れると放射線はどのくらい弱くなる？</p>
+          <dl><dt>測る対象</dt><dd>β線・γ線</dd><dt>必要な機材</dt><dd>検出器1台＋モナズ石＋定規</dd></dl>
+        </a>
+      </div>
+      <p class="note">どの課題も、<b>初期講習用シートテンプレート</b>をコピーまたはダウンロードして、仮説・実験条件・測定結果・考察を記録しながら進めます。</p>
+    </section>
+
+    <section class="block" id="intro-words">
+      <h2>まず知っておきたい用語</h2>
+      <div class="terms">
+        <div class="term"><dfn>放射線</dfn><p>物質を通り抜ける高エネルギーの粒子や電磁波。α線（紙1枚で止まる）、β線（数mmのアルミで止まる）、γ線（数cmの鉛でも減りにくい）など<b>種類によって透過力が大きく違う</b>。</p></div>
+        <div class="term"><dfn>宇宙線ミュオン</dfn><p>宇宙から来た粒子が大気にぶつかって生まれ、地上に降り注いでいる素粒子。透過力が非常に強く、<b>数mのコンクリートも貫通</b>する。</p></div>
+        <div class="term"><dfn>レート（到来頻度）</dfn><p>一定時間あたりに検出器が捉えた粒子の数。例：「1分あたり◯カウント」。</p></div>
+        <div class="term"><dfn>バックグラウンド</dfn><p>線源を何も置かなくても常に検出される、自然由来の放射線や宇宙線のこと。</p></div>
+        <div class="term"><dfn>ADC値</dfn><p>粒子が検出器に落としたエネルギーを数値に変換したもの。<b>値が大きいほど高エネルギー</b>。</p></div>
+        <div class="term"><dfn>ヒストグラム</dfn><p>横軸にADC値、縦軸にその値が出た回数をとったグラフ。粒子の種類ごとに「山」が分かれて見える。</p></div>
+        <div class="term"><dfn>SiPM</dfn><p>検出器の中で、シンチレータ（プラスチック）の光を電気信号に変える素子。<b>温度に敏感</b>（→<a href="#intro-temp">準備ステップ3</a>）。</p></div>
+        <div class="term"><dfn>統計誤差（エラーバー）</dfn><p>放射線がランダムに来ることによる、避けられない測定値のばらつき（→「測定の誤差」参照）。</p></div>
+      </div>
+    </section>
+
+    <p class="handoff">ここまで完了したら、選択する課題のタブに進んでください。
+      <a class="btn-go" href="#task-a">課題を選ぶ</a></p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     課題A — フロア数
+     ══════════════════════════════════════════════════════ -->
+<section class="panel" id="task-a" role="tabpanel" aria-labelledby="tab-task-a" data-accent="a" hidden>
+
+  <div class="hero">
+    <div class="hero-txt">
+      <p class="kicker">課題A</p>
+      <h1>フロア数によって<br>宇宙線の到来頻度は<br>どう違う？</h1>
+      <p class="lead">校舎を「ミュオンの目」で透かして見る。<br>ピラミッドの隠し部屋を見つけた技術と、同じ原理です。</p>
+    </div>
+    <div class="hero-art" id="hero-art-a" aria-hidden="true"></div>
+  </div>
+
+  <nav class="stepnav" aria-label="この課題の目次">
+    <a href="#a-bg">背景</a><a href="#a-kit">準備するもの</a><a href="#a-predict">① 予想</a>
+    <a href="#a-measure">② 測定</a><a href="#a-think">③ 考察</a><a href="#a-more">④ 応用</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="block" id="a-bg">
+      <h2>背景</h2>
+      <p>宇宙線ミュオンは<b>数mのコンクリートも貫通する</b>ほど透過力が強い粒子です。ただし完全に素通りするわけではなく、厚い物質を通るほど一部は吸収・散乱され、到達できるミュオンの数は減っていきます。</p>
+      <p>校舎の中で考えると、上のフロアには薄い屋根だけを通ったミュオンが届くのに対して、下のフロアには「上階の床（コンクリート）」をいくつも通り抜けてきたミュオンしか届きません。つまり、<b>フロアを下るほど到来頻度は減るはず</b>です。</p>
+      <div class="hook">
+        <p>逆に言えば、到来頻度の変化から<b>コンクリートの厚み（や健全性）を逆算できます</b>。これが<b>ミュオグラフィ</b>と呼ばれる技術で、エジプトのピラミッド内部の未知の空間の発見や、火山内部のマグマ分布の調査にも使われています。この課題では、ミュオグラフィの原理を自分の校舎で確かめます。</p>
+      </div>
+    </section>
+
+    <section class="block" id="a-kit">
+      <h2>準備するもの</h2>
+      <ul class="kit">
+        <li><svg viewBox="0 0 32 32"><use href="#ic-stack"/></svg>検出器2台<em>同時測定用</em></li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-pc"/></svg>PC</li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-sheet"/></svg>シートテンプレート<em>のコピー</em></li>
+      </ul>
+      <div class="tipbox alt">
+        <p class="tip-h">なぜ2台？</p>
+        <p>検出器を2台重ねて「<b>両方が同時に反応したイベント</b>」だけを数えることで、2台を貫通した宇宙線ミュオンだけを選び出せます（γ線・β線はほとんど2台を貫通できません）。詳しくは検出器マニュアルを参照してください。</p>
+      </div>
+    </section>
+
+    <section class="block" id="a-predict">
+      <h2><span class="step-num">1</span>予想してみる</h2>
+      <p>測定する前に、シートテンプレートに自分の予想を書き出します。「外したらどうしよう」と思う必要はありません。<b>仮説は当てるためではなく</b>、自分の考えを明確にして、結果が出た後に「なぜそう考えたのか」を振り返るためのものです。</p>
+
+      <div class="gate" data-gate="a">
+        <div class="gate-row">
+          <p class="gate-q">下のフロアに行くほど、宇宙線の到来頻度は…？</p>
+          <div class="gate-choices" role="group" aria-label="予想を選ぶ">
+            <button type="button" data-val="up">増える</button>
+            <button type="button" data-val="down">減る</button>
+            <button type="button" data-val="flat">変わらない</button>
+          </div>
+        </div>
+        <div class="gate-row">
+          <p class="gate-q">その減り方（変わり方）は…？</p>
+          <div class="gate-choices" role="group" aria-label="変わり方の予想を選ぶ">
+            <button type="button" data-val="linear">1階下がるごとに同じだけ変わる（直線的）</button>
+            <button type="button" data-val="curve">上階では差が大きく、下階では小さい（直線でない）</button>
+          </div>
+        </div>
+        <p class="gate-more">ほかにも考えてみよう：屋上で測ると最上階と比べてどのくらい違いそう？　建物の屋根の材質や厚みが場所で違えば、同じフロアでも測定位置で差が出る？</p>
+      </div>
+    </section>
+
+    <section class="block" id="a-measure">
+      <h2><span class="step-num">2</span>測定してみる<em class="h-note">まずは動かして確かめよう</em></h2>
+      <figure class="scene-card wide">
+        <figcaption class="scene-cap"><b>階を選んでみよう</b>降ってくるミュオンが、コンクリートの床を通るたびに減っていきます。2台が<b>同時に</b>光ったときだけカウントされることにも注目。</figcaption>
+        <div class="scene" id="scene-floors" data-scene="floors"></div>
+      </figure>
+
+      <div class="lock" data-lock="a">
+        <div class="lock-veil">
+          <p><b>測定シミュレーションはここに現れます</b></p>
+          <p>まず<a href="#a-predict">① 予想</a>を選んでください。予想してから結果を見ると、記憶にも考察にも残ります。</p>
+        </div>
+        <div class="lock-body">
+          <div class="verdict" hidden></div>
+          <div class="scene" id="chart-floors" data-scene="floors-chart"></div>
+        </div>
+      </div>
+
+      <details class="steps">
+        <summary>実際の手順（くわしく）</summary>
+        <ol>
+          <li>検出器マニュアルに沿って、2台同時測定をセットアップする</li>
+          <li>各フロアで宇宙線を測定する</li>
+          <li>実験条件をシートに記録する：いつ／どの建物／どの階のどういう場所／検出器をどのように置いたか／測定時間</li>
+          <li>測定結果をシートテンプレートにまとめる</li>
+        </ol>
+        <p class="tip-h">測定のコツ</p>
+        <ul>
+          <li><b>フロア間で条件をそろえる</b>：各階で「部屋の中央」など似た位置を選び、窓際や廊下・吹き抜けの近くは避ける（真上の構造物が変わってしまうため）</li>
+          <li>検出器の向き・重ね方も全フロアで統一する</li>
+          <li>各フロアの測定時間は「はじめに」タブの<a href="#intro-error">逆算のコツ</a>を使って決める</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="block" id="a-think">
+      <h2><span class="step-num">3</span>考察をする</h2>
+      <p>シートテンプレートの考察の欄に、測定結果とグラフをもとに考察を記載してください。</p>
+      <ul class="branch">
+        <li><b>予想通りの傾向だった</b> → なぜその傾向になったのかを物理的に説明してみる</li>
+        <li><b>予想と違った</b> → なぜ違ったのかを考える。仮説の前提が間違っていたのか、測定条件で見落としがあったのか</li>
+      </ul>
+      <div class="checklist">
+        <p class="tip-h">考察のチェックリスト</p>
+        <label><input type="checkbox"><span>2つのフロアのレート差は、<b>エラーバーと比べて十分大きい</b>か？（<a href="#intro-error">測定の誤差</a>参照。エラーバー程度の差は実在する差とは言えません）</span></label>
+        <label><input type="checkbox"><span>結果は仮説と矛盾しているか、していないか</span></label>
+        <label><input type="checkbox"><span>結果を物理的に説明できるか</span></label>
+        <label><input type="checkbox"><span>系統的な不確かさ（統計誤差以外の、条件の違いによるズレ）として何が考えられるか。例：温度の違い、置き場所の違い、真上の構造物の違い</span></label>
+      </div>
+      <p class="ref"><b>先行研究：</b>以下の探究活動では、3つの異なる校舎で天井の厚みを推定しています。<br>
+        <cite>青野真優他、「宇宙線μ粒子を用いた校舎構造の推定」、JpGU高校生セッション（2025）</cite></p>
+    </section>
+
+    <section class="block" id="a-more">
+      <h2><span class="step-num">4</span>応用：さらに探究を深めるには</h2>
+      <p>フロアによる到来頻度の違いから、様々な探究に発展できます。</p>
+      <div class="more">
+        <div class="more-card">
+          <h3>コンクリートの厚みの評価</h3>
+          <p>測定結果から各階のコンクリートの厚みを見積もれます。これは実際にコンクリートの健全性評価の方法として研究されており、「学校のフロア間のコンクリートは十分か？」という研究を行った学校もあります。</p>
+        </div>
+        <div class="more-card">
+          <h3>構造の可視化</h3>
+          <p>宇宙線の到来<b>角度</b>まで考慮すると柱のような構造まで可視化でき、学校の建物の柱の位置を推定した学校もあります。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     課題B — 天頂角
+     ══════════════════════════════════════════════════════ -->
+<section class="panel" id="task-b" role="tabpanel" aria-labelledby="tab-task-b" data-accent="b" hidden>
+
+  <div class="hero">
+    <div class="hero-txt">
+      <p class="kicker">課題B</p>
+      <h1>宇宙線の到来頻度は<br>天頂角度で<br>どう違う？</h1>
+      <p class="lead">まっすぐ上から？　それとも斜めから？<br>検出器を傾けて、宇宙線の「降り方」を可視化します。</p>
+    </div>
+    <div class="hero-art" id="hero-art-b" aria-hidden="true"></div>
+  </div>
+
+  <nav class="stepnav" aria-label="この課題の目次">
+    <a href="#b-bg">背景</a><a href="#b-kit">準備するもの</a><a href="#b-predict">① 予想</a>
+    <a href="#b-measure">② 測定</a><a href="#b-think">③ 考察</a><a href="#b-more">④ 応用</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="block" id="b-bg">
+      <h2>背景</h2>
+      <p>宇宙線ミュオンは大気の上層で生まれ、地上に降り注いでいます。真上（<b>天頂</b>）からまっすぐ降ってくるミュオンが最も多く、斜め方向から来るミュオンは<b>通過する大気が厚くなる</b>ため、吸収・崩壊が進んで到来頻度は減っていきます。</p>
+      <p>検出器を傾けて角度ごとの到来頻度を測ることで、宇宙線ミュオンの「降り方」を自分の手で可視化できます。</p>
+    </section>
+
+    <section class="block" id="b-kit">
+      <h2>準備するもの</h2>
+      <ul class="kit">
+        <li><svg viewBox="0 0 32 32"><use href="#ic-stack"/></svg>検出器2台<em>同時測定用</em></li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-pc"/></svg>PC</li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-angle"/></svg>角度を測るもの<em>分度器・水準器（スマホアプリ可）</em></li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-plate"/></svg>傾けて固定するもの<em>台や本など</em></li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-sheet"/></svg>シートテンプレート<em>のコピー</em></li>
+      </ul>
+      <div class="tipbox alt">
+        <p class="tip-h">なぜ2台？</p>
+        <p>検出器を2台重ねて同じ方向に向けると、「<b>2台を貫通する方向から来たミュオン</b>」だけを選べるため、到来方向を絞った測定ができます。詳しくは検出器マニュアルを参照してください。</p>
+      </div>
+    </section>
+
+    <section class="block" id="b-predict">
+      <h2><span class="step-num">1</span>予想してみる</h2>
+      <p>測定する前に、シートテンプレートに自分の予想を書き出します。仮説は当てるためではなく、自分の考えを明確にして、結果が出た後に「なぜそう考えたのか」を振り返るためのものです。</p>
+
+      <div class="gate" data-gate="b">
+        <div class="gate-row">
+          <p class="gate-q">検出器を傾けるほど、到来頻度は…？</p>
+          <div class="gate-choices" role="group" aria-label="予想を選ぶ">
+            <button type="button" data-val="up">増える</button>
+            <button type="button" data-val="down">減る</button>
+            <button type="button" data-val="flat">変わらない</button>
+          </div>
+        </div>
+        <div class="gate-row">
+          <p class="gate-q">真横（天頂角90°）に向けたら、到来頻度は…？</p>
+          <div class="gate-choices" role="group" aria-label="90度での予想を選ぶ">
+            <button type="button" data-val="zero">0になる</button>
+            <button type="button" data-val="nonzero">0にはならない</button>
+          </div>
+        </div>
+        <p class="gate-more">ほかにも考えてみよう：「角度を同じだけ変えると到来頻度も同じだけ減る（直線的）」のか、「真上に近いほうでは差が小さく、真横に近いほうで差が大きい（直線でない）」のか。</p>
+      </div>
+    </section>
+
+    <section class="block" id="b-measure">
+      <h2><span class="step-num">2</span>測定してみる<em class="h-note">まずは動かして確かめよう</em></h2>
+      <figure class="scene-card wide">
+        <figcaption class="scene-cap"><b>角度を変えてみよう</b>検出器を傾けると、ミュオンが通ってくる大気の厚さが変わります。2台の軸を貫く方向から来たものだけがカウントされます。</figcaption>
+        <div class="scene" id="scene-zenith" data-scene="zenith"></div>
+      </figure>
+
+      <div class="lock" data-lock="b">
+        <div class="lock-veil">
+          <p><b>測定シミュレーションはここに現れます</b></p>
+          <p>まず<a href="#b-predict">① 予想</a>を選んでください。</p>
+        </div>
+        <div class="lock-body">
+          <div class="verdict" hidden></div>
+          <div class="scene" id="chart-zenith" data-scene="zenith-chart"></div>
+        </div>
+      </div>
+
+      <details class="steps">
+        <summary>実際の手順（くわしく）</summary>
+        <ol>
+          <li>検出器マニュアルに沿って、2台同時測定をセットアップする</li>
+          <li>2台を重ねて同じ方向に向け、分度器や水準器で角度を決めてから固定する</li>
+          <li>各天頂角で宇宙線を測定する</li>
+          <li>実験条件をシートに記録する：いつ／どの場所／検出器をどのように傾けたか／どのように角度を決めたか／測定時間</li>
+          <li>測定結果をシートテンプレートにまとめる</li>
+        </ol>
+        <p class="tip-h">測定のコツ</p>
+        <ul>
+          <li>角度以外の条件（場所・検出器の重ね方・測定時間の決め方）はそろえる</li>
+          <li>測定の途中で検出器がずれないよう、しっかり固定する</li>
+          <li>屋内で測る場合、<b>傾けた先に厚い壁や建物があると結果に影響します</b>。向ける方向も記録しておきましょう</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="block" id="b-think">
+      <h2><span class="step-num">3</span>考察をする</h2>
+      <p>シートテンプレートの考察の欄に、測定結果とグラフをもとに考察を記載してください。</p>
+      <ul class="branch">
+        <li><b>予想通りの傾向だった</b> → なぜその傾向になったのかを物理的に説明してみる</li>
+        <li><b>予想と違った</b> → なぜ違ったのかを考える。仮説の前提が間違っていたのか、測定条件で見落としがあったのか</li>
+      </ul>
+      <div class="checklist">
+        <p class="tip-h">考察のチェックリスト</p>
+        <label><input type="checkbox"><span>2つの角度のレート差は、エラーバーと比べて十分大きいか？（<a href="#intro-error">測定の誤差</a>参照）</span></label>
+        <label><input type="checkbox"><span>結果は仮説と矛盾しているか、していないか</span></label>
+        <label><input type="checkbox"><span>結果を物理的に説明できるか</span></label>
+        <label><input type="checkbox"><span>系統的な不確かさとして何が考えられるか。例：角度の決め方の精度、周囲の建物や壁の影響、温度の違い</span></label>
+      </div>
+      <p class="ref"><b>先行研究：</b>以下の探究活動では、チェレンコフ検出器を自作して天頂角依存性を測定しています（図8）。<br>
+        <cite>久世 優果他、「チェレンコフ光検出の最適条件」Journal of Science EGGS, 4, 2410003 (2023)</cite></p>
+    </section>
+
+    <section class="block" id="b-more">
+      <h2><span class="step-num">4</span>応用：さらに探究を深めるには</h2>
+      <p>天頂角依存性から、様々な探究に発展できます。</p>
+      <div class="more">
+        <div class="more-card">
+          <h3>方位角依存性</h3>
+          <p>方位角も合わせて調べれば、<b>地磁気による東西差</b>や、特定方向にある高い建造物の影響を議論できます。</p>
+        </div>
+        <div class="more-card">
+          <h3>時間変動</h3>
+          <p>ある一つの角度に固定して長期間測れば、宇宙線の<b>季節変動や日内変動</b>といった時間的な振る舞いに踏み込めます。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     課題C — アルミ遮へい
+     ══════════════════════════════════════════════════════ -->
+<section class="panel" id="task-c" role="tabpanel" aria-labelledby="tab-task-c" data-accent="c" hidden>
+
+  <div class="hero">
+    <div class="hero-txt">
+      <p class="kicker">課題C</p>
+      <h1>アルミ板を重ねると<br>放射線は<br>どのくらい減る？</h1>
+      <p class="lead">β線は数mmで止まり、γ線は突き抜ける。<br>1枚ずつ重ねて、透過力の違いを目で見ます。</p>
+    </div>
+    <div class="hero-art" id="hero-art-c" aria-hidden="true"></div>
+  </div>
+
+  <nav class="stepnav" aria-label="この課題の目次">
+    <a href="#c-bg">背景</a><a href="#c-kit">準備するもの</a><a href="#c-predict">① 予想</a>
+    <a href="#c-measure">② 測定</a><a href="#c-think">③ 考察</a><a href="#c-more">④ 応用</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="block" id="c-bg">
+      <h2>背景</h2>
+      <p>放射線には色々な種類があり、それぞれ「止まりやすさ（透過力）」が大きく違います。</p>
+      <div class="penetrate">
+        <div class="pen-row"><b class="pen-name">α線</b><span class="pen-bar" style="--w:12%"></span><span class="pen-txt">紙1枚で止まる</span></div>
+        <div class="pen-row"><b class="pen-name">β線</b><span class="pen-bar" style="--w:34%"></span><span class="pen-txt">数mmのアルミで止まる</span></div>
+        <div class="pen-row"><b class="pen-name">γ線</b><span class="pen-bar" style="--w:72%"></span><span class="pen-txt">数cmの鉛でも減衰しにくい</span></div>
+        <div class="pen-row"><b class="pen-name">ミュオン</b><span class="pen-bar" style="--w:100%"></span><span class="pen-txt">数mのコンクリートも貫通</span></div>
+      </div>
+      <p><b>モナズ石</b>は希土類やトリウム・ウランを含む自然の放射性鉱物で、α線・β線・γ線を出しています。ただし、検出器の遮光層（アルミテープ・プラスチック）でα線は止まるので、<b>検出器が捉えているのは主にβ線とγ線</b>です。</p>
+      <p>そのため、モナズ石と検出器の間にアルミ板を1枚、2枚、3枚と重ねていくと、<b>β線とγ線それぞれへの遮蔽効果を同時に観測できます</b>。</p>
+    </section>
+
+    <section class="block" id="c-kit">
+      <h2>準備するもの</h2>
+      <ul class="kit">
+        <li><svg viewBox="0 0 32 32"><use href="#ic-det"/></svg>検出器1台</li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-pc"/></svg>PC</li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-src"/></svg>線源<em>モナズ石</em></li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-plate"/></svg>遮蔽材<em>アルミ板など。1円玉・10円玉も可</em></li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-sheet"/></svg>シートテンプレート<em>のコピー</em></li>
+      </ul>
+      <p class="warn"><b>線源の取り扱い</b>モナズ石は素手で長時間触らない、口に近づけない、使い終わったら決められた場所に保管する、を守ってください。</p>
+    </section>
+
+    <section class="block" id="c-predict">
+      <h2><span class="step-num">1</span>予想してみる</h2>
+      <p>測定する前に、シートテンプレートに自分の予想を書き出します。仮説は当てるためではなく、自分の考えを明確にして、結果が出た後に振り返るためのものです。</p>
+
+      <div class="gate" data-gate="c">
+        <div class="gate-row">
+          <p class="gate-q">アルミ板を1枚、2枚、3枚と増やすと、到来頻度は…？</p>
+          <div class="gate-choices" role="group" aria-label="予想を選ぶ">
+            <button type="button" data-val="up">増える</button>
+            <button type="button" data-val="down">減る</button>
+            <button type="button" data-val="flat">変わらない</button>
+          </div>
+        </div>
+        <div class="gate-row">
+          <p class="gate-q">その減り方は…？</p>
+          <div class="gate-choices" role="group" aria-label="減り方の予想を選ぶ">
+            <button type="button" data-val="linear">1枚増やすごとに同じだけ減る（直線的）</button>
+            <button type="button" data-val="plateau">最初は大きく減るがすぐ一定値に近づく（プラトー）</button>
+            <button type="button" data-val="zero">やがて完全に0まで減る</button>
+          </div>
+        </div>
+        <p class="gate-more">ほかにも考えてみよう：下げ止まるとしたら、その一定値は<b>何で決まる</b>のでしょう？</p>
+      </div>
+    </section>
+
+    <section class="block" id="c-measure">
+      <h2><span class="step-num">2</span>測定してみる<em class="h-note">まずは動かして確かめよう</em></h2>
+      <figure class="scene-card wide">
+        <figcaption class="scene-cap"><b>板を重ねてみよう</b>β線（赤）とγ線（黄）が線源から飛び出します。板を増やしたとき、どちらが先にいなくなるでしょう？</figcaption>
+        <div class="scene" id="scene-shield" data-scene="shield"></div>
+      </figure>
+
+      <div class="lock" data-lock="c">
+        <div class="lock-veil">
+          <p><b>測定シミュレーションはここに現れます</b></p>
+          <p>まず<a href="#c-predict">① 予想</a>を選んでください。</p>
+        </div>
+        <div class="lock-body">
+          <div class="verdict" hidden></div>
+          <div class="scene" id="chart-shield" data-scene="shield-chart"></div>
+        </div>
+      </div>
+
+      <details class="steps">
+        <summary>実際の手順（くわしく）</summary>
+        <ol>
+          <li>検出器マニュアルに沿って、検出器1台で測定をセットアップする</li>
+          <li>線源と検出器の間に板を0枚・1枚・2枚・3枚と差し込みながら、各条件の到来頻度を測定する</li>
+          <li>実験条件をシートに記録する：いつ／どこで／どの線源・検出器・板を使ったか／線源と検出器の距離／板の厚み／測定時間</li>
+          <li>測定結果をシートテンプレートにまとめる</li>
+        </ol>
+        <p class="tip-h">測定のコツ</p>
+        <ul>
+          <li>板の枚数以外の条件（<b>線源と検出器の距離、置き方</b>）は全条件で固定する</li>
+          <li>線源を置かない「<b>バックグラウンドのみ</b>」の測定もしておくと、考察で「下げ止まりの正体」を議論できます</li>
+          <li>各条件の測定時間は「はじめに」タブの<a href="#intro-error">逆算のコツ</a>を使って決める</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="block" id="c-think">
+      <h2><span class="step-num">3</span>考察をする</h2>
+      <p>シートテンプレートの考察の欄に、測定結果とグラフをもとに考察を記載してください。</p>
+      <ul class="branch">
+        <li><b>予想通りの傾向だった</b> → なぜその傾向になったのかを物理的に説明してみる</li>
+        <li><b>予想と違った</b> → なぜ違ったのかを考える。仮説の前提が間違っていたのか、測定条件で見落としがあったのか</li>
+      </ul>
+      <div class="checklist">
+        <p class="tip-h">考察のチェックリスト</p>
+        <label><input type="checkbox"><span>2つの条件のレート差は、エラーバーと比べて十分大きいか？（<a href="#intro-error">測定の誤差</a>参照）</span></label>
+        <label><input type="checkbox"><span>結果は仮説と矛盾しているか、していないか</span></label>
+        <label><input type="checkbox"><span>結果を物理的に説明できるか（<b>β線とγ線の透過力の違い</b>に注目）</span></label>
+        <label><input type="checkbox"><span>系統的な不確かさとして何が考えられるか。例：板を入れるときに線源や検出器が動いた、板の間の隙間、温度の違い</span></label>
+      </div>
+      <p class="ref">また、放射線の遮蔽に関する文献を調べて、参考にしてみるのも良いでしょう。</p>
+    </section>
+
+    <section class="block" id="c-more">
+      <h2><span class="step-num">4</span>応用：さらに探究を深めるには</h2>
+      <p>遮蔽測定から、様々な探究に発展できます。</p>
+      <div class="more">
+        <div class="more-card">
+          <h3>材質を変える</h3>
+          <p>アルミの代わりに銅・鉛・プラスチックなど材質を変えれば、<b>密度や原子番号の違い</b>による遮蔽効果の差を比べられます。これは医療や工業で使われる放射線遮蔽の設計と同じ問題設定で、身近な材料で遮蔽壁を設計してみた学校もあります。</p>
+        </div>
+        <div class="more-card">
+          <h3>スペクトルの変化を見る</h3>
+          <p>CsIやGAGGの<a href="#intro-histo">ADCヒストグラム</a>を板ごとに重ねて描けば、γ線のエネルギースペクトルが板の厚みでどう変わるかまで可視化でき、<b>分光による核種同定</b>の入り口に踏み込めます。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     課題D — 距離
+     ══════════════════════════════════════════════════════ -->
+<section class="panel" id="task-d" role="tabpanel" aria-labelledby="tab-task-d" data-accent="d" hidden>
+
+  <div class="hero">
+    <div class="hero-txt">
+      <p class="kicker">課題D</p>
+      <h1>線源から離れると<br>放射線は<br>どのくらい弱くなる？</h1>
+      <p class="lead">放射線は球面に広がっていく。<br>だとしたら、距離を2倍にすると何分の1になる？</p>
+    </div>
+    <div class="hero-art" id="hero-art-d" aria-hidden="true"></div>
+  </div>
+
+  <nav class="stepnav" aria-label="この課題の目次">
+    <a href="#d-bg">背景</a><a href="#d-kit">準備するもの</a><a href="#d-predict">① 予想</a>
+    <a href="#d-measure">② 測定</a><a href="#d-think">③ 考察</a><a href="#d-more">④ 応用</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="block" id="d-bg">
+      <h2>背景</h2>
+      <p>点から全方向に放射線を出す線源を考えると、放射線は線源を中心にした<b>球面上に広がって</b>いきます。球面の面積は距離の2乗に比例して増えるので、検出器に届く放射線は距離とともに薄まっていくはずです。</p>
+      <p>ただし、実際に測るレートには「線源から来る成分」のほかに、<b>自然放射線のバックグラウンド</b>も常に含まれています。</p>
+      <p>モナズ石は希土類やトリウム・ウランを含む自然の放射性鉱物で、β線とγ線を出しています。検出器と定規を使って距離を変えながらレートを測ることで、「線源由来の放射線の到来頻度が距離でどう変わるか」を自分の手で確かめられます。</p>
+    </section>
+
+    <section class="block" id="d-kit">
+      <h2>準備するもの</h2>
+      <ul class="kit">
+        <li><svg viewBox="0 0 32 32"><use href="#ic-det"/></svg>検出器1台</li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-pc"/></svg>PC</li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-src"/></svg>線源<em>モナズ石</em></li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-ruler"/></svg>定規</li>
+        <li><svg viewBox="0 0 32 32"><use href="#ic-sheet"/></svg>シートテンプレート<em>のコピー</em></li>
+      </ul>
+      <p class="warn"><b>線源の取り扱い</b>モナズ石は素手で長時間触らない、口に近づけない、使い終わったら決められた場所に保管する、を守ってください。</p>
+    </section>
+
+    <section class="block" id="d-predict">
+      <h2><span class="step-num">1</span>予想してみる</h2>
+      <p>測定する前に、シートテンプレートに自分の予想を書き出します。仮説は当てるためではなく、自分の考えを明確にして、結果が出た後に振り返るためのものです。</p>
+
+      <div class="gate" data-gate="d">
+        <div class="gate-row">
+          <p class="gate-q">距離を2倍にすると、レートは…？</p>
+          <div class="gate-choices" role="group" aria-label="予想を選ぶ">
+            <button type="button" data-val="half">2分の1になる</button>
+            <button type="button" data-val="quarter">4分の1になる</button>
+            <button type="button" data-val="other">それ以外</button>
+          </div>
+        </div>
+        <div class="gate-row">
+          <p class="gate-q">距離が十分離れたら、レートは…？</p>
+          <div class="gate-choices" role="group" aria-label="遠距離での予想を選ぶ">
+            <button type="button" data-val="zero">0に近づく</button>
+            <button type="button" data-val="floor">ある一定値に収束する</button>
+          </div>
+        </div>
+        <p class="gate-more">ほかにも考えてみよう：線源を検出器から見て裏側に置いてもレートは同じ？　線源の向きで差が出る？</p>
+      </div>
+    </section>
+
+    <section class="block" id="d-measure">
+      <h2><span class="step-num">2</span>測定してみる<em class="h-note">まずは動かして確かめよう</em></h2>
+      <figure class="scene-card wide">
+        <figcaption class="scene-cap"><b>線源を動かしてみよう</b>線源はどの向きにも同じだけ放射線を出しています。遠ざけると、検出器に「当たる分」がどう変わるかに注目。</figcaption>
+        <div class="scene" id="scene-distance" data-scene="distance"></div>
+      </figure>
+
+      <div class="lock" data-lock="d">
+        <div class="lock-veil">
+          <p><b>測定シミュレーションはここに現れます</b></p>
+          <p>まず<a href="#d-predict">① 予想</a>を選んでください。</p>
+        </div>
+        <div class="lock-body">
+          <div class="verdict" hidden></div>
+          <div class="scene" id="chart-distance" data-scene="distance-chart"></div>
+        </div>
+      </div>
+
+      <details class="steps">
+        <summary>実際の手順（くわしく）</summary>
+        <ol>
+          <li>検出器マニュアルに沿って、検出器1台で測定をセットアップする</li>
+          <li>線源と検出器の間の距離を定規で測りながら、各距離で到来頻度を測定する</li>
+          <li>実験条件をシートに記録する：いつ／どこで／どの線源・検出器を使ったか／<b>どこからどこまでを距離と定義したか</b>／測定時間</li>
+          <li>測定結果をシートテンプレートにまとめる</li>
+        </ol>
+        <p class="tip-h">測定のコツ</p>
+        <ul>
+          <li>「<b>距離の定義</b>」が大事です。線源の中心から検出器のどこまでか？を決めて記録し、全条件で統一しましょう</li>
+          <li>線源を置かない「バックグラウンドのみ」の測定もしておくと、遠距離での下げ止まりを議論できます</li>
+          <li>距離が遠いほど線源由来のカウントは減るので、<b>遠い条件ほど長い測定時間が必要</b>です（<a href="#intro-error">逆算のコツ</a>参照）</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="block" id="d-think">
+      <h2><span class="step-num">3</span>考察をする</h2>
+      <p>シートテンプレートの考察の欄に、測定結果とグラフをもとに考察を記載してください。</p>
+      <ul class="branch">
+        <li><b>予想通りの傾向だった</b> → なぜその傾向になったのかを物理的に説明してみる</li>
+        <li><b>予想と違った</b> → なぜ違ったのかを考える。仮説の前提が間違っていたのか、測定条件で見落としがあったのか</li>
+      </ul>
+      <div class="checklist">
+        <p class="tip-h">考察のチェックリスト</p>
+        <label><input type="checkbox"><span>2つの条件のレート差は、エラーバーと比べて十分大きいか？（<a href="#intro-error">測定の誤差</a>参照）</span></label>
+        <label><input type="checkbox"><span>結果は仮説と矛盾しているか、していないか</span></label>
+        <label><input type="checkbox"><span>結果を物理的に説明できるか（<b>球面の面積</b>と<b>バックグラウンド</b>の両方に注目）</span></label>
+        <label><input type="checkbox"><span>系統的な不確かさとして何が考えられるか。例：距離の定義のあいまいさ、線源の向き、温度の違い</span></label>
+      </div>
+      <p class="ref">また、放射線と距離・遮蔽に関する文献を調べて、参考にしてみるのも良いでしょう。</p>
+    </section>
+
+    <section class="block" id="d-more">
+      <h2><span class="step-num">4</span>応用：さらに探究を深めるには</h2>
+      <p>距離と到来頻度の関係から、様々な探究に発展できます。</p>
+      <div class="more">
+        <div class="more-card">
+          <h3>空気による遮蔽</h3>
+          <p>距離をさらに広げていけば、理論値からのズレとして<b>空気中での減衰</b>を検出でき、空気による放射線の遮蔽効果を見積もれます。</p>
+        </div>
+        <div class="more-card">
+          <h3>身近な線源との比較</h3>
+          <p>ウランガラス、ラドン含有温泉水、放射性カリウムを含む食品（バナナ、塩化カリウム）など、身近な別の線源と比べれば、線源ごとの「見える距離」や放射線の質の違いを議論できます。</p>
+        </div>
+        <div class="more-card">
+          <h3>2次元スキャン</h3>
+          <p>遮蔽材との組み合わせ（<b>距離と板の厚みの2次元スキャン</b>）まで進めると、医療や工業で使われる放射線防護の設計と同じ問題設定に近づきます。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-note"><b>このページのグラフはシミュレーションによる模擬データです。</b>物理モデルは教材用の近似で、実際の値は検出器や場所によって変わります。本物の数字は、あなたの検出器で測ってください。</p>
+    <p class="foot-meta">加速キッチン 初期講習 ／ 観測課題概要　—　アニメーションを止めるには URL の末尾に <code>?static</code> を付けてください。</p>
+  </div>
+</footer>
+
+<script src="../assets/js/engine.js"></script>
+<script src="../assets/js/tabs.js"></script>
+<script src="../assets/js/scene-histogram.js"></script>
+<script src="../assets/js/scene-floors.js"></script>
+<script src="../assets/js/scene-zenith.js"></script>
+<script src="../assets/js/scene-shield.js"></script>
+<script src="../assets/js/scene-distance.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

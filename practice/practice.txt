@@ -1,0 +1,43 @@
+I would like to introduce our cosmic ray outreach program, which features a student-built detector and a school network that is growing around the world. 
+
+Particle physics is traditionally a difficult subject for student outreach. It is invisible, and it is very hard to prepare the necessary environment, such as accelerators. Cosmic rays, however, are one of the best ways to teach particle physics. They reach everywhere, and students can measure them themselves if they have a standard detector. To facilitate this, we distribute detectors to students to inspire student-driven cosmic ray research.
+
+The detector we distribute is based on the Cosmic Watch, one of the most popular cosmic ray detectors, which consists of a plastic scintillator and a silicon photomultiplier (SiPM). When a muon passes through, it emits luminescence light. The silicon photomultiplier collects the photons, and a microcomputer collects the data. If the signal exceeds a certain threshold, it counts it as an event. We can distinguish between environmental radiation (like gamma or beta rays) and cosmic ray muons by the height of the signal.
+
+We distribute these detectors to many students, but we do not just give them away; the students build them. We perform over 10 detector-building workshops a year, with over 300 students participating annually. Students assemble their own detectors, bring them home, and measure cosmic rays. This is incredibly important because the inside of the detector is no longer a black box to them; they understand exactly how it works to measure cosmic rays. 
+
+Because they understand the technology, students often start to renovate the detectors to create their own original designs. Some students have even received opportunities to use professional beamlines to test their detectors, presenting their results at conferences or in peer-reviewed papers. 
+
+This activity is supported by university student mentors, many of whom graduated from this very program and returned to help. Through this system, various student-driven research projects are being performed:
+
+• One student who liked mountain climbing carried a detector up Mount Fuji to measure the relationship between cosmic rays and altitude.
+• Another student placed a detector on an icebreaker traveling to the Antarctic Ocean to track how the geomagnetic cutoff rigidity shifts.
+• One student measured building thickness by analyzing the attenuation of cosmic rays.
+• Another student measured muon lifetime and muon capture in matter, studying the relationship between decay time and the atomic number of the material.
+
+There are also many examples of students building original hardware based on these detectors. For instance, one student built a gamma-ray tracker by substituting the plastic scintillator with cesium iodide (CsI) blocks, arranging them in a triangle shape. By seeing which arms light up together, they can narrow down the direction the gamma rays are coming from.
+
+And the students are using the Lego to make a distance between the two sets of the detector and measure the cosmic ray speed with a certain fixed distance.
+
+These students substituted the plastic scintillator with acrylic to measure the Cherenkov light from the cosmic rays.
+
+To identify which scintillator detects radiation, a student segmented a plastic scintillator, sandwiching five of them with SiPMs on the top and bottom. They built a detector based on these cosmic detectors by piling the scintillator cubes in a 5x5x5 grid. 
+
+After building these original detectors, the students wanted to use an accelerator to test them. We provide opportunities to use accelerator facilities through various collaborations, allowing students to use heavy ions, electrons, and neutrons to test their setups. Students write a proposal detailing their ideas and plans for the detectors, and selected groups are granted access to these facilities.
+
+We also participate in the IPPOG Global Cosmics network, a cosmic ray outreach group consisting of over 19 countries. We share ideas and progress at the IPPOG steering group meetings twice a year. 
+
+International Cosmic Day is one of the main events of this network. In 2025, over 100 groups from 28 countries participated. A great example of this network in action was when students discovered a decrease in cosmic rays due to a solar flare—a global phenomenon rather than a local one. Japanese students and Chicago students both observed it, collaborated through the Global Cosmics network, and shared and analyzed the data together to confirm that the decrease happened across various locations. 
+
+Japanese students tend to be very shy and often hesitate to communicate with students from other countries. In this case, however, they were highly motivated to get data and results from each country, making it an excellent opportunity for international communication and exchange.
+
+We want to broaden this cosmic ray outreach to more countries. On my way to the conference in Natal, I visited Dakar in Senegal, where I gave a lecture, introduced the detectors, and explained how to use them. I left one detector set there, and Senegal is now a partner in our cosmic group. They already have the setup to start measuring cosmic rays and sharing data with our communities. After this conference, I plan to visit Venezuela and Dominica to broaden this network even further.
+
+I have two main take-home messages from my talk:
+
+1. Student-built detectors are an excellent way to conduct cosmic ray outreach. Detectors are often a "black box" to students, but when they build them themselves, they truly understand how they work. They can take measurements on their own and start to innovate the technology.
+2. Cosmic rays are a fantastic tool for student exchange across different countries. 
+
+I hope to connect many more country outreach groups. Please feel free to contact me so we can discuss how to connect, share our work, and build these wonderful collaborations. 
+
+Thank you.

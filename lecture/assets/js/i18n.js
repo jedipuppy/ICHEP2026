@@ -39,26 +39,29 @@
       'nav.aria': '課題を選ぶ',
 
       'tab.cover.em': 'とびら', 'tab.cover.name': '課題一覧',
-      'tab.det.em': '準備1', 'tab.det.name': 'しくみ',
-      'tab.sig.em': '準備2', 'tab.sig.name': '信号処理',
-      'tab.intro.em': '準備3', 'tab.intro.name': 'はじめに',
+      'tab.cosmic.em': '準備1', 'tab.cosmic.name': '宇宙線',
+      'tab.det.em': '準備2', 'tab.det.name': 'しくみ',
+      'tab.sig.em': '準備3', 'tab.sig.name': '信号処理',
+      'tab.intro.em': '準備4', 'tab.intro.name': 'はじめに',
       'tab.floors.em': '課題A', 'tab.floors.name': 'フロア数',
       'tab.zenith.em': '課題B', 'tab.zenith.name': '天頂角',
       'tab.shield.em': '課題C', 'tab.shield.name': '遮へい',
       'tab.distance.em': '課題D', 'tab.distance.name': '距離',
 
       /* ── 扉 ── */
-      'cover.premise': '検出器を<b>どう置いて、何を測るか</b>。まず<b>しくみ</b>を知り、そのうえで<b>4つの課題</b>を測ろう。',
-      'cover.stepsLead': 'まず、しくみを知る',
-      'cover.step1': '検出器のしくみ',
-      'cover.step2': '信号処理',
-      'cover.step3': 'ADCヒストグラムの見方',
+      'cover.premise': '検出器を<b>どう置いて、何を測るか</b>。まず<b>何を測るのか</b>と<b>しくみ</b>を知り、そのうえで<b>4つの課題</b>を測ろう。',
+      'cover.stepsLead': 'まず、ここから',
+      'cover.stepRay': '宇宙線とは',
+      'cover.stepDet': '検出器のしくみ',
+      'cover.stepSig': '信号処理',
+      'cover.stepHist': 'ADCヒストグラム',
       'cover.a.sub': '同じ検出器を、階だけ変えて置く。届くミュオンの数はどう変わる？',
       'cover.b.sub': '2台を重ねて傾ける。斜めから来るミュオンはどれくらい減る？',
       'cover.c.sub': '線源との間にアルミ板。β線とγ線で通り抜け方はどう違う？',
       'cover.d.sub': '線源を遠ざけると、検出器に届く量はどう減っていく？',
 
       /* ── 各画面の前提文 ── */
+      'premise.cosmic': '宇宙線は<b>遠い宇宙から降ってくる粒子</b>。大気にぶつかって<b>空気シャワー</b>になり、地表まで来るのは<b>ミュオン</b>。それをこれから測る。',
       'premise.det': '粒子が<b>プラスチックを光らせ</b>、その光を<b>SiPM が電気に変え</b>、基板が数える。この一本道が検出器の中身。',
       'premise.sig': '電気のパルスは<b>増幅 → ピークホールド → しきい値</b>を通って、はじめて1つの<b>ADC値</b>になる。それを積み上げたものがヒストグラム。',
       'premise.intro': '検出器に粒子が入ると、中のプラスチックが光る。その光の大きさを数えたものが<b>ADCヒストグラム</b>。',
@@ -87,6 +90,7 @@
       },
 
       /* ── 初回ヒント ── */
+      'hint.cosmic': 'スライダーで旅のどこへでも行けます',
       'hint.intro': 'ドラッグで回せます',
       'hint.floors': '階をタップすると検出器が移動します',
       'hint.zenith': '検出器をドラッグして傾けられます',
@@ -102,7 +106,77 @@
       'unit.perMin': '/分',
       'chart.bg': 'バックグラウンド',
 
-      /* ══ 準備1: 検出器のしくみ ══ */
+      /* ══ 準備1: 宇宙線とは ══
+         超新星で生まれた粒子1個を、手のひらまで切らずに追う。
+         6章ぶんの題（.t）と、その章にいるあいだ出る解説（.d）。 */
+      'cr.ch0.t': '超新星で生まれる',
+      'cr.ch0.d': '重い星が一生の最後に爆発する。あとに残った<b>衝撃波</b>が、まわりの陽子を何度も跳ね返して光の速さ近くまで加速する。宇宙線の大もとはこれ。',
+      'cr.ch1.t': '銀河を旅する',
+      'cr.ch1.d': '銀河の磁場に何度も曲げられ、<b>まっすぐには来ない</b>。数百万年さまよってから地球へ。だから、どの向きからも同じだけ降ってくる。',
+      'cr.ch2.t': '太陽系に入る',
+      'cr.ch2.d': '太陽も粒子を吹き出しているが、こちらは<b>ずっとエネルギーが低い</b>。地表まで届くミュオンのもとになるのは、銀河から来たほうの粒子。',
+      'cr.ch3.t': '磁気圏に入る',
+      'cr.ch3.d': '地球は大きな磁石。<b>弱い粒子は磁場に弾かれて</b>入って来られず、極へ流されたぶんは<b>オーロラ</b>になる。追っている陽子はそれを突き抜けるだけの勢いがある。',
+      'cr.ch4.t': '大気で砕ける',
+      'cr.ch4.d': '高度20kmあたりで空気の原子核に当たり、<b>空気シャワー</b>が開く。π⁰は光の雪崩に、π±はミュオンに変わる。降りるほど e・γ は吸われ、ミュオンが残っていく。',
+      'cr.ch5.t': '手のひらを抜ける',
+      'cr.ch5.d': '最後まで残ったミュオンが地面に降る。<b>手のひらほどの広さを、毎秒1〜2個</b>。いま、あなたの手も通り抜けられている。',
+      'cr.note': '<b>これから測るのは、いちばん下に残ったミュオン</b>。数百万年かけて銀河を旅してきた粒子が、大気で砕けたなごりとして、いま手のひらを通り抜けている。課題A〜Dは、この降りかたを条件を変えて測っていく。',
+
+      /* 出発点。カメラが止まっているあいだに、加速のしくみを順に見せる */
+      'cr.sn.c1': '重い星が爆発した',
+      'cr.sn.c2': '衝撃波が広がっていく',
+      'cr.sn.c3': '陽子が衝撃波の面を何度も行き来する',
+      'cr.sn.c4': '一往復するたびに少し速くなる（実際は何万回）',
+      'cr.sn.c5': '速すぎて捕まえておけなくなり、飛び出す ＝ 宇宙線',
+      'cr.sn.energy': 'エネルギー',
+
+      /* ステージ上のキャプション（旅の該当区間だけ出る） */
+      'cr.cap.mag': '銀河磁場で曲げられる — 数百万年',
+      'cr.cap.sun': '太陽の表面から絶えず吹き出している ＝ 太陽風',
+      'cr.cap.sunFlare': 'フレアが起きると、速い粒子がどっと出る',
+      'cr.cap.sunE': 'ただし 10⁶ eV ほど。銀河宇宙線より1000倍以上弱く、地表までは届かない',
+      'cr.cap.geo': '地球の磁場。弱い粒子はここで弾かれる',
+      'cr.cap.aurora': '極へ流された粒子がオーロラになる',
+      'cr.cap.atm': '大気に入る（高度100km）',
+      'cr.cap.hit': '空気の原子核とぶつかる',
+      'cr.cap.em': 'π⁰ → γγ → 電磁シャワー',
+      'cr.cap.mu': 'π± → μ± + ν',
+      'cr.cap.live': 'μ の寿命は 2.2µs。時間の遅れで地表まで届く',
+      'cr.cap.palm': '手のひら ≒ 10cm角',
+      'cr.cap.det': '検出器が数えているのはこれ',
+
+      /* 成分比グラフ */
+      'cr.ch.primary': '大気に入る前の成分',
+      'cr.ch.depth': '高度と成分',
+      'cr.n.p': '陽子',
+      'cr.n.he': 'ヘリウム核',
+      'cr.n.z': '重い原子核',
+      'cr.n.had': 'ハドロン',
+      'cr.n.em': 'e・γ',
+      'cr.n.mu': 'ミュオン',
+
+      /* 距離の単位。光年 → au → km → m → cm と続けて使う */
+      'cr.u.ly': '光年',
+      'cr.u.au': 'au',
+      'cr.u.km': 'km',
+      'cr.u.m': 'm',
+      'cr.u.cm': 'cm',
+
+      /* つまみと読み出し */
+      'cr.ctl.journey': 'あと',
+      'cr.ctl.play': '再生',
+      'cr.ctl.pause': '一時停止',
+      'cr.a11y.journey': '旅のどこを見るか',
+      'cr.replay': '最初から',
+      'cr.ro.dist': function (v, unit) {
+        return '<b>' + v + '</b> ' + unit;
+      },
+      'cr.ro.count': function (n, rate) {
+        return '<b>' + n + '</b> 個　毎秒 <b>' + rate + '</b> 個';
+      },
+
+      /* ══ 準備2: 検出器のしくみ ══ */
       'det.g.scint': 'プラスチック シンチレータ',
       'det.g.sensor': '受光基板',
       'det.g.sipm': 'SiPM（受光素子）',
@@ -131,7 +205,7 @@
       'det.replay': 'もう一度見る',
       'det.hint': 'ドラッグで回せます',
 
-      /* ══ 準備2: 信号処理 ══ */
+      /* ══ 準備3: 信号処理 ══ */
       'sig.raw': '生の信号',
       'sig.amp': '増幅した信号',
       'sig.hold': 'ピークホールド',
@@ -161,7 +235,7 @@
       'sig.a11y.gain': '増幅率',
       'sig.a11y.thr': 'しきい値',
 
-      /* ══ はじめに ══ */
+      /* ══ 準備4: はじめに ══ */
       'i.card.total': '数えた粒子',
       'i.card.gb': 'γ線・β線 50–150ch',
       'i.card.mu': '宇宙線 300–650ch',
@@ -285,26 +359,29 @@
       'nav.aria': 'Choose a task',
 
       'tab.cover.em': 'Start', 'tab.cover.name': 'All tasks',
-      'tab.det.em': 'Step 1', 'tab.det.name': 'Detector',
-      'tab.sig.em': 'Step 2', 'tab.sig.name': 'Signal',
-      'tab.intro.em': 'Step 3', 'tab.intro.name': 'Basics',
+      'tab.cosmic.em': 'Step 1', 'tab.cosmic.name': 'Cosmic rays',
+      'tab.det.em': 'Step 2', 'tab.det.name': 'Detector',
+      'tab.sig.em': 'Step 3', 'tab.sig.name': 'Signal',
+      'tab.intro.em': 'Step 4', 'tab.intro.name': 'Basics',
       'tab.floors.em': 'Task A', 'tab.floors.name': 'Floors',
       'tab.zenith.em': 'Task B', 'tab.zenith.name': 'Zenith angle',
       'tab.shield.em': 'Task C', 'tab.shield.name': 'Shielding',
       'tab.distance.em': 'Task D', 'tab.distance.name': 'Distance',
 
       /* ── Cover ── */
-      'cover.premise': '<b>Where do you put the detector, and what do you measure?</b> First learn <b>how it works</b>, then measure the <b>four tasks</b>.',
-      'cover.stepsLead': 'First, how it works',
-      'cover.step1': 'Inside the detector',
-      'cover.step2': 'Signal processing',
-      'cover.step3': 'Reading an ADC histogram',
+      'cover.premise': '<b>Where do you put the detector, and what do you measure?</b> First learn <b>what you are measuring</b> and <b>how it works</b>, then measure the <b>four tasks</b>.',
+      'cover.stepsLead': 'Start here',
+      'cover.stepRay': 'What cosmic rays are',
+      'cover.stepDet': 'Inside the detector',
+      'cover.stepSig': 'Signal processing',
+      'cover.stepHist': 'ADC histogram',
       'cover.a.sub': 'Same detector, only the floor changes. How does the number of muons change?',
       'cover.b.sub': 'Stack two and tilt them. How much do the slanted muons drop off?',
       'cover.c.sub': 'Aluminium between source and detector. How differently do β and γ get through?',
       'cover.d.sub': 'Move the source away. How fast does the amount reaching the detector fall?',
 
       /* ── Premise lines ── */
+      'premise.cosmic': 'Cosmic rays are <b>particles raining down from deep space</b>. They smash into the atmosphere, become an <b>air shower</b>, and what reaches the ground is the <b>muon</b>. That is what you are about to measure.',
       'premise.det': 'A particle <b>makes the plastic flash</b>, the <b>SiPM turns that light into electricity</b>, and the board counts it. That one-way street is the whole detector.',
       'premise.sig': 'The electrical pulse only becomes a single <b>ADC value</b> after <b>amplify → peak hold → threshold</b>. Stack those values up and you have a histogram.',
       'premise.intro': 'When a particle enters the detector, the plastic inside flashes. Counting how big those flashes are gives the <b>ADC histogram</b>.',
@@ -334,6 +411,7 @@
       },
 
       /* ── First-time hints ── */
+      'hint.cosmic': 'Drag the slider to go anywhere along the journey',
       'hint.intro': 'Drag to rotate',
       'hint.floors': 'Tap a floor to move the detector',
       'hint.zenith': 'Drag the detector to tilt it',
@@ -349,7 +427,77 @@
       'unit.perMin': '/min',
       'chart.bg': 'Background',
 
-      /* ══ Step 1: inside the detector ══ */
+      /* ══ Step 1: what cosmic rays are ══
+         One particle, followed without a cut from a supernova to your palm.
+         Six chapters: title (.t) and the note shown while you are in it (.d). */
+      'cr.ch0.t': 'Born in a supernova',
+      'cr.ch0.d': 'A heavy star ends its life in an explosion. The <b>shock wave</b> it leaves behind bounces nearby protons back and forth until they are near light speed. That is where cosmic rays come from.',
+      'cr.ch1.t': 'Crossing the galaxy',
+      'cr.ch1.d': 'Galactic magnetic fields bend them again and again, so they <b>never travel in a straight line</b>. Millions of years of wandering later they reach Earth — arriving equally from every direction.',
+      'cr.ch2.t': 'Into the solar system',
+      'cr.ch2.d': 'The Sun blows out particles too, but at <b>far lower energy</b>. The muons that reach the ground come from the galactic ones, not from the Sun.',
+      'cr.ch3.t': 'Into the magnetosphere',
+      'cr.ch3.d': 'Earth is a large magnet. <b>Weaker particles are turned away</b> and never get in; those funnelled to the poles become the <b>aurora</b>. The proton we are following has more than enough momentum to punch through.',
+      'cr.ch4.t': 'Shattering in the air',
+      'cr.ch4.d': 'Around 20 km up it hits an air nucleus and an <b>air shower</b> opens out. π⁰ becomes an avalanche of light, π± becomes muons. The deeper it goes, the more e・γ is soaked up and the more muons are left.',
+      'cr.ch5.t': 'Through your palm',
+      'cr.ch5.d': 'The surviving muons rain onto the ground — <b>one or two per second through a patch the size of your palm</b>. Some are passing through your hand right now.',
+      'cr.note': '<b>What you are about to measure is the muon left at the very bottom.</b> A particle that spent millions of years crossing the galaxy, shattered in the air, is passing through your palm right now. Tasks A–D measure how that rain changes when you change the conditions.',
+
+      /* The starting point. The camera holds while the acceleration plays out. */
+      'cr.sn.c1': 'A heavy star has exploded',
+      'cr.sn.c2': 'The shock wave spreads outward',
+      'cr.sn.c3': 'A proton crosses the shock front, back and forth',
+      'cr.sn.c4': 'Each round trip makes it a little faster (really, tens of thousands of them)',
+      'cr.sn.c5': 'Too fast to be held any longer — it breaks away. That is a cosmic ray.',
+      'cr.sn.energy': 'Energy',
+
+      /* Stage captions (shown over their stretch of the journey) */
+      'cr.cap.mag': 'Bent by galactic fields — for millions of years',
+      'cr.cap.sun': 'Blowing off the surface, without pause — the solar wind',
+      'cr.cap.sunFlare': 'A flare sends out a burst of faster particles',
+      'cr.cap.sunE': 'But only about 10⁶ eV — over 1000× weaker than galactic rays, and it never reaches the ground',
+      'cr.cap.geo': "Earth's magnetic field turns the weak ones away",
+      'cr.cap.aurora': 'Those funnelled to the poles become the aurora',
+      'cr.cap.atm': 'Entering the air (100 km up)',
+      'cr.cap.hit': 'Hits an air nucleus',
+      'cr.cap.em': 'π⁰ → γγ → electromagnetic shower',
+      'cr.cap.mu': 'π± → μ± + ν',
+      'cr.cap.live': 'The muon lives 2.2 µs — time dilation gets it here',
+      'cr.cap.palm': 'A palm ≒ 10 cm square',
+      'cr.cap.det': 'This is what the detector counts',
+
+      /* Composition chart */
+      'cr.ch.primary': 'Before it enters the air',
+      'cr.ch.depth': 'Altitude and composition',
+      'cr.n.p': 'Protons',
+      'cr.n.he': 'Helium nuclei',
+      'cr.n.z': 'Heavier nuclei',
+      'cr.n.had': 'Hadrons',
+      'cr.n.em': 'e・γ',
+      'cr.n.mu': 'Muons',
+
+      /* Distance units, in the order the readout walks through them */
+      'cr.u.ly': 'light-years',
+      'cr.u.au': 'au',
+      'cr.u.km': 'km',
+      'cr.u.m': 'm',
+      'cr.u.cm': 'cm',
+
+      /* Controls and readout */
+      'cr.ctl.journey': 'To go',
+      'cr.ctl.play': 'Play',
+      'cr.ctl.pause': 'Pause',
+      'cr.a11y.journey': 'Position along the journey',
+      'cr.replay': 'From the start',
+      'cr.ro.dist': function (v, unit) {
+        return '<b>' + v + '</b> ' + unit;
+      },
+      'cr.ro.count': function (n, rate) {
+        return '<b>' + n + '</b> counted &nbsp; <b>' + rate + '</b> per second';
+      },
+
+      /* ══ Step 2: inside the detector ══ */
       'det.g.scint': 'Plastic scintillator',
       'det.g.sensor': 'Photosensor board',
       'det.g.sipm': 'SiPM (photosensor)',
@@ -378,7 +526,7 @@
       'det.replay': 'Replay',
       'det.hint': 'Drag to rotate',
 
-      /* ══ Step 2: signal processing ══ */
+      /* ══ Step 3: signal processing ══ */
       'sig.raw': 'Raw signal',
       'sig.amp': 'Amplified',
       'sig.hold': 'Peak hold',
@@ -408,7 +556,7 @@
       'sig.a11y.gain': 'Amplifier gain',
       'sig.a11y.thr': 'Trigger threshold',
 
-      /* ══ Basics ══ */
+      /* ══ Step 4: basics ══ */
       'i.card.total': 'Particles counted',
       'i.card.gb': 'γ / β rays  50–150 ch',
       'i.card.mu': 'Cosmic rays  300–650 ch',

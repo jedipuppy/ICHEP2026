@@ -22,3 +22,4 @@
 | 日付 | 撤去したもの | フォルダ |
 |---|---|---|
 | 2026-07-25 | `#gap`「And it gives back real spectra.」スライド | [`2026-07-25-gap-spectra/`](2026-07-25-gap-spectra/) |
+| 2026-07-30 | `#research2` 上段「Citizen science, with real labs」 | [`2026-07-30-research2-citizen-science/`](2026-07-30-research2-citizen-science/) |

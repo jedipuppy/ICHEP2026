@@ -55,6 +55,7 @@
 }
 
 .screen[data-accent="cover"] { --accent: var(--blue-soft); --accent-ink: #0e1424; }
+.screen[data-accent="ray"] { --accent: #c9a6ff; --accent-ink: #17102e; }
 .screen[data-accent="det"] { --accent: #cfe0ff; --accent-ink: #0e1424; }
 .screen[data-accent="sig"] { --accent: var(--yellow); --accent-ink: #2b2000; }
 .screen[data-accent="intro"] { --accent: var(--blue-soft); --accent-ink: #0e1424; }
@@ -298,7 +299,9 @@ button { font: inherit; color: inherit; }
   background: #0e1424; color: var(--blue-soft);
 }
 .cover-step span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 2番目＝信号処理だけ黄色。ナビと画面のアクセントに合わせておく */
+/* 宇宙線＝紫、信号処理＝黄。ナビと画面のアクセントに合わせておく */
+.cover-step[data-go="s-cosmic"] { background: #c9a6ff; color: #17102e; }
+.cover-step[data-go="s-cosmic"] em { background: #17102e; color: #c9a6ff; }
 .cover-step[data-go="s-sig"] { background: var(--yellow); color: #2b2000; }
 .cover-step[data-go="s-sig"] em { background: #2b2000; color: var(--yellow); }
 
@@ -466,6 +469,11 @@ button { font: inherit; color: inherit; }
 .ro.step[data-fx="pulse"],   .ro.step[data-sg="hold"]   { --roc: var(--yellow); }
 .ro.step[data-fx="oled"]                                { --roc: var(--yellow); }
 .ro.step[data-sg="detect"]                              { --roc: var(--red); }
+/* 準備1: 幕の色と揃える（起源＝紫、届く＝青、砕ける＝黄、残る＝ミュオンの青） */
+.ro.step[data-cs="born"]   { --roc: #c9a6ff; }
+.ro.step[data-cs="reach"]  { --roc: var(--blue-soft); }
+.ro.step[data-cs="shower"] { --roc: var(--yellow); }
+.ro.step[data-cs="ground"] { --roc: #8fb6ff; }
 /* 段カードのあとに置く一言。レールの 1fr 行に入るので必ず行数を切る */
 .railnote {
   margin: 0; align-self: start;
@@ -474,7 +482,187 @@ button { font: inherit; color: inherit; }
 }
 .railnote b { color: #dfe7f8; font-family: var(--head); font-weight: 600; }
 
-/* ═══ 準備1: 検出器のしくみ（exploded2.js）═══════════
+/* ═══ 準備1: 宇宙線とは（cosmic2.js）═══════════════
+   超新星で生まれた粒子1個を、手のひらまで**切らずに**追う1枚の <svg>。
+   viewBox は実ピクセル（円がつぶれない）。場面の切り替えは無く、
+   カメラの倍率が 20 桁ぶん連続で変わるだけ。
+   レールは4行 — 行程表 / いまの解説 / 成分比グラフ / つまみ。 */
+#s-cosmic .rail { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+/* グラフは「余った高さに収める」。viewBox 固定＋meet なので、
+   狭ければ縮むだけで切れない（.chartbox の共通ルールだと縦にはみ出す） */
+#chart-cosmic { align-content: stretch; }
+#chart-cosmic svg { width: 100%; height: 100%; max-height: none; }
+#cosmicray {
+  /* いちばん外側は宇宙の闇。地球も大気も svg 側が描く */
+  background: #05070f;
+}
+#cosmicray > svg { position: absolute; inset: 0; display: block; }
+
+/* ── 旅の行程表 ──
+   縦に6章。済んだ章は点が埋まり、現在地が光る。行を押すとそこへ飛ぶ。
+   点と点は縦線でつながっていて、これ自体が「1本の旅」の絵になっている。 */
+.cos-track {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0; min-width: 0;
+}
+.cos-track li { position: relative; min-width: 0; }
+/* 連結線。最後の行の下には引かない */
+.cos-track li:not(:last-child)::before {
+  content: ''; position: absolute; left: 5px; top: 50%; bottom: -50%;
+  width: 2px; background: rgba(157, 188, 251, .22);
+}
+.cos-track button {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: .5em;
+  width: 100%; min-width: 0; padding: .18em .3em;
+  background: none; border: 0; border-radius: 7px; cursor: pointer;
+  text-align: left; color: #8fa2c8;
+  font-family: var(--head); font-weight: 600;
+  font-size: clamp(.68rem, 1.6vh, .82rem); line-height: 1.25;
+  transition: color .2s, background .2s;
+}
+.cos-track button i {
+  flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--navy); box-shadow: inset 0 0 0 2px rgba(157, 188, 251, .35);
+  transition: background .25s, box-shadow .25s, transform .25s;
+}
+.cos-track button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cos-track button:hover { color: #dfe7f8; background: rgba(157, 188, 251, .08); }
+.cos-track .done { color: #b8c6e4; }
+.cos-track .done i { background: #7d6bb0; box-shadow: inset 0 0 0 2px #7d6bb0; }
+.cos-track .on { color: #fff; background: rgba(201, 166, 255, .14); }
+.cos-track .on i { background: #c9a6ff; box-shadow: inset 0 0 0 2px #c9a6ff, 0 0 0 3px rgba(201, 166, 255, .25); transform: scale(1.15); }
+.no-anim .cos-track button, .no-anim .cos-track button i { transition: none; }
+
+/* いまの章の解説。章が変わると入れ替わる */
+.cos-now {
+  margin: 0; align-self: start;
+  font-size: .74rem; line-height: 1.45; color: #a9b7d4;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+}
+.cos-now b { color: #dfe7f8; font-family: var(--head); font-weight: 600; }
+
+/* キャプション。旅の該当区間だけ出る（.on は cosmic2.js が付ける） */
+.cos-cap {
+  position: absolute; top: 0; left: 0; margin: 0;
+  pointer-events: none; opacity: 0; max-width: 17ch;
+  font-family: var(--head); font-weight: 700;
+  font-size: clamp(.6rem, 1.5vh, .8rem); line-height: 1.25;
+  padding: 1px 6px; border-radius: 6px;
+  color: #eef2fc; background: rgba(6, 10, 20, .74);
+  transition: opacity .45s;
+}
+.cos-cap.on { opacity: 1; }
+.cos-cap.k-em { color: var(--yellow); }
+.cos-cap.k-mu { color: #8fb6ff; }
+.cos-cap.k-au { color: #7df0c0; }
+.cos-cap.k-hot { color: #ffd9a0; }
+.no-anim .cos-cap { transition: none; }
+
+/* ── 宇宙 ── */
+.cr-star { fill: #dbe4fb; }
+.cr-milky { fill: url(#cr-milky-grad); }
+.cr-sn-core { fill: #f4ecff; }
+.cr-sn-glow { fill: url(#cr-glow-sn); }
+.cr-sn-ring { fill: none; stroke: #c9a6ff; stroke-width: 1.4; }
+/* 加速が起きている面。ここを何度も横切ることで速くなる */
+.cr-shock { fill: none; stroke: #ffd9a0; stroke-width: 2.6; }
+/* 行ったり来たりの軌跡。往復のたびに振れ幅が大きくなる＝速くなっている */
+.cr-fermi { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cr-snhit { fill: #ffb454; stroke: #2a1c0a; stroke-width: 1.2; }
+.cr-gauge-bg { fill: rgba(255, 255, 255, .14); }
+.cr-gauge-fill { fill: #ffd9a0; }
+.cr-gauge-l { fill: #b8c6e4; font-family: var(--head); }
+.cr-gauge-t { fill: #ffd9a0; font-family: var(--head); font-weight: 700; }
+.cr-field { fill: none; stroke: #6a7ba6; stroke-width: 1; stroke-dasharray: 3 7; }
+.cr-sun { fill: #ffcf5a; }
+.cr-sun-glow { fill: url(#cr-glow-sun); }
+.cr-wind { stroke: #ffcf5a; stroke-width: 1.4; stroke-linecap: round; }
+/* フレアで噴き出すぶんは、太陽風より速く・明るく */
+.cr-wind.k-flare { stroke: #fff0c0; stroke-width: 2.4; }
+.cr-flare-arc { fill: none; stroke: #fff0c0; stroke-linecap: round; }
+
+/* ── 地球と大気。点 → 球 → 地面と、同じものが育つ ── */
+.cr-earth { fill: url(#cr-earth-grad); }
+.cr-ground { fill: #1d2740; }
+.cr-atm { fill: url(#cr-air-grad); stroke: url(#cr-air-grad); }
+.cr-limb { fill: none; stroke: rgba(157, 188, 251, .45); stroke-width: 1.4; }
+
+/* ── 磁気圏 ── */
+.cr-dip { fill: none; stroke: #9dbcfb; stroke-width: 1.2; }
+.cr-bow { fill: none; stroke: #7df0c0; stroke-width: 1.6; stroke-dasharray: 6 5; }
+.cr-aur { fill: none; stroke: #7df0c0; stroke-width: 3.4; stroke-linecap: round; }
+.cr-defl { stroke: #9dbcfb; stroke-width: 1.6; stroke-linecap: round; }
+.cr-defl.k-pole { stroke: #7df0c0; }
+
+/* ── 大気の中 ── */
+.cr-axis line { stroke: rgba(157, 188, 251, .13); stroke-width: 1; }
+.cr-axis text { fill: #8fa2c8; font-family: var(--head); }
+/* 枝。色は成分そのもの — ハドロン白、e・γ 黄、ミュオン青、ν 緑の点線 */
+.cr-seg { fill: none; stroke-linecap: round; }
+.cr-k-pri { stroke: #ffffff; }
+.cr-k-had { stroke: #dfe7f8; }
+.cr-k-em { stroke: #f0b810; opacity: .92; }
+.cr-k-mu { stroke: #8fb6ff; }
+.cr-k-nu { stroke: #55d8c4; opacity: .45; stroke-dasharray: 2 5; }
+.cr-hit { fill: #fff3c4; }
+/* 追っている粒子の高さに敷く「その高度の成分比」。
+   レールのグラフが落ちる縦長画面でも、これがあるので情報は消えない。 */
+.cr-cursor rect { opacity: .92; }
+.cr-cursor text { font-family: var(--head); font-weight: 700; }
+
+/* ── 地表 ── */
+.cr-palm { fill: rgba(201, 166, 255, .1); stroke: #c9a6ff; stroke-width: 1.6; stroke-dasharray: 6 4; }
+.cr-dim { fill: none; stroke: #8fa2c8; stroke-width: 1.2; }
+.cr-dim-t { fill: #8fa2c8; font-family: var(--head); }
+.cr-flash { fill: #cfe0ff; }
+
+/* ── 追っている粒子。これだけは最初から最後まで消えない ── */
+.cr-trail { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.cr-head { filter: drop-shadow(0 0 4px rgba(255, 255, 255, .8)); }
+
+/* ── 成分比グラフ（レール） ── */
+.cr-chart { overflow: visible; }
+/* 入れ替えは cosmic2.js が毎フレーム opacity を書く。CSS の transition を
+   足すと二重に効いて、重なったまま両方見える瞬間ができる。 */
+.cr-ch-h { fill: #8fa2c8; font-family: var(--head); font-size: 22px; letter-spacing: .06em; }
+.cr-ch-l { fill: #dfe7f8; font-family: var(--body); font-size: 22px; }
+.cr-ch-v { font-family: var(--head); font-weight: 700; font-size: 24px; }
+.cr-ch-t { fill: #7f8db0; font-family: var(--head); font-size: 18px; }
+.cr-ch-n { fill: #0e1424; font-family: var(--head); font-weight: 700; font-size: 20px; }
+.cr-ch-grid { stroke: rgba(255, 255, 255, .18); stroke-width: 1; }
+.cr-ch-cur line { stroke: #fff; stroke-width: 2; }
+.cr-ch-cur text { font-family: var(--head); font-weight: 700; font-size: 19px; }
+
+/* ── 旅のつまみ ──
+   .sig-amp と同じ組み方。距離の読み出しを大きく置くのがこの画面の要で、
+   「いまどれくらい遠いか」が 1000光年 → au → km → cm と連続で変わる。 */
+.cos-alt {
+  display: grid; grid-template-columns: auto 1fr;
+  align-items: baseline; column-gap: .5em; row-gap: 1px;
+  padding: .3em .55em; border-radius: 12px;
+  background: rgba(201, 166, 255, .1);
+  border: 1px solid rgba(201, 166, 255, .3);
+}
+.cos-lab {
+  margin: 0; font-family: var(--head); font-weight: 600;
+  font-size: .72rem; line-height: 1.2; color: #d9c8ff; white-space: nowrap;
+}
+.cos-alt .cos-slider { grid-column: 1 / -1; }
+.cos-slider::-webkit-slider-thumb { background: #c9a6ff; }
+.cos-slider::-moz-range-thumb { background: #c9a6ff; }
+.cos-out {
+  margin: 0; min-width: 0; text-align: right;
+  font-size: .72rem; line-height: 1.25; color: #93a3c4;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.cos-out b {
+  font-family: var(--head); font-weight: 700;
+  font-size: 1.02rem; color: #eadcff;
+}
+#s-cosmic .btn-main { flex: 0 1 auto; min-width: 6.5em; }
+
+/* ═══ 準備2: 検出器のしくみ（exploded2.js）═══════════
    ステージいっぱいのキャンバス＋SVGのリーダー線＋HTMLのラベル。
    キャンバスは透過なので、背景は .stage のグラデーションがそのまま出る。 */
 .xv-wrap { position: relative; }
@@ -540,7 +728,7 @@ button { font: inherit; color: inherit; }
 /* 静止画には「もう一度」も「ドラッグで回せます」も無い（JSが .xv-nogl を付ける） */
 .xv-nogl .ctlbox { display: none; }
 
-/* ═══ 準備2: 信号処理（sigchain2.js）═══════════════
+/* ═══ 準備3: 信号処理（sigchain2.js）═══════════════
    1枚の <svg> に上段レーンと下段ヒストグラムを縦積みしてある。
    取れたピーク値がレーンからビンへ「落ちる」ので、2つを別々の SVG には
    できない。意味を持つラベルだけ HTML のオーバーレイにして、viewBox の
@@ -635,25 +823,25 @@ button { font: inherit; color: inherit; }
 /* em 指定なので、まわりの文字サイズに素直について来る。
    つまみ（1.25em）は 0.36em の溝から上下に 0.45em はみ出すので、
    マージンはそれより広く取る。詰めると下の行に食い込む。 */
-.sig-slider {
+.sig-slider, .cos-slider {
   -webkit-appearance: none; appearance: none;
   width: 100%; height: .36em; margin: .58em 0;
   border-radius: 999px; background: rgba(157, 188, 251, .22);
   outline: none; cursor: pointer;
 }
-.sig-slider::-webkit-slider-thumb {
+.sig-slider::-webkit-slider-thumb, .cos-slider::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
   width: 1.25em; height: 1.25em; border-radius: 50%;
   background: var(--yellow); border: 2px solid rgba(20, 27, 46, .75); cursor: pointer;
 }
-.sig-slider::-moz-range-thumb {
+.sig-slider::-moz-range-thumb, .cos-slider::-moz-range-thumb {
   width: 1.25em; height: 1.25em; border-radius: 50%; border: 2px solid rgba(20, 27, 46, .75);
   background: var(--yellow); cursor: pointer;
 }
 #sig-thr { font-size: 1rem; }
 #sig-thr::-webkit-slider-thumb { background: var(--red); }
 #sig-thr::-moz-range-thumb { background: var(--red); }
-.sig-slider:focus-visible { box-shadow: 0 0 0 3px rgba(157, 188, 251, .4); }
+.sig-slider:focus-visible, .cos-slider:focus-visible { box-shadow: 0 0 0 3px rgba(157, 188, 251, .4); }
 
 .sig-out {
   margin: 0; flex: 1 1 auto; min-width: 0;
@@ -743,6 +931,7 @@ button { font: inherit; color: inherit; }
 .deckn button:hover { background: rgba(157, 188, 251, .1); color: #dfe7f8; }
 .deckn button[aria-selected="true"] { color: #fff; background: rgba(157, 188, 251, .16); }
 .deckn button[data-accent="cover"][aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--cream); }
+.deckn button[data-accent="ray"][aria-selected="true"] { box-shadow: inset 0 -3px 0 #c9a6ff; }
 .deckn button[data-accent="det"][aria-selected="true"] { box-shadow: inset 0 -3px 0 #cfe0ff; }
 .deckn button[data-accent="sig"][aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--yellow); }
 .deckn button[data-accent="intro"][aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--blue-soft); }
@@ -791,7 +980,25 @@ button { font: inherit; color: inherit; }
   .xv-caps { display: none; }
   .xv-leaders > path { display: none; }   /* 検出アニメ (.xv-fx) は残す */
   .railnote { display: none; }
-  /* 準備2: グラフは縦に潰れると読めないので床を持たせる */
+  /* 準備1: グラフは落ちるが、成分比はステージの帯が持っているので情報は消えない。
+     行程表は縦に6行も置けないので、横一列の点に畳む（現在地は色で分かる）。 */
+  #s-cosmic .rail { grid-template-rows: auto auto; }
+  #cosmicray { min-height: clamp(220px, 38vh, 380px); }
+  .cos-track { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+  .cos-track li:not(:last-child)::before {
+    left: 50%; right: -50%; top: 5px; bottom: auto; width: auto; height: 2px;
+  }
+  .cos-track button { flex-direction: column; gap: 2px; padding: 0; text-align: center; }
+  /* 6つ横に並べると名前は入らない。いまいる章の名前だけ出す */
+  .cos-track button span { display: none; }
+  .cos-track .on { background: none; }
+  .cos-track .on span {
+    display: block; position: absolute; left: 50%; transform: translateX(-50%);
+    top: 15px; font-size: .62rem; white-space: nowrap;
+  }
+  .cos-track li { padding-bottom: 1.1em; }
+  .cos-now { display: none; }
+  /* 準備3: グラフは縦に潰れると読めないので床を持たせる */
   #sigchain { min-height: clamp(200px, 34vh, 330px); }
   .cover-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -834,9 +1041,21 @@ button { font: inherit; color: inherit; }
   .deckn button em { display: none; }
   .deckn button span { font-size: .72rem; }
   .stage { min-height: 120px; }
-  /* 準備1・2: 高さが無い。段カードは2枚まで（.ro:nth-child(n+3) の既存ルール）、
+  /* 準備1〜3: 高さが無い。段カードは2枚まで（.ro:nth-child(n+3) の既存ルール）、
      補足と一言は落とし、つまみと読み出しだけ残す */
   .railnote, .sig-hint { display: none; }
+  /* 準備1: 行程表は点だけの横一列に。解説とグラフは落とす */
+  #s-cosmic .rail { grid-template-rows: auto 1fr; }
+  .cos-now { display: none; }
+  .cos-track { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+  .cos-track li:not(:last-child)::before {
+    left: 50%; right: -50%; top: 5px; bottom: auto; width: auto; height: 2px;
+  }
+  .cos-track button { flex-direction: column; gap: 1px; padding: 0; text-align: center; }
+  .cos-track button span { display: none; }
+  /* キャプションは重なると読めない。要のものだけ残す */
+  .cos-cap { font-size: .58rem; max-width: 13ch; }
+  .cos-cap[data-cap="mag0"], .cos-cap[data-cap="aurora"], .cos-cap[data-cap="live"] { display: none; }
   .xv-cap { font-size: .58rem; }
   .cover-steps-lead { display: none; }
   .cover-step { min-height: 28px; padding: .2rem .7rem; font-size: .76rem; }
@@ -859,6 +1078,10 @@ button { font: inherit; color: inherit; }
 .tiny .ctl-row { flex-wrap: nowrap; overflow: hidden; }
 .tiny .cover-sub, .tiny .cover-ico, .tiny .cover-steps-lead { display: none; }
 /* レールごと消える高さなので、つまみだけはステージの下端に浮かせて残す */
+.tiny #s-cosmic .ctlbox { display: flex; gap: 6px; align-items: center; }
+.tiny #s-cosmic .cos-alt { flex: 1 1 0; min-width: 0; background: none; border: 0; padding: 0; }
+.tiny #s-cosmic .cos-lab { display: none; }
+.tiny #s-cosmic .cos-out { text-align: left; }
 .tiny #s-sig .ctlbox { display: flex; gap: 6px; align-items: center; }
 .tiny #s-sig .sig-amp, .tiny #s-sig .sig-thr { flex: 1 1 0; min-width: 0; background: none; border: 0; padding: 0; }
 .tiny #s-sig .sig-hint, .tiny #s-sig .sig-lab { display: none; }

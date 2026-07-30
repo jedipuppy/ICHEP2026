@@ -1,0 +1,2614 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>発表練習 英語レビュー — ICHEP 2026</title>
+
+<style>
+/* ============================================================
+ * practice/review.html — practice/practice.txt（発表練習の
+ * 書き起こし）に対する英語レビュー。
+ *
+ * 前提：この書き起こしは「今後こう話す」想定の新しい版であって、
+ * script.html の台本に差し戻すためのものではない。したがって
+ * 添削は practice.txt 自体を活かす方向。script.html は文体の
+ * お手本ではなく、§4 の事実確認の照合先としてのみ参照している。
+ *
+ * デザイントークンは script.html / assets/css/style.css と共通。
+ * assets はコピーせず ../assets/ を共有する（argentina/ と同方式）。
+ * 素の HTML/CSS/JS。file:// 直開きで動き、JS を切っても全文読める。
+ * ============================================================ */
+
+@font-face {
+  font-family: 'Fredoka';
+  src: url('../assets/fonts/fredoka-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/inter-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --blue: #3860a8;
+  --blue-soft: #9dbcfb;
+  --red: #e85058;
+  --red-ink: #b3252d;
+  --yellow: #f0b810;
+  --cream: #f0f0d8;
+  --navy: #141b2e;
+  --navy-card: #1e2745;
+  --ink: #161d2a;
+  --paper: #ffffff;
+  --muted: #55607a;
+
+  --head: 'Fredoka', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --jp: system-ui, 'Yu Gothic UI', 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 8px 26px rgba(20, 27, 46, .10);
+  --rule: rgba(20, 27, 46, .12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--jp);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px 100px; }
+
+/* ---------- sticky toolbar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--navy); color: #fff;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 22px;
+  box-shadow: 0 2px 14px rgba(0,0,0,.28);
+}
+.bar .brand {
+  font-family: var(--head); font-weight: 600; font-size: 15px;
+  letter-spacing: .02em; margin-right: auto;
+}
+.bar .brand span { color: var(--blue-soft); font-weight: 400; }
+.bar button {
+  font: inherit; font-family: var(--jp); font-size: 13px; font-weight: 600;
+  padding: 6px 13px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(255,255,255,.08); color: #fff;
+  cursor: pointer;
+}
+.bar button:hover { background: rgba(255,255,255,.18); }
+.bar button.on { background: var(--red); border-color: var(--red); }
+.bar button .n {
+  font-family: var(--head); font-size: 11.5px; opacity: .75;
+  margin-left: 5px; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- masthead ---------- */
+.mast { padding: 40px 0 8px; }
+.mast .kick {
+  font-family: var(--head); font-size: 13px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--blue);
+}
+.mast h1 {
+  font-family: var(--head); font-weight: 600;
+  font-size: clamp(28px, 4.2vw, 42px); line-height: 1.16;
+  margin: 8px 0 14px;
+}
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden;
+  margin: 0;
+}
+.facts div { background: var(--paper); padding: 11px 14px; }
+.facts dt {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600; font-family: var(--body);
+}
+.facts dd { margin: 3px 0 0; font-family: var(--head); font-weight: 600; font-size: 16px; }
+
+.callout {
+  margin: 20px 0 0; padding: 15px 19px;
+  border-left: 4px solid var(--yellow);
+  background: #fffaea; border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 15px; line-height: 1.8;
+}
+.callout b { color: var(--ink); }
+
+/* ---------- section rule ---------- */
+h2.sec {
+  font-family: var(--head); font-weight: 600;
+  font-size: 25px; margin: 58px 0 6px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--navy);
+  scroll-margin-top: 62px;
+}
+h2.sec .no {
+  color: var(--blue); margin-right: 10px;
+}
+.lede { color: var(--muted); font-size: 15px; margin: 10px 0 22px; }
+
+h3.sub {
+  font-family: var(--head); font-weight: 600; font-size: 18.5px;
+  margin: 34px 0 4px; display: flex; align-items: baseline; gap: 10px;
+  flex-wrap: wrap;
+  scroll-margin-top: 62px;
+}
+h3.sub .ln {
+  font-family: var(--body); font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; color: #fff; background: var(--navy-card);
+  padding: 2px 9px; border-radius: 999px; flex: 0 0 auto;
+}
+
+/* ---------- summary ---------- */
+.top5 {
+  background: var(--paper); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 6px 4px; margin: 22px 0 0;
+  counter-reset: t5;
+}
+.top5 a {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 13px 18px; text-decoration: none; color: inherit;
+  border-bottom: 1px solid var(--rule);
+}
+.top5 a:last-child { border-bottom: 0; }
+.top5 a:hover { background: #f7f9fd; }
+.top5 a::before {
+  counter-increment: t5; content: counter(t5);
+  font-family: var(--head); font-weight: 600; font-size: 20px;
+  color: var(--red); line-height: 1.2; flex: 0 0 22px;
+}
+.top5 .h { display: block; font-weight: 700; font-size: 15.5px; }
+.top5 .h code {
+  font-family: var(--body); font-weight: 600; font-size: 14px;
+  background: #fdf2f3; color: var(--red-ink); padding: 1px 6px; border-radius: 5px;
+}
+.top5 .d { display: block; font-size: 14px; color: var(--muted); line-height: 1.7; margin-top: 2px; }
+
+/* ---------- pattern cards (§1) ---------- */
+.pat {
+  background: var(--paper); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 16px 19px; margin: 14px 0;
+  border-left: 5px solid var(--blue);
+}
+.pat .pt {
+  font-family: var(--head); font-weight: 600; font-size: 17px;
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+}
+.pat .pt .k {
+  font-size: 12px; color: #fff; background: var(--blue);
+  border-radius: 999px; padding: 2px 9px; flex: 0 0 auto;
+  font-family: var(--body); font-weight: 700; letter-spacing: .04em;
+}
+.pat .pd { font-size: 14.5px; color: var(--muted); margin: 6px 0 10px; line-height: 1.8; }
+.swaps { display: flex; flex-wrap: wrap; gap: 6px; }
+.swap {
+  display: inline-flex; align-items: baseline; gap: 7px;
+  background: #fbfcfe; border: 1px solid var(--rule); border-radius: 9px;
+  padding: 4px 10px; font-family: var(--body); font-size: 14.5px;
+}
+.swap s { color: var(--red-ink); text-decoration-color: rgba(232,80,88,.55); }
+.swap i { font-style: normal; color: var(--muted); font-size: 13px; }
+.swap b { color: var(--blue); }
+
+/* ---------- fix items (§2) ---------- */
+.para { margin: 0 0 6px; }
+.para.empty { display: none; }
+
+.src {
+  font-family: var(--body); font-size: 15px; line-height: 1.7;
+  color: var(--muted);
+  background: rgba(20,27,46,.045);
+  border: 1px dashed var(--rule); border-radius: 10px;
+  padding: 11px 15px; margin: 10px 0 4px;
+}
+.src .lb {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+  display: block; margin-bottom: 4px; font-family: var(--head);
+}
+
+.item {
+  background: var(--paper); border-radius: var(--radius);
+  box-shadow: var(--shadow); margin: 12px 0; overflow: hidden;
+  border-left: 5px solid var(--rule);
+}
+.item[data-sev="must"] { border-left-color: var(--red); }
+.item[data-sev="nice"] { border-left-color: var(--yellow); }
+body.only-must .item[data-sev="nice"],
+body.only-nice .item[data-sev="must"] { display: none; }
+
+.item .hd {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  padding: 9px 17px; background: #f6f8fc;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14.5px; font-weight: 700;
+}
+.sev {
+  font-family: var(--body); font-size: 11px; font-weight: 700;
+  letter-spacing: .06em; padding: 3px 9px; border-radius: 999px;
+  flex: 0 0 auto; color: #fff;
+}
+.sev.must { background: var(--red); }
+.sev.nice { background: #b08600; }
+
+.item .was, .item .now {
+  display: flex; gap: 13px; align-items: flex-start;
+  padding: 12px 17px; font-family: var(--body);
+  font-size: 16.5px; line-height: 1.62;
+}
+.item .was { background: #fdf3f4; }
+.item .now { background: #f3f7fe; border-top: 1px solid var(--rule); }
+.tag {
+  flex: 0 0 auto; font-family: var(--head); font-weight: 600;
+  font-size: 11px; letter-spacing: .06em;
+  padding: 3px 9px; border-radius: 999px; margin-top: 3px;
+  white-space: nowrap;
+}
+.was .tag { background: rgba(232,80,88,.15); color: var(--red-ink); }
+.now .tag { background: rgba(56,96,168,.14); color: var(--blue); }
+.item .why {
+  padding: 12px 17px; font-size: 14.5px; line-height: 1.9;
+  border-top: 1px solid var(--rule);
+}
+.item .why b { color: var(--red-ink); }
+
+.bad {
+  color: var(--red-ink); font-weight: 600;
+  text-decoration: underline wavy rgba(232,80,88,.5);
+  text-underline-offset: 3px;
+}
+.good { color: var(--blue); font-weight: 700; }
+.en { font-family: var(--body); }
+.en em { font-style: normal; background: #fff2c4; padding: 0 3px; border-radius: 3px; }
+
+/* ---------- table (§4) ---------- */
+.tscroll { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+table.chk {
+  width: 100%; border-collapse: collapse; background: var(--paper);
+  min-width: 640px;
+}
+table.chk th, table.chk td {
+  padding: 11px 14px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.75;
+}
+table.chk th {
+  background: var(--navy-card); color: #fff;
+  font-family: var(--head); font-weight: 600; font-size: 13px;
+  letter-spacing: .04em; white-space: nowrap;
+}
+table.chk tr:last-child td { border-bottom: 0; }
+table.chk td.a { font-family: var(--body); color: var(--red-ink); font-weight: 600; }
+table.chk td.b { font-family: var(--body); }
+table.chk code { font-family: var(--body); font-size: 13.5px; }
+
+.warnbox {
+  border: 2px solid var(--red); border-radius: var(--radius);
+  background: #fdf3f4; padding: 15px 19px; margin: 18px 0;
+  font-size: 15px; line-height: 1.85;
+}
+.warnbox .wt {
+  font-family: var(--head); font-weight: 600; font-size: 16.5px;
+  color: var(--red-ink); margin-bottom: 6px;
+}
+
+/* ---------- advice list (§3 / §5) ---------- */
+.adv { list-style: none; padding: 0; margin: 16px 0 0; }
+.adv > li {
+  background: var(--paper); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px 18px; margin: 0 0 11px;
+  border-left: 5px solid var(--navy-card);
+  font-size: 15px; line-height: 1.85;
+}
+.adv > li > .t {
+  font-family: var(--head); font-weight: 600; font-size: 16.5px;
+  display: block; margin-bottom: 4px;
+}
+.adv > li > .t .ln {
+  font-family: var(--body); font-size: 11.5px; font-weight: 600;
+  color: var(--muted); background: rgba(20,27,46,.07);
+  padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+  vertical-align: 2px;
+}
+
+/* ---------- flow spotlight (§2 探究の流れ) ---------- */
+.flow {
+  background: var(--navy-card); color: #fff;
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 20px 22px 22px; margin: 30px 0 8px;
+  scroll-margin-top: 62px;
+}
+.flow .ft {
+  font-family: var(--head); font-weight: 600; font-size: 19.5px;
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+.flow .ft .k {
+  font-family: var(--body); font-size: 11px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--navy); background: var(--yellow);
+  padding: 3px 10px; border-radius: 999px; flex: 0 0 auto;
+}
+.flow p { margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: #d9e0f0; }
+.flow p:last-child { margin-bottom: 0; }
+.flow p b { color: #ffd873; }
+.flow a { color: #ffd873; text-decoration-color: rgba(255,216,115,.5); }
+.flow code {
+  font-family: var(--body); font-size: 14px;
+  background: rgba(255,255,255,.12); color: #fff;
+  padding: 1px 6px; border-radius: 5px;
+}
+
+.chain {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  margin: 15px 0 17px; align-items: stretch;
+}
+.chain .step {
+  flex: 1 1 auto; min-width: 128px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.16); border-radius: 10px;
+  padding: 9px 12px; font-size: 13.5px; line-height: 1.55;
+}
+.chain .step .n {
+  display: block; font-family: var(--body); font-size: 10.5px; font-weight: 700;
+  letter-spacing: .1em; color: var(--blue-soft); margin-bottom: 2px;
+}
+.chain .step.hot {
+  background: rgba(240,184,16,.15);
+  border-color: rgba(240,184,16,.65);
+  font-weight: 600;
+}
+.chain .step.hot .n { color: var(--yellow); }
+
+.flow .miss {
+  border-left: 3px solid var(--red); background: rgba(232,80,88,.13);
+  border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 0 0 16px;
+  font-size: 14.5px; line-height: 1.8; color: #f3d7d9;
+}
+.flow .miss b { color: #ffb0b4; }
+
+.flow .say {
+  background: #fff; color: var(--ink);
+  border-radius: 10px; padding: 13px 16px;
+  font-family: var(--body); font-size: 16px; line-height: 1.68;
+}
+.flow .say .lb {
+  display: block; font-family: var(--head); font-weight: 600;
+  font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 5px;
+}
+.flow .say em {
+  font-style: normal; background: #fff2c4; font-weight: 600;
+  padding: 0 3px; border-radius: 3px;
+}
+
+/* ---------- rewrite (§6) ---------- */
+.rw {
+  background: var(--paper); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 8px 26px 26px; margin: 18px 0 0;
+  font-family: var(--body); font-size: 17.5px; line-height: 1.68;
+}
+.rw h4 {
+  font-family: var(--head); font-weight: 600; font-size: 12px;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--blue);
+  margin: 26px 0 6px; padding-top: 14px; border-top: 1px solid var(--rule);
+}
+.rw h4:first-of-type { border-top: 0; padding-top: 0; margin-top: 18px; }
+.rw p { margin: 0 0 .8em; }
+.rw ul { margin: 0 0 .9em; padding-left: 1.1em; }
+.rw li { margin: 0 0 .45em; }
+
+footer.foot {
+  margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--rule);
+  font-size: 13.5px; color: var(--muted); line-height: 1.9;
+}
+
+/* ---------- print ---------- */
+@media print {
+  body { background: #fff; font-size: 10.5pt; line-height: 1.6; }
+  .bar { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .item, .pat, .top5, .tscroll, .rw, .adv > li, .flow {
+    box-shadow: none; border: 1px solid #bbb;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .flow { background: #fff !important; color: #000 !important; border: 2px solid #333; }
+  .flow p { color: #000 !important; }
+  .flow p b { color: #000 !important; }
+  .flow code { background: #eee !important; color: #000 !important; }
+  .chain .step { background: #f7f7f7 !important; border-color: #999 !important; }
+  .chain .step .n { color: #444 !important; }
+  .chain .step.hot { background: #eee !important; border-color: #333 !important; }
+  .flow .miss { background: #f7f7f7 !important; color: #000 !important; border-left-color: #333; }
+  .flow .miss b { color: #000 !important; }
+  .flow .say { border: 1px solid #bbb; }
+  .item .hd { background: #eee !important; }
+  .item .was { background: #f7f7f7 !important; }
+  .item .now { background: #f2f2f2 !important; }
+  .sev { color: #000 !important; background: none !important; border: 1px solid #666; }
+  .item .was, .item .now { font-size: 10.5pt; }
+  .rw { font-size: 11pt; }
+  h2.sec { break-after: avoid; page-break-after: avoid; }
+  h3.sub { break-after: avoid; page-break-after: avoid; }
+  body.only-must .item[data-sev="nice"],
+  body.only-nice .item[data-sev="must"] { display: block !important; }
+  .para.empty { display: block !important; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bar">
+  <div class="brand">ICHEP 2026 <span>· 発表練習の英語レビュー</span></div>
+  <button data-filter="all" class="on">すべて</button>
+  <button data-filter="must">要修正<span class="n" id="nMust"></span></button>
+  <button data-filter="nice">提案<span class="n" id="nNice"></span></button>
+</div>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kick">Language review · practice/practice.txt</div>
+  <h1>発表練習スクリプトの英語レビュー</h1>
+  <dl class="facts">
+    <div><dt>対象</dt><dd>practice/practice.txt</dd></div>
+    <div><dt>作成</dt><dd>2026-07-30</dd></div>
+    <div><dt>本番</dt><dd>2026-07-31 · Natal</dd></div>
+    <div><dt>指摘件数</dt><dd id="nAll">—</dd></div>
+  </dl>
+
+  <div class="callout">
+    <b>このレビューの立ち位置。</b>
+    書き起こしは「今後こう話す」版として扱い、<b>この原稿自体を磨く方向</b>で添削しています。
+    既存の台本 <code>script.html</code> の言い回しに差し戻す提案はしていません。
+    <code>script.html</code> を参照しているのは <a href="#s4">§4（事実の食い違い）</a>だけで、
+    そこでも「どちらが正しいか確認してください」という立場です。
+    <br><br>
+    <b>全体の印象は良いです。</b>構成（問題 → 道具 → モデル → 生徒の研究 → 国際展開 → 締め）は
+    そのままで通用しますし、口語のリズムも自然です。以下はほぼ<b>語彙と語法の詰め</b>で、
+    直すと「英語が上手い人の発表」に一段上がります。ただし
+    <a href="#s3">§3</a>と<a href="#s4">§4</a>だけは<b>中身の信用に関わる</b>ので優先してください。
+    <br><br>
+    上のボタンで <b>要修正</b>（誤り・通じにくい）と <b>提案</b>（通じるが良くなる）を絞り込めます。
+  </div>
+</header>
+
+<!-- ================= SUMMARY ================= -->
+<h2 class="sec" id="s0"><span class="no">§0</span>まず直したい 5 つ</h2>
+<p class="lede">時間が無いときはここだけ。番号をクリックすると本文に飛びます。</p>
+
+<div class="top5">
+  <a href="#p5">
+    <span>
+      <span class="h">光るのはミューオンではない — <code>it emits luminescence light</code></span>
+      <span class="d">物理の聴衆に対して一番まずい一文。主語がミューオンになっているため
+      「ミューオンが発光する」と言ってしまっています。用語も <code>scintillation light</code> が正解。</span>
+    </span>
+  </a>
+  <a href="#p34">
+    <span>
+      <span class="h">次の訪問先の国名 — <code>Venezuela and Dominica</code></span>
+      <span class="d">台本とリポジトリでは <b>Argentina（ネウケン）</b>と
+      <b>the Dominican Republic（サントドミンゴ）</b>。Dominica は別の国です。要確認。</span>
+    </span>
+  </a>
+  <a href="#p30">
+    <span>
+      <span class="h">フォーブッシュ減少の原因 — <code>due to a solar flare</code></span>
+      <span class="d">減少を起こすのはフレアそのものではなく CME の磁場。
+      あわせて <code>discovered</code> は既知現象に対して過大主張なので <code>detected</code> に。</span>
+    </span>
+  </a>
+  <a href="#p18">
+    <span>
+      <span class="h"><code>substitute A with B</code> は語法が逆</span>
+      <span class="d">正しくは <code>replace A with B</code> か <code>substitute B for A</code>。
+      3 箇所（l.18 / l.22 / 実質 l.24）で繰り返し出ています。</span>
+    </span>
+  </a>
+  <a href="#p28">
+    <span>
+      <span class="h">IPPOG での役割を <code>participate in</code> と言っている</span>
+      <span class="d">実際は取りまとめ役なので <code>coordinate</code>。
+      この聴衆の前で一番効く肩書きを自分から下げてしまっています。</span>
+    </span>
+  </a>
+</div>
+
+<div class="callout">
+  <b>語法とは別に、もう一点。</b>この発表で<b>一番強い事実</b>——
+  生徒が自分で組み立てた検出器を<b>自宅に持ち帰り、1 年以上ひとりで測り続けている</b>こと、
+  そしてそれが<b>ほぼすべてオンラインの大学生メンターの支援で回っている</b>こと——が、
+  いまの原稿では一言も出ていません。学会発表も査読論文も、その継続の先に出てきた結果です。
+  ここは直しというより<b>言い足し</b>で、効果は §0 の 5 つより大きい可能性があります。
+  <a href="#flow">→ §2「探究の流れ」</a>に、言い方までまとめました。
+</div>
+
+<!-- ================= §1 PATTERNS ================= -->
+<h2 class="sec" id="s1"><span class="no">§1</span>繰り返し出ている癖（7 つの型）</h2>
+<p class="lede">
+  個別の指摘に入る前に、<b>同じ理由で何度も出ている</b>ものを型としてまとめます。
+  ここを意識するだけで残りの指摘の半分は自動的に消えます。
+</p>
+
+<div class="pat">
+  <div class="pt"><span class="k">A</span>冠詞（過剰と欠落が両方出る）</div>
+  <div class="pd">
+    日本語に冠詞が無いので、<b>要らないところに <code>the</code> が入り、要るところで抜ける</b>という
+    両方向のずれが出ています。ざっくりした指針は
+    「<b>物質名・ブランド名・一般論としての複数形には <code>the</code> を付けない</b>／
+    <b>その分野で一意に決まっている量には <code>the</code> を付ける</b>」。
+  </div>
+  <div class="swaps">
+    <span class="swap"><s>the Lego</s><i>→</i><b>Lego</b></span>
+    <span class="swap"><s>the Cherenkov light from the cosmic rays</s><i>→</i><b>Cherenkov light from cosmic rays</b></span>
+    <span class="swap"><s>measured muon lifetime</s><i>→</i><b>measured the muon lifetime</b></span>
+    <span class="swap"><s>the Cosmic Watch</s><i>→</i><b>CosmicWatch</b></span>
+    <span class="swap"><s>Dominica</s><i>→</i><b>the Dominican Republic</b></span>
+  </div>
+</div>
+
+<div class="pat">
+  <div class="pt"><span class="k">B</span>複合修飾語のハイフン</div>
+  <div class="pd">
+    名詞を 2 語で修飾するときはハイフンで繋ぎます。物理の論文でも学会でも標準なので、
+    <b>付いていないと少し素人っぽく見える</b>だけの、しかし全文に効く直しです。
+    ただし修飾語として前に置くときだけ。<code>cosmic rays reach everywhere</code> のように
+    主語で使うときはハイフン不要です。
+  </div>
+  <div class="swaps">
+    <span class="swap"><s>cosmic ray outreach</s><i>→</i><b>cosmic-ray outreach</b></span>
+    <span class="swap"><s>cosmic ray muons</s><i>→</i><b>cosmic-ray muons</b></span>
+    <span class="swap"><s>cosmic ray detectors</s><i>→</i><b>cosmic-ray detectors</b></span>
+    <span class="swap"><s>cosmic ray research</s><i>→</i><b>cosmic-ray research</b></span>
+  </div>
+</div>
+
+<div class="pat">
+  <div class="pt"><span class="k">C</span>和製英語・false friend</div>
+  <div class="pd">
+    <b>カタカナで通っている語が、英語では別の意味になる</b>類。これは聞き手が一瞬止まるので
+    優先度が高めです。とくに <code>original</code> は日本語の「オリジナル（＝独自の）」ではなく
+    「最初の・原型の」なので、<code>original hardware</code> だと「元祖のハードウェア」に読まれます。
+  </div>
+  <div class="swaps">
+    <span class="swap"><s>microcomputer</s><i>マイコン →</i><b>microcontroller</b></span>
+    <span class="swap"><s>original design / hardware</s><i>オリジナル →</i><b>their own design / hardware</b></span>
+    <span class="swap"><s>renovate the detector</s><i>リノベ →</i><b>modify / rebuild</b></span>
+    <span class="swap"><s>environmental radiation</s><i>環境放射線 →</i><b>background radiation</b></span>
+    <span class="swap"><s>the Antarctic Ocean</s><i>南極海 →</i><b>the Southern Ocean</b></span>
+  </div>
+</div>
+
+<div class="pat">
+  <div class="pt"><span class="k">D</span>動詞のコロケーション</div>
+  <div class="pd">
+    意味は合っているのに<b>その名詞と一緒に使わない動詞</b>を選んでいるもの。
+    英語では動詞と名詞の組み合わせが固定しているので、ここがずれると
+    「文法は合っているのに耳慣れない」という印象になります。
+  </div>
+  <div class="swaps">
+    <span class="swap"><s>perform a workshop</s><i>→</i><b>run / hold a workshop</b></span>
+    <span class="swap"><s>substitute A with B</s><i>→</i><b>replace A with B</b></span>
+    <span class="swap"><s>make a distance between</s><i>→</i><b>hold them a fixed distance apart</b></span>
+    <span class="swap"><s>bring them home</s><i>→</i><b>take them home</b></span>
+    <span class="swap"><s>piling the cubes</s><i>→</i><b>stacking the cubes</b></span>
+    <span class="swap"><s>broaden this to more countries</s><i>→</i><b>take / extend this to more countries</b></span>
+    <span class="swap"><s>innovate the technology</s><i>→</i><b>improve the technology</b></span>
+    <span class="swap"><s>measure the relationship</s><i>→</i><b>measure how X changes with Y</b></span>
+  </div>
+</div>
+
+<div class="pat">
+  <div class="pt"><span class="k">E</span>重い名詞構文（officialese）</div>
+  <div class="pd">
+    日本語の書き言葉をそのまま英語にすると、<b>動詞で言えることを名詞で言う</b>硬い文になります。
+    助成金の報告書には合いますが、12 分の口頭発表では聞き取りにくく、印象も残りません。
+    <b>主語＋動詞で言い切る</b>だけで見違えます。
+  </div>
+  <div class="swaps">
+    <span class="swap"><s>To facilitate this, we…</s><i>→</i><b>That's why we…</b></span>
+    <span class="swap"><s>received opportunities to use beamlines</s><i>→</i><b>took their detectors to beamlines</b></span>
+    <span class="swap"><s>There are also many examples of students building…</s><i>→</i><b>Students also build…</b></span>
+    <span class="swap"><s>are granted access to these facilities</s><i>→</i><b>get beam time</b></span>
+    <span class="swap"><s>provide opportunities to use</s><i>→</i><b>we get them beam time</b></span>
+  </div>
+</div>
+
+<div class="pat">
+  <div class="pt"><span class="k">F</span><code>various</code> / <code>certain</code> の多用</div>
+  <div class="pd">
+    「様々な」「ある一定の」の直訳で、原稿に <code>various</code> が 3 回、
+    <code>a certain</code> が 2 回出ています。<b>英語ではこれらは情報量ゼロの語</b>と受け取られ、
+    「具体的に言えないのかな」と思われます。<b>数字か固有名に置き換えるか、単に削る</b>のが正解。
+  </div>
+  <div class="swaps">
+    <span class="swap"><s>various collaborations</s><i>→</i><b>our collaborations</b></span>
+    <span class="swap"><s>various locations</s><i>→</i><b>on both sides of the Pacific</b></span>
+    <span class="swap"><s>various research projects</s><i>→</i><b>a wide range of projects</b></span>
+    <span class="swap"><s>a certain threshold</s><i>→</i><b>a preset threshold</b></span>
+    <span class="swap"><s>a certain fixed distance</s><i>→</i><b>（削る）</b></span>
+  </div>
+</div>
+
+<div class="pat">
+  <div class="pt"><span class="k">G</span>リスト内の時制の揺れ</div>
+  <div class="pd">
+    生徒プロジェクトの列挙で時制が混ざっています。l.13–16 は過去形、l.20 は
+    <code>are using</code> の現在進行形、l.22 は再び過去形。<b>終わった測定は全部過去形</b>で
+    揃えてください。列挙の途中で時制が変わると、聞き手は「これは今も続いている別の話か？」と
+    一瞬迷います。<b>いま進行中のことだけ現在形にする</b>のが、その対比を活かすコツです。
+  </div>
+  <div class="swaps">
+    <span class="swap"><s>the students are using the Lego</s><i>→</i><b>another group used Lego</b></span>
+    <span class="swap"><s>how the cutoff rigidity shifts</s><i>→</i><b>how it changed with latitude</b></span>
+  </div>
+</div>
+
+<!-- ================= §2 LINE BY LINE ================= -->
+<h2 class="sec" id="s2"><span class="no">§2</span>逐行レビュー</h2>
+<p class="lede">
+  <code>practice.txt</code> の段落順です。各段落の原文を灰色の枠で引用し、その下に指摘を並べます。
+  <span class="sev must">要修正</span> は誤りまたは通じにくいところ、
+  <span class="sev nice">提案</span> は通じるがもっと良く言えるところ。
+</p>
+
+<!-- ---- l.1 ---- -->
+<section class="para" id="p1">
+<h3 class="sub"><span class="ln">l.1</span>導入</h3>
+<div class="src"><span class="lb">原文</span>
+  I would like to introduce our cosmic ray outreach program, which features a student-built
+  detector and a school network that is growing around the world.
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>“introduce” は人を紹介する語に聞こえる</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">I would like to introduce</span> our cosmic ray outreach program,
+    <span class="bad">which features</span> a student-built detector…
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Today I want to tell you about</span> our
+    <span class="good">cosmic-ray</span> outreach programme.
+    <span class="good">It is built around</span> a detector that students assemble themselves,
+    and around a school network that is now growing worldwide.
+  </span></div>
+  <div class="why">
+    <code>introduce</code> は「人を紹介する／新しい概念を導入する」が第一義なので、
+    自分の活動の話に使うと少しずれます。<code>I would like to…</code> も丁寧すぎて距離が出ます。
+    発表の 1 文目は<b>言い切った方が強い</b>ので <code>Today I want to tell you about…</code> か、
+    もっと直接に <code>Let me show you…</code>。
+    <br>
+    <code>which features…</code> は製品パンフレットの語彙です。関係代名詞で足すより、
+    <b>短い文に割って動詞で言う</b>と聞き取りやすくなります（<a href="#s1">§1-E</a>）。
+    <code>cosmic ray</code> → <code>cosmic-ray</code> のハイフンも（<a href="#s1">§1-B</a>）。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.3 ---- -->
+<section class="para" id="p3">
+<h3 class="sub"><span class="ln">l.3</span>なぜ宇宙線なのか</h3>
+<div class="src"><span class="lb">原文</span>
+  Particle physics is traditionally a difficult subject for student outreach. It is invisible,
+  and it is very hard to prepare the necessary environment, such as accelerators. Cosmic rays,
+  however, are one of the best ways to teach particle physics. They reach everywhere, and
+  students can measure them themselves if they have a standard detector. To facilitate this,
+  we distribute detectors to students to inspire student-driven cosmic ray research.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>It is invisible</code> の it が
+    particle physics を指してしまう</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    Particle physics is traditionally a difficult subject for student outreach.
+    <span class="bad">It is invisible</span>, and…
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    Particle physics has always been a hard subject for outreach.
+    <span class="good">The particles are invisible</span>, and…
+  </span></div>
+  <div class="why">
+    直前の文の主語が <code>particle physics</code> なので、<code>It</code> は
+    <b>「素粒子物理学が目に見えない」</b>と読まれます。見えないのは分野ではなく粒子なので、
+    主語を <code>The particles</code> に明示してください。
+    <br>
+    <code>is traditionally</code> も、過去から今も続く状態なので
+    <code>has always been</code> / <code>has traditionally been</code> の現在完了が自然です。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>prepare the necessary environment</code>
+    は「環境を整える」の直訳</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    it is very hard to <span class="bad">prepare the necessary environment, such as accelerators</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">the equipment is out of reach — no school can put an accelerator in a classroom</span>
+  </span></div>
+  <div class="why">
+    <code>prepare the environment</code> は英語では「（実験の）環境条件を整える」という
+    限定的な意味で、装置を用意する話には使いません。それに
+    <b>ここは具体的に言った方がずっと効きます</b>——
+    「加速器を教室に置ける学校は無い」という絵が浮かぶ言い方にすると、
+    次の「でも宇宙線なら降ってくる」が対比として立ちます。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>「宇宙線＝方法」でカテゴリが合わない</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">Cosmic rays … are one of the best ways to teach</span> particle physics.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    Cosmic rays, however, <span class="good">offer one of the best ways</span> in.
+    <span style="opacity:.72">（または <span class="good">are one of the best entry points for teaching</span> particle physics.）</span>
+  </span></div>
+  <div class="why">
+    <code>A is a way to do B</code> の A には<b>手段や方法</b>が入るので、
+    物体である cosmic rays を直接そこに置くと英語として噛み合いません。
+    動詞を <code>offer</code> に変えるか、名詞を <code>entry point</code>（入口）に変えれば解決します。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>a standard detector</code> が曖昧</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    students can measure them themselves if they have <span class="bad">a standard detector</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    students can measure them on their own, as long as they have
+    <span class="good">a simple detector of their own</span>
+  </span></div>
+  <div class="why">
+    <code>standard</code> は「規格化された・標準品の」と読まれるので、
+    「どの規格？」と引っかかります。言いたいのは「大掛かりでない普通の検出器」なので
+    <code>simple</code> / <code>basic</code>、あるいは「自分の 1 台」を出すなら
+    <code>a detector of their own</code>。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>目的節が二連 ＋ <code>distribute</code> の語感</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">To facilitate this</span>, we <span class="bad">distribute</span> detectors
+    to students <span class="bad">to inspire</span> student-driven cosmic ray research.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">So that is what we do: we lend detectors to students, free of charge</span>,
+    and let them run their own cosmic-ray research.
+  </span></div>
+  <div class="why">
+    <code>To facilitate this</code> は役所文書の書き出しで、口頭では硬すぎます。
+    さらに <code>to facilitate…</code> と <code>to inspire…</code> で<b>目的の to 不定詞が 2 つ</b>
+    入っているため、文の骨格が見えにくくなっています。
+    <br>
+    <code>distribute</code>（3 回出ます）は「配布物をばらまく」寄りの語です。実態は<b>無償貸与</b>なので
+    <code>lend … free of charge</code> と言った方が正確で、しかも
+    <b>ここで「無償」と言っておくと質疑がコストの話に流れません</b>（<a href="#s5">§5</a>）。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.5 ---- -->
+<section class="para" id="p5">
+<h3 class="sub"><span class="ln">l.5</span>検出器のしくみ</h3>
+<div class="src"><span class="lb">原文</span>
+  The detector we distribute is based on the Cosmic Watch, one of the most popular cosmic ray
+  detectors, which consists of a plastic scintillator and a silicon photomultiplier (SiPM).
+  When a muon passes through, it emits luminescence light. The silicon photomultiplier collects
+  the photons, and a microcomputer collects the data. If the signal exceeds a certain threshold,
+  it counts it as an event. We can distinguish between environmental radiation (like gamma or
+  beta rays) and cosmic ray muons by the height of the signal.
+</div>
+
+<div class="warnbox">
+  <div class="wt">この段落が全体で一番優先度が高いです</div>
+  発光の主語、<code>microcomputer</code>、二重の <code>it</code> の 3 点は、
+  <b>物理の聴衆が確実に気づく</b>種類のずれです。装置の説明でここが崩れると、
+  そのあとの生徒の成果も割り引いて聞かれてしまうので、最初に直す価値があります。
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>光るのはミューオンではなくシンチレータ</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    When a muon passes through, <span class="bad">it emits luminescence light</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    When a muon passes through the scintillator,
+    <span class="good">the scintillator emits a flash of scintillation light</span>.
+  </span></div>
+  <div class="why">
+    <b>これは物理の誤りとして聞こえます。</b><code>it</code> の一番近い先行詞は
+    <code>a muon</code> なので、「ミューオンが発光する」と述べたことになってしまいます。
+    実際に光るのはシンチレータなので<b>主語を言い換えて明示</b>してください。
+    <br>
+    用語も直したいところです。<code>luminescence light</code> は
+    「発光＋光」で意味が重複していて、かつこの分野では使いません。
+    正しくは <code>scintillation light</code>。<b>正式な用語を使うこと自体が
+    「本物をやっている」信号になる</b>ので、ここは得をする直しです。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>microcomputer</code> は「マイコン」の直訳</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    a <span class="bad">microcomputer</span> collects the data
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    a <span class="good">microcontroller</span> records it
+    <span style="opacity:.72">（具体名でも良い： <span class="good">an Arduino</span> records it）</span>
+  </span></div>
+  <div class="why">
+    英語の <code>microcomputer</code> は 1980 年代のパソコン（Apple II 世代）を指す歴史的な語で、
+    <b>いまマイコンチップの意味では使いません</b>。正しくは
+    <code>microcontroller</code>、または実物の名前で <code>an Arduino</code>。
+    この聴衆なら Arduino と言った方が一発で伝わります。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>it counts it</code> の二重の it</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    If the signal exceeds a certain threshold, <span class="bad">it counts it</span> as an event.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    If <span class="good">the pulse height</span> exceeds
+    <span class="good">a preset threshold</span>,
+    <span class="good">the board counts it</span> as an event.
+  </span></div>
+  <div class="why">
+    1 文に <code>it</code> が 2 つあり、しかも<b>前の it に先行詞がありません</b>
+    （数えているのは基板／マイコンですが、それがまだ主語として出ていない）。
+    数える主体を <code>the board</code> のように名詞で出すと解決します。
+    <br>
+    <code>the signal</code> より <code>the pulse height</code> の方がこの分野の言い方で、
+    しかも最後の文の「波高で区別する」と語彙が揃うので流れが良くなります。
+    <code>a certain threshold</code> は <code>a preset threshold</code> に（<a href="#s1">§1-F</a>）。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>collect</code> が 2 回・別の意味で出る</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    The silicon photomultiplier <span class="bad">collects</span> the photons,
+    and a microcomputer <span class="bad">collects</span> the data.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    The SiPM <span class="good">converts those photons into an electrical pulse</span>,
+    and a microcontroller <span class="good">records</span> it.
+  </span></div>
+  <div class="why">
+    同じ動詞が続くと、聞き手は「同じ働きをする 2 つの部品」だと思ってしまいます。
+    実際には<b>変換と記録という別の役割</b>なので、動詞を分けると信号の流れが
+    そのまま耳に入ります（光 → 電気パルス → 記録）。
+    <br>
+    <code>silicon photomultiplier</code> は直前に <code>(SiPM)</code> と略語を出しているので、
+    2 回目以降は <code>SiPM</code> で十分です。フルで繰り返すと発話時間が無駄になります。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>環境放射線・波高の用語</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    We can distinguish between <span class="bad">environmental radiation</span>
+    (like gamma or beta rays) and cosmic ray muons
+    <span class="bad">by the height of the signal</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    And because <span class="good">the pulse height</span> tells us how much energy was deposited,
+    we can separate <span class="good">background radiation</span> — gammas and betas —
+    <span class="good">from</span> <span class="good">cosmic-ray</span> muons.
+  </span></div>
+  <div class="why">
+    <code>environmental radiation</code> は「環境放射線」の直訳。
+    測定の文脈で「信号じゃない方」を指す標準語は <code>background radiation</code> です。
+    <br>
+    <code>by the height of the signal</code> は通じますが、この分野の定訳は
+    <code>from the pulse height</code>。前置詞も <code>by</code>（手段）より
+    <code>from</code>（そこから判断する）が自然です。
+    <br>
+    <code>gamma or beta rays</code> は物理屋同士なら <code>gammas and betas</code> と
+    短く言うのが普通で、口語らしさも出ます。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>CosmicWatch の表記と、関係節の掛かり先</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    based on <span class="bad">the Cosmic Watch</span>,
+    <span class="bad">one of the most popular cosmic ray detectors</span>,
+    <span class="bad">which consists of</span> a plastic scintillator and a SiPM.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    The detector is based on <span class="good">CosmicWatch</span>, one of the
+    <span class="good">most widely used classroom cosmic-ray detectors</span>.
+    <span class="good">It is simple:</span> a plastic scintillator and a silicon photomultiplier.
+  </span></div>
+  <div class="why">
+    プロジェクトの正式表記は<b>一語の <code>CosmicWatch</code></b>（MIT 発）で、冠詞も付けません。
+    元プロジェクト名を正確に出すのは礼儀でもあるので、ここは直しておきたいところ。
+    <br>
+    <code>which consists of…</code> は、直前の <code>detectors</code>（複数）にも
+    <code>CosmicWatch</code> にも掛かって読めるため、<b>「人気の検出器一般がこの構成」</b>という
+    誤読が起きます。<b>文を切る</b>のが一番簡単な解決です。
+    <br>
+    <code>most popular cosmic ray detectors</code> は無限定だと IceCube などを含む主張になって
+    しまうので、<code>classroom</code> / <code>desktop</code> と範囲を付けると安全かつ正確です。
+  </div>
+</div>
+</section>
+
+<!-- ---- 探究の流れ（l.7–l.11 の背骨） ---- -->
+<div class="flow" id="flow">
+  <div class="ft"><span class="k">探究の流れ</span>ここが発表の背骨です</div>
+
+  <p>
+    ここから先の 3 段落（<a href="#p7">l.7</a> → <a href="#p9">l.9</a> →
+    <a href="#p11">l.11</a>）は、独立した 3 つの話ではなく
+    <b>1 本の流れ</b>です。読み解くとこうなります——
+    <b>生徒は自分で組み立てた検出器を自宅に持ち帰り、1 年以上にわたって個人的に宇宙線を測り続けている。
+    それを支えているのはほぼすべてオンラインの大学生メンターで、そこから学会発表と査読論文が出ている。</b>
+  </p>
+
+  <div class="chain">
+    <div class="step"><span class="n">01</span>自分で組み立てる</div>
+    <div class="step hot"><span class="n">02</span>自宅へ持ち帰る</div>
+    <div class="step hot"><span class="n">03</span>1 年以上、ひとりで測り続ける</div>
+    <div class="step hot"><span class="n">04</span>オンラインの大学生メンターが伴走</div>
+    <div class="step"><span class="n">05</span>学会発表・査読論文</div>
+  </div>
+
+  <div class="miss">
+    <b>黄色の 3 つが、いまの原稿には無い部分です。</b>
+    l.7 は <code>bring them home, and measure cosmic rays</code> で終わっていて、
+    <b>どれだけの期間</b>測っているかを言っていません。この一言が無いと、聴衆は
+    「ワークショップの午後にカウントを取った」程度の絵を描きます。
+    l.11 も <code>supported by university student mentors</code> だけで、
+    <b>それがオンラインである</b>ことに触れていません。
+    ——つまり、<b>この発表で一番真似したくなる部分（継続とその支え方）が、
+    まるごと言葉になっていない</b>ということです。
+  </div>
+
+  <p>
+    ここが効く理由は 2 つあります。ひとつは<b>この 3 つが揃って初めて l.9 の
+    「学会・論文」が因果として立つ</b>こと。1 回の工作教室からは論文は出ませんが、
+    1 年分の自分のデータとメンターが付けば出ます。聴衆が知りたいのは
+    <b>その落差をどう埋めたか</b>で、答えは継続とオンラインの伴走です。
+    もうひとつは<b>再現可能性</b>——オンラインなら距離が制約にならないので、
+    <a href="#p34">l.34</a> の「他国に広げたい」が精神論ではなく
+    <b>すでに動いている仕組みの延長</b>として聞こえます。
+    Education &amp; Outreach の聴衆は「うちでもできるか」を考えながら聞いているので、ここが刺さります。
+  </p>
+
+  <div class="say">
+    <span class="lb">そのまま足せる一節（l.7 の末尾 → l.11）</span>
+    They take that detector home — and then they <em>keep measuring</em>.
+    Not for an afternoon: many of them run their own cosmic-ray measurement at home
+    <em>for more than a year</em>. And almost all of the support behind that is
+    <em>online</em>: university-student mentors sit with them over the internet, week after week.
+    That is where the conference talks and the peer-reviewed papers come from.
+  </div>
+</div>
+
+<!-- ---- l.7 ---- -->
+<section class="para" id="p7">
+<h3 class="sub"><span class="ln">l.7</span>作らせることの意味</h3>
+<div class="src"><span class="lb">原文</span>
+  We distribute these detectors to many students, but we do not just give them away; the students
+  build them. We perform over 10 detector-building workshops a year, with over 300 students
+  participating annually. Students assemble their own detectors, bring them home, and measure
+  cosmic rays. This is incredibly important because the inside of the detector is no longer a
+  black box to them; they understand exactly how it works to measure cosmic rays.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>workshop は <code>perform</code> しない</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    We <span class="bad">perform</span> over 10 detector-building workshops
+    <span class="bad">a year</span>, with over 300 students participating
+    <span class="bad">annually</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    We <span class="good">run</span> more than ten build workshops a year,
+    with over three hundred students taking part.
+  </span></div>
+  <div class="why">
+    <code>perform</code> は手術・演奏・作業などに使う語で、<b>イベントには使いません</b>。
+    workshop に付く動詞は <code>run</code> / <code>hold</code> / <code>host</code>。
+    <br>
+    <code>a year</code> と <code>annually</code> が<b>同じことを 2 回</b>言っています。片方削ってください。
+    <br>
+    数字は口頭発表では <code>ten</code> / <code>three hundred</code> と語で言った方が聞き取られます。
+    <code>over 10</code> は目で読む表記です。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>bring</code> と <code>take</code></div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    Students assemble their own detectors, <span class="bad">bring them home</span>,
+    and measure cosmic rays.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    They assemble their own detector, <span class="good">take it home</span>,
+    and measure cosmic rays with it.
+  </span></div>
+  <div class="why">
+    <b><code>bring</code> は話し手のいる場所へ「持ってくる」、<code>take</code> は
+    そこから「持っていく」</b>です。いま話者はワークショップ会場の側に立っているので、
+    生徒が自宅へ持ち帰るのは <code>take it home</code>。
+    日本語の「持って帰る」からは区別が出ないので、定番のずれです。
+    <br>
+    <code>their own detectors</code> は複数だと「1 人が何台も」に読めるので、
+    <code>their own detector</code>（1 人 1 台）の方が実態に合います。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><b>「1 年以上」が抜けている</b> — ここが発表で一番強い一文</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    Students assemble their own detectors, bring them home, and
+    <span class="bad">measure cosmic rays</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    They assemble their own detector, take it home — and then they
+    <span class="good">keep measuring</span>. Not for an afternoon:
+    many of them run their own cosmic-ray measurement at home
+    <span class="good">for more than a year</span>.
+  </span></div>
+  <div class="why">
+    <b>ここは語法ではなく、事実の欠落です。</b><code>measure cosmic rays</code> と裸で置くと、
+    英語では<b>ワークショップの午後に一度カウントを取った</b>という絵になります。
+    実際に起きているのは<b>自宅での 1 年以上の個人測定</b>で、これは
+    ——この聴衆にとって——<b>この発表で最も驚く事実</b>です。言わなければ伝わりません。
+    <br>
+    英語で「続いている」を出す道具は 2 つ。<code>keep -ing</code>（やめずに続ける）と
+    <b>期間の <code>for</code></b> です。<code>keep measuring</code> +
+    <code>for more than a year</code> の 2 語で、絵が完全に入れ替わります。
+    <br>
+    <code>Not for an afternoon:</code> は<b>聴衆が勝手に描いた絵を先に否定する</b>言い方で、
+    数字を言う前の 1 拍として効きます。<b>期間は丸めず</b>
+    （<a href="#s5">§5</a>）、言えるなら <code>over eighteen months</code> のように実数で。
+    <br>
+    なお <code>at home</code> は落とさないでください。<b>学校の実験室ではなく自宅</b>である
+    ことが、「授業の一環」ではなく<b>本人の探究</b>だという証明になっています。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>how it works to measure</code> が非慣用</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">the inside of the detector</span> is no longer a black box to them;
+    they understand exactly <span class="bad">how it works to measure cosmic rays</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">That matters, because</span> the detector is no longer a black box to them.
+    They know exactly <span class="good">how it detects a muon</span>.
+  </span></div>
+  <div class="why">
+    <code>work to do …</code>（〜するために働く）という形は英語にないので、
+    <code>how it works to measure</code> は意味が取りにくくなります。
+    <code>how it detects …</code> と一語の動詞にすれば済みます。
+    <br>
+    <code>the inside of the detector</code> は、<b>black box という語がすでに「中身」を
+    含んでいる</b>ので冗長です。<code>the detector is no longer a black box</code> で十分。
+    <br>
+    <code>This is incredibly important because…</code> は、<code>incredibly</code> が
+    <b>形容詞の強調で文を膨らませている</b>だけなので、
+    <code>That matters, because…</code> と短く言い切る方が強く響きます。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.9 ---- -->
+<section class="para" id="p9">
+<h3 class="sub"><span class="ln">l.9</span>改造 → ビームライン → 論文</h3>
+<div class="src"><span class="lb">原文</span>
+  Because they understand the technology, students often start to renovate the detectors to
+  create their own original designs. Some students have even received opportunities to use
+  professional beamlines to test their detectors, presenting their results at conferences or in
+  peer-reviewed papers.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>renovate</code> は建物の改装</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    students often start to <span class="bad">renovate</span> the detectors to create
+    <span class="bad">their own original designs</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    they start to <span class="good">modify</span> it, and to design detectors
+    <span class="good">of their own</span>
+  </span></div>
+  <div class="why">
+    <code>renovate</code> は<b>家や建物を改装する</b>語で、装置には使いません
+    （「リノベーション」のカタカナからの類推です）。ハードウェアなら
+    <code>modify</code>（手を入れる）／ <code>rebuild</code>（作り直す）／
+    <code>extend</code>（拡張する）。もっと口語なら <code>hack</code> も使えます。
+    <br>
+    <code>their own original designs</code> は <code>own</code> と <code>original</code> で
+    <b>同じことを 2 回</b>言っています。しかも英語の <code>original</code> は
+    「独自の」ではなく「最初の」なので、意図とずれます（<a href="#s1">§1-C</a>）。
+    <code>their own designs</code> だけで「彼ら自身の設計」が言えます。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>received opportunities to use</code> が重い</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    Some students have even <span class="bad">received opportunities to use professional
+    beamlines</span> to test their detectors
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    Some of them have even <span class="good">taken those detectors to real beamlines</span>
+  </span></div>
+  <div class="why">
+    <code>receive an opportunity to …</code> は硬い名詞構文で、しかも
+    <b>「機会をもらった」という受け身の絵</b>になります。生徒が自分で持ち込んだ話なら
+    <code>took their detectors to …</code> の方が主体的で、実際に起きたことに近いはずです。
+    <br>
+    <code>professional beamlines</code> の <code>professional</code> は装置には付きません
+    （職業を指す語）。言いたいのは「本物の・研究用の」なので
+    <code>real beamlines</code> / <code>research beamlines</code>。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>分詞が浮く ＋ paper は present ではなく publish</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">presenting their results at conferences or in peer-reviewed papers</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">presented the results at conferences, and published them in
+    peer-reviewed journals</span>
+  </span></div>
+  <div class="why">
+    <code>presenting</code> の分詞構文が主節にうまく掛からず、宙に浮いています。
+    <b>and で並列に</b>すれば素直になります。
+    <br>
+    加えて <code>present … in papers</code> は動詞と目的語が合っていません。
+    <b>学会では present、論文では publish</b> と動詞を分けてください。
+    掲載先は <code>papers</code> より <code>journals</code>（＝査読誌）の方が正確です。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>成果を<b>流れの終着点</b>として言う（<a href="#flow">→ 探究の流れ</a>）</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">Because they understand the technology</span>, students often start to
+    renovate the detectors…
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">And because they have a year of their own data</span>, they start to
+    modify the detector, and to design detectors of their own.
+  </span></div>
+  <div class="why">
+    <code>because they understand the technology</code> は間違いではありませんが、
+    <b>l.7 で言ったこと（black box ではない）の繰り返し</b>で、新しい情報がありません。
+    ここを <b><code>a year of their own data</code></b> に差し替えると、
+    <b>1 年の測定 → 改造 → ビームライン → 学会・論文</b>という因果が
+    <b>一本の線として聞こえます</b>。
+    <br>
+    この聴衆が本当に驚くのは「高校生が論文を書いた」ことではなく、
+    <b>そこに至る道筋が再現可能に見えること</b>です。
+    <b>自宅での継続した測定が、査読論文の入口として機能している</b>——
+    この構造が伝われば、質疑は「どうやって続けさせるのか」に向かいます。
+    それはこの発表にとって最良の質問です。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.11 ---- -->
+<section class="para" id="p11">
+<h3 class="sub"><span class="ln">l.11</span>メンター制度</h3>
+<div class="src"><span class="lb">原文</span>
+  This activity is supported by university student mentors, many of whom graduated from this very
+  program and returned to help. Through this system, various student-driven research projects are
+  being performed:
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><b>「オンラインで」が抜けている</b> — 仕組みの肝はここ</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    This activity is <span class="bad">supported by university student mentors</span>,
+    many of whom graduated from this very program…
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    And they are not doing it alone.
+    <span class="good">Almost all of that year is supported online</span> —
+    university-student mentors sit with them
+    <span class="good">over the internet, week after week</span>.
+  </span></div>
+  <div class="why">
+    <b>これも語法ではなく事実の欠落です。</b><code>supported by mentors</code> だけだと、
+    英語では<b>週 1 回、学校に大学生が来る</b>形を思い浮かべます。実際は
+    <b>ほぼすべてオンライン</b>で、これは<b>まったく別の仕組み</b>です。
+    <br>
+    ここを言うと 3 つ同時に片付きます。①
+    <b>自宅で 1 年続けられる理由の説明</b>になる（<a href="#p7">l.7</a> の
+    「1 年以上」は、支えがあって初めて信じてもらえます）。②
+    <b>距離が制約にならない</b>ことが示せるので、<a href="#p34">l.34</a> の国際展開が
+    <b>すでに動いている仕組みの延長</b>として聞こえます。③
+    <b>「うちでもできそうだ」と思ってもらえる</b>——Education &amp; Outreach の聴衆が
+    知りたいのは、まさにこの運用の形です。
+    <br>
+    英語では <code>online</code> を<b>形容詞ではなく副詞として動詞に付ける</b>と自然です
+    （<code>mentored online</code> / <code>supported online</code>）。
+    <code>online mentors</code> だと「オンライン専門のメンター」という職種名に読めます。
+    <code>week after week</code>（毎週毎週）は、頻度を数字なしで言える便利な言い方です。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>時制 — 戻ってきているのは「いま」の話</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    many of whom <span class="bad">graduated from this very program</span> and
+    <span class="bad">returned to help</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    many of whom <span class="good">came through this programme themselves</span> and
+    <span class="good">have come back to help</span>
+  </span></div>
+  <div class="why">
+    <code>graduate from</code> は<b>学校を卒業する</b>ときの語なので、program には
+    <code>came through</code>（そこを通ってきた）が合います。
+    <br>
+    <code>returned</code> は単純過去なので「昔戻ってきた（そして今は？）」に聞こえます。
+    いまも続いている循環が売りのはずなので、<b>現在完了 <code>have come back</code></b> で
+    「戻ってきて、いまもいる」を出してください。
+    <br>
+    なお <code>this very program</code> の <code>very</code>（まさにこの）は良い強調です。残してください。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>重い受動態 ＋ <code>various</code></div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    Through this system, <span class="bad">various student-driven research projects are being
+    performed</span>:
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    Through that system, <span class="good">students are running a wide range of their own
+    projects</span>:
+  </span></div>
+  <div class="why">
+    <code>are being performed</code> は<b>受動態＋進行形</b>で、英語の中でもかなり重い形です。
+    しかもこの発表の主張は「生徒が主体である」ことなので、
+    <b>受動態にすると主張と文の形が逆を向きます</b>。
+    生徒を主語にした能動態（<code>students are running…</code>）にしてください。
+    <br>
+    <code>various</code> は <code>a wide range of</code> に（<a href="#s1">§1-F</a>）。
+    <code>student-driven</code> は良い語ですが、主語が students になれば自動的に伝わるので省けます。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.13-16 ---- -->
+<section class="para" id="p13">
+<h3 class="sub"><span class="ln">l.13–16</span>生徒プロジェクトの列挙</h3>
+<div class="src"><span class="lb">原文</span>
+  • One student who liked mountain climbing carried a detector up Mount Fuji to measure the
+  relationship between cosmic rays and altitude.<br>
+  • Another student placed a detector on an icebreaker traveling to the Antarctic Ocean to track
+  how the geomagnetic cutoff rigidity shifts.<br>
+  • One student measured building thickness by analyzing the attenuation of cosmic rays.<br>
+  • Another student measured muon lifetime and muon capture in matter, studying the relationship
+  between decay time and the atomic number of the material.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>the Antarctic Ocean</code> という
+    海の名前は英語に無い</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    an icebreaker traveling to <span class="bad">the Antarctic Ocean</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    an icebreaker <span class="good">bound for the Southern Ocean</span>
+  </span></div>
+  <div class="why">
+    日本語の「南極海」をそのまま訳した形ですが、<b>英語の正式名称は
+    <code>the Southern Ocean</code></b>（IHO の名称）です。
+    <code>Antarctic waters</code> でも通じます。
+    <br>
+    船には <code>traveling to</code> より <code>bound for</code>（〜行きの）が定型で、
+    航海の話らしくなります。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>muon lifetime</code> に冠詞が必要</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    measured <span class="bad">muon lifetime</span> and muon capture in matter
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    measured <span class="good">the muon lifetime</span> and
+    <span class="good">nuclear muon capture</span>
+  </span></div>
+  <div class="why">
+    ミューオンの寿命は<b>物理定数として一意に決まっている量</b>なので <code>the</code> が付きます
+    （<code>the speed of light</code>, <code>the muon mass</code> と同じ扱い）。
+    冠詞は<a href="#s1">§1-A</a>の型です。
+    <br>
+    <code>muon capture in matter</code> は通じますが、この現象の定訳は
+    <code>nuclear muon capture</code>（原子核による捕獲）です。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>「関係」は測るものではない</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    to <span class="bad">measure the relationship between cosmic rays and altitude</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    and <span class="good">measured how the muon rate changes with altitude</span>
+    — <span class="good">about a factor of four at the summit</span>
+  </span></div>
+  <div class="why">
+    英語では<b>測るのは量、関係は求める（find / study / show）もの</b>です。
+    <code>measure how X changes with Y</code> の形にすれば、測った量（計数率）と
+    変数（高度）の両方が明示されて、物理として読めるようになります。
+    <br>
+    さらに<b>数字を 1 つ足すと格段に効きます</b>。「山頂で約 4 倍」まで言えば、
+    聴衆は自分の頭で追検算できて、一気に本物の測定として聞こえます。
+    <br>
+    <code>who liked mountain climbing</code> は過去形だと「昔は好きだった」に読めます。
+    <code>a keen climber</code>（山好きの）と同格で置くのが簡潔です。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>building thickness</code> が曖昧 ／
+    muography と名乗った方が得</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    One student measured <span class="bad">building thickness</span> by analyzing the attenuation
+    of cosmic rays.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    One measured <span class="good">how much material was above them inside a building</span>,
+    from the attenuation of the muon flux —
+    <span class="good">muography, on a small scale</span>.
+  </span></div>
+  <div class="why">
+    <code>building thickness</code> は「建物の厚み」で、何の厚みか像が結びません。
+    実際に測ったのは<b>頭上にある物質量（コンクリート）</b>なので、そう言った方が正確です。
+    <br>
+    そして<b>これは muography だと名乗ってください</b>。ICHEP の聴衆には
+    「小規模なミューオグラフィ」と言えば一語で全部伝わりますし、
+    生徒が確立した手法をやっているという評価に直結します。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>変わるのは「見かけの寿命」</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    studying <span class="bad">the relationship between decay time and the atomic number of the
+    material</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    showing <span class="good">how the apparent lifetime depends on the atomic number
+    of the absorber</span>
+  </span></div>
+  <div class="why">
+    物理的にいうと、<b>ミューオン自体の寿命は変わりません</b>。物質中では原子核捕獲が崩壊と
+    競合するため、観測される<b>見かけの寿命（apparent lifetime）が短くなる</b>——これが
+    Z 依存の中身です。<code>the apparent lifetime</code> と一語入れるだけで
+    「分かってやっている」ことが伝わります。
+    <br>
+    <code>the material</code> より <code>the absorber</code>（吸収体）がこの実験系の呼び方です。
+    <code>atomic number</code> のあとに <code>Z</code> を添えるとより通じます。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.18 ---- -->
+<section class="para" id="p18">
+<h3 class="sub"><span class="ln">l.18</span>ガンマ線トラッカー</h3>
+<div class="src"><span class="lb">原文</span>
+  There are also many examples of students building original hardware based on these detectors.
+  For instance, one student built a gamma-ray tracker by substituting the plastic scintillator
+  with cesium iodide (CsI) blocks, arranging them in a triangle shape. By seeing which arms light
+  up together, they can narrow down the direction the gamma rays are coming from.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>substitute A with B</code> は語法が逆
+    （l.22 でも再発）</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    by <span class="bad">substituting the plastic scintillator with cesium iodide blocks</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">replacing the plastic scintillator with caesium iodide blocks</span>
+    <span style="opacity:.72">（または <span class="good">substituting caesium iodide
+    for the plastic scintillator</span>）</span>
+  </span></div>
+  <div class="why">
+    英語では前置詞で<b>どちらが残る側かが決まります</b>。
+    <br>
+    ・<code>replace <b>A</b> with <b>B</b></code> … A（古い方）を B（新しい方）に置き換える<br>
+    ・<code>substitute <b>B</b> for <b>A</b></code> … A の代わりに B を入れる<br>
+    つまり <code>substitute</code> は語順が逆で、<code>substitute A with B</code> は
+    <b>誤りとされる形</b>です。<b>迷ったら <code>replace A with B</code> を使う</b>のが安全で、
+    語順が日本語の「A を B に置き換える」と同じなので間違えません。
+    <br>
+    この形は <b>l.18・l.22 の 2 箇所</b>で出ていて、l.24 も同じ発想の文なので、
+    まとめて直すと効率が良いです。
+    <br>
+    綴りは <code>cesium</code>（米）／<code>caesium</code>（英・IUPAC）どちらでも通じます。
+    CERN 系の聴衆が多いなら <code>caesium</code> が馴染みます。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>original hardware</code> は
+    「元祖のハードウェア」に読まれる</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">There are also many examples of</span> students building
+    <span class="bad">original hardware</span> based on these detectors.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Students also build their own hardware</span> on top of the kit.
+  </span></div>
+  <div class="why">
+    英語の <code>original</code> は「<b>最初の・原型の</b>」です。
+    日本語の「オリジナル＝独自の」の意味はありません。したがって
+    <code>original hardware</code> は「（改造前の）元のハードウェア」と正反対に読まれる恐れがあります。
+    <b>「独自の」は <code>their own</code> か <code>custom</code></b>（<a href="#s1">§1-C</a>）。
+    <br>
+    <code>There are also many examples of …</code> は<b>「〜の例が多くあります」の直訳</b>で、
+    英語では主語が空っぽの重い構文になります。<code>Students also build …</code> と
+    <b>人を主語にして動詞で言う</b>だけで軽くなり、しかも生徒が主役だという主張にも合います（<a href="#s1">§1-E</a>）。
+    <br>
+    <code>based on these detectors</code> は <code>on top of the kit</code> にすると
+    「キットを土台にして、その先へ」というニュアンスが出ます。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>light up together</code> →
+    <code>fire in coincidence</code></div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">By seeing which arms light up together</span>, they can narrow down the
+    direction the gamma rays are coming from.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">From which arms fire in coincidence</span>, they can
+    <span class="good">reconstruct the direction</span> the gamma rays came from.
+  </span></div>
+  <div class="why">
+    <code>light up together</code> でも伝わりますが、この分野には
+    <b><code>fire in coincidence</code>（同時に応答する）という定型表現</b>があり、
+    物理屋には一瞬で入ります。<code>narrow down the direction</code> も
+    <code>reconstruct the direction</code> の方が測定として正確に響きます。
+    <br>
+    <code>in a triangle shape</code> は <code>in a triangular arrangement</code> か、
+    単に <code>in a triangle</code>。<code>shape</code> は要りません。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.20 ---- -->
+<section class="para" id="p20">
+<h3 class="sub"><span class="ln">l.20</span>Lego で飛行時間測定</h3>
+<div class="src"><span class="lb">原文</span>
+  And the students are using the Lego to make a distance between the two sets of the detector and
+  measure the cosmic ray speed with a certain fixed distance.
+</div>
+
+<div class="warnbox">
+  <div class="wt">原稿の中でここが一番作り直しが必要です</div>
+  1 文に <b>冠詞のずれ・英語にならない言い方・重複・run-on</b> が同時に入っていて、
+  しかも <b>time-of-flight という肝心の名前が出ていません</b>。
+  内容自体は面白い（Lego で基線長を作るのは絵としても良い）ので、丸ごと言い換える価値があります。
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>文全体を作り直す</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    And the students are using <span class="bad">the Lego</span>
+    <span class="bad">to make a distance between</span>
+    <span class="bad">the two sets of the detector</span> and measure
+    <span class="bad">the cosmic ray speed</span>
+    <span class="bad">with a certain fixed distance</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Another group used Lego to hold two detectors a fixed distance apart,
+    and measured the speed of the muons by timing the coincidence between them —
+    a time-of-flight measurement.</span>
+  </span></div>
+  <div class="why">
+    分解すると 5 点あります。
+    <br>
+    ① <code>the Lego</code> … Lego は<b>ブランド名かつ不可算</b>なので冠詞を付けません
+    （<code>use Lego</code>）。<a href="#s1">§1-A</a>の型です。<br>
+    ② <code>to make a distance between</code> … <b>英語にならない言い方</b>です。
+    「距離を作る」は make ではなく、<code>hold them a fixed distance apart</code>
+    （一定距離離して保持する）／<code>set the separation between them</code> と言います。<br>
+    ③ <code>the two sets of the detector</code> … 「2 台の検出器」は素直に
+    <code>two detectors</code>。<code>sets of the detector</code> は「検出器という物のセット」で
+    意味が取れません。<br>
+    ④ <code>with a certain fixed distance</code> … ②で距離の話をしているので<b>完全な重複</b>。削ります。
+    <code>a certain</code> は<a href="#s1">§1-F</a>。<br>
+    ⑤ <code>the cosmic ray speed</code> … 地上で測っているのはミューオンなので
+    <code>the speed of the muons</code> が正確です。
+    <br>
+    加えて、<b>この測定の名前は time-of-flight</b> です。最後に一言添えるだけで
+    「ちゃんとした測定手法をやっている」と即座に伝わります。
+    <br>
+    時制も、他の事例が過去形なのでここも過去形に（<a href="#s1">§1-G</a>）。
+    冒頭の <code>And the students are using…</code> は<b>思いつきで足したように</b>聞こえるので、
+    <code>Another group…</code> と主語を立ててください。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.22 ---- -->
+<section class="para" id="p22">
+<h3 class="sub"><span class="ln">l.22</span>アクリルでチェレンコフ光</h3>
+<div class="src"><span class="lb">原文</span>
+  These students substituted the plastic scintillator with acrylic to measure the Cherenkov light
+  from the cosmic rays.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>These students</code> に先行詞が無い</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">These students</span>
+    <span class="bad">substituted the plastic scintillator with</span> acrylic
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Another team replaced the scintillator with</span> plain acrylic.
+  </span></div>
+  <div class="why">
+    直前の段落は Lego の別グループの話なので、<code>These students</code> は
+    <b>「さっきの Lego の生徒たち」を指してしまいます</b>。
+    別のチームなら <code>Another team</code> / <code>One group</code> と<b>毎回新しく立てる</b>のが
+    英語のやり方です。日本語なら主語を省いて流せますが、英語は指示語の先行詞に厳しいので、
+    <b>列挙のときは各項目の主語を明示</b>してください。
+    <br>
+    <code>substitute … with</code> は <a href="#p18">l.18</a> と同じ語法の問題です。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>「なぜアクリルなのか」を一言入れると伝わる</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    to measure <span class="bad">the Cherenkov light from the cosmic rays</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Acrylic does not scintillate, so the only light left is Cherenkov light</span>
+    — and that is what they set out to measure.
+  </span></div>
+  <div class="why">
+    <b>ここは工夫が面白いのに、一番面白い部分が言葉になっていません。</b>
+    「シンチレータをやめる」＝「シンチレーション光が出なくなる」＝「残るのはチェレンコフ光だけ」
+    という<b>引き算の設計</b>が肝で、これを一節入れると
+    「高校生がそこまで考えたのか」と評価が変わります。物理屋の聴衆ほど効きます。
+    <br>
+    冠詞は <code>Cherenkov light from cosmic rays</code>（両方とも <code>the</code> 不要）。
+    一般的な種類としての光と粒子を指すときは無冠詞です（<a href="#s1">§1-A</a>）。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.24 ---- -->
+<section class="para" id="p24">
+<h3 class="sub"><span class="ln">l.24</span>分割シンチレータと 5×5×5</h3>
+<div class="src"><span class="lb">原文</span>
+  To identify which scintillator detects radiation, a student segmented a plastic scintillator,
+  sandwiching five of them with SiPMs on the top and bottom. They built a detector based on these
+  cosmic detectors by piling the scintillator cubes in a 5x5x5 grid.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>単数と複数が噛み合っていない</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    a student segmented <span class="bad">a plastic scintillator</span>,
+    sandwiching <span class="bad">five of them</span> with SiPMs
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    they <span class="good">cut a plastic scintillator into five segments</span> and
+    <span class="good">read each one out with SiPMs at both ends</span>
+  </span></div>
+  <div class="why">
+    <code>a plastic scintillator</code>（1 個）と言った直後に <code>five of them</code>
+    （それらのうち 5 個）が来るので、<b>何を 5 個にしたのかが取れません</b>。
+    <code>cut … into five segments</code> と<b>分割の結果を先に言う</b>と一発で通ります。
+    <br>
+    <code>sandwich A with B</code> も前置詞が違います。<b>正しくは
+    <code>sandwich A between B</code></b>（B のあいだに A を挟む）。
+    ただしここは「上下から SiPM で読む」ことが本題なので、
+    <code>read each one out with SiPMs at both ends</code> と<b>読み出しの話として言う</b>方が
+    測定の意図が伝わります。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>a student</code> → <code>They</code>
+    で人数が入れ替わる</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">a student</span> segmented a plastic scintillator … <span class="bad">They</span>
+    built a detector based on <span class="bad">these cosmic detectors</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">One student</span> … <span class="good">The same team then stacked</span>
+    those segmented cubes …
+  </span></div>
+  <div class="why">
+    <code>a student</code>（1 人）で始めて <code>They</code>（複数）で受けているので、
+    <b>同じ人の話なのか別のチームなのかが分かりません</b>。
+    どちらかに統一するか、<code>The same team</code> と<b>明示して繋ぐ</b>のが安全です。
+    <br>
+    <code>these cosmic detectors</code> の <code>cosmic detector</code> という語は英語にありません
+    （宇宙を検出する装置になってしまいます）。<code>cosmic-ray detectors</code> です
+    （<a href="#s1">§1-B</a>）。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>piling</code> → <code>stacking</code></div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    by <span class="bad">piling</span> the scintillator cubes in a
+    <span class="bad">5x5x5 grid</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">stacked</span> those cubes into a
+    <span class="good">5 by 5 by 5 array</span> —
+    <span class="good">one hundred and twenty-five channels</span>, built by school students
+  </span></div>
+  <div class="why">
+    <code>pile</code> は<b>無秩序に積み上げる</b>（洗濯物の山）語で、
+    整列した構造には使いません。<b>規則的に積むのは <code>stack</code></b>。
+    <br>
+    <code>grid</code> は 2 次元の格子を指すことが多いので、3 次元の検出器配列なら
+    <code>array</code> が適切です。読み上げるときは
+    <b><code>five by five by five</code></b> と言ってください（<code>5x5x5</code> は表記です）。
+    <br>
+    そして<b>125 チャンネルという数字を口に出す</b>ことを強く勧めます。
+    高校生が 125 チャンネル読み出したという事実は、この聴衆には
+    <b>この発表で一番驚かれる数字</b>になり得ます。埋もれさせるのは損です。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>目的の言い方 —
+    <code>which scintillator detects radiation</code></div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">To identify which scintillator detects radiation</span>,
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    One student wanted to know
+    <span class="good">which segment a particle had passed through</span>, so …
+  </span></div>
+  <div class="why">
+    分割したのは 1 個のシンチレータなので、<code>which scintillator</code> だと
+    「複数ある検出器のうちどれか」に読めてしまいます。<b>分割後の一片は
+    <code>segment</code></b> と呼ぶのが適切です。
+    <br>
+    時制も、通過は測定より前の出来事なので <code>had passed through</code>（過去完了）が自然です。
+    <br>
+    <code>To identify …, a student …</code> という目的節の前置は硬いので、
+    <code>wanted to know …, so …</code> と<b>動機から入る</b>と口頭発表らしくなり、
+    生徒が自分で問いを立てたことも伝わります。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.26 ---- -->
+<section class="para" id="p26">
+<h3 class="sub"><span class="ln">l.26</span>加速器を使わせる仕組み</h3>
+<div class="src"><span class="lb">原文</span>
+  After building these original detectors, the students wanted to use an accelerator to test them.
+  We provide opportunities to use accelerator facilities through various collaborations, allowing
+  students to use heavy ions, electrons, and neutrons to test their setups. Students write a
+  proposal detailing their ideas and plans for the detectors, and selected groups are granted
+  access to these facilities.
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>修飾が三重に積み上がっている</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">We provide opportunities to use accelerator facilities through various
+    collaborations, allowing students to use heavy ions, electrons, and neutrons to test their
+    setups.</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Through our collaborations, we get them beam time:</span>
+    <span class="good">heavy ions, electrons, neutrons.</span>
+  </span></div>
+  <div class="why">
+    原文は <code>opportunities to use</code>（不定詞）→ <code>through …</code>（前置詞句）
+    → <code>allowing …</code>（分詞）→ <code>to test …</code>（不定詞）と
+    <b>修飾が 4 段重なっていて</b>、耳で聞くと文の終わりが見えません。
+    <br>
+    そして<b>この聴衆に一番速く届く言い方は <code>beam time</code> です</b>。
+    加速器の人にとって「ビームタイムを取る」は日常語なので、
+    <code>we get them beam time</code> の 5 語で全部伝わります。
+    <code>various</code> も <code>our</code> で置き換えられます（<a href="#s1">§1-F</a>）。
+    <br>
+    <code>use heavy ions</code> は粒子を「使う」形になっていて少し不自然です。
+    <code>heavy ions, electrons, neutrons</code> と<b>ビームの種類を列挙するだけ</b>にすると
+    リズムも出ます。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>are granted access</code> →
+    <code>get the beam</code>／査読があることを言う</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    Students write a proposal detailing their ideas and plans for the detectors, and selected
+    groups <span class="bad">are granted access to these facilities</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    The students write a proposal setting out the idea and the measurement plan,
+    <span class="good">it is reviewed</span>, and the selected groups
+    <span class="good">get the beam</span>.
+  </span></div>
+  <div class="why">
+    <code>are granted access to these facilities</code> は施設の利用規約の言い方で、硬いです。
+    <code>get the beam</code> / <code>get beam time</code> なら一言で済みます。
+    <br>
+    そして<b><code>it is reviewed</code> の 3 語を足すことを勧めます</b>。
+    「生徒がプロポーザルを書き、審査を通ったものが採択される」という
+    <b>研究者と同じ手順を踏んでいる</b>という点が、この聴衆にとっての驚きどころです。
+    いまの原文だと <code>selected groups</code> の一語に埋もれています。
+    <br>
+    <code>these original detectors</code> の <code>original</code> は
+    <a href="#p18">l.18</a> と同じ問題です。<code>something of their own</code> などに。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.28 ---- -->
+<section class="para" id="p28">
+<h3 class="sub"><span class="ln">l.28</span>IPPOG Global Cosmics</h3>
+<div class="src"><span class="lb">原文</span>
+  We also participate in the IPPOG Global Cosmics network, a cosmic ray outreach group consisting
+  of over 19 countries. We share ideas and progress at the IPPOG steering group meetings twice a
+  year.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>自分の役割を過小に言っている</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    We also <span class="bad">participate in</span> the IPPOG Global Cosmics network
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    We also <span class="good">coordinate</span> IPPOG's Global Cosmic group
+  </span></div>
+  <div class="why">
+    <code>participate in</code> は「参加している（一員である）」で、
+    <b>取りまとめている立場は伝わりません</b>。台本
+    （<code>script.html</code>）では <code>I coordinate IPPOG's Global Cosmic group</code> と
+    言っており、そちらが実態だと思われます。
+    <br>
+    <b>この聴衆の前で一番効く肩書きを自分から下げてしまっている</b>のがもったいない箇所です。
+    「ネットワークに参加している一団体」と「ネットワークを回している人」では、
+    このあとの「一緒にやりましょう」という誘いの説得力が変わります。
+    <code>coordinate</code> / <code>lead</code> / <code>chair</code> のどれかに。
+    <br>
+    グループ名の表記も台本と揺れています（<a href="#s4">§4</a>）。どちらかに統一してください。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>over 19 countries</code> という
+    数え方をしない</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    a cosmic ray outreach group <span class="bad">consisting of over 19 countries</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">a network of cosmic-ray outreach groups in nineteen countries</span>
+  </span></div>
+  <div class="why">
+    ① <b><code>over 19</code> は英語として不自然です。</b><code>over</code> は
+    <code>over 20</code>, <code>over 100</code> のように<b>切りの良い数</b>に付けます。
+    19 のような数に <code>over</code> を付けると「なぜ 19 が基準？」と引っかかり、
+    かえって数字が怪しく聞こえます。<b><code>nineteen countries</code> と言い切る</b>か、
+    多めに言いたいなら <code>more than twenty</code> に。
+    <br>
+    ② <b><code>a group consisting of countries</code> も噛み合いません。</b>
+    グループを構成するのは国ではなく団体や人です。
+    <code>a network of outreach groups in nineteen countries</code> なら
+    「19 カ国にある団体のネットワーク」と正しく言えます。
+    <br>
+    ③ <code>cosmic ray</code> → <code>cosmic-ray</code>（<a href="#s1">§1-B</a>）。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>「年 2 回」が共有の頻度に読める</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    We share ideas and progress at the IPPOG steering group meetings
+    <span class="bad">twice a year</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    We share ideas and progress at the IPPOG
+    <span class="good">steering-group meetings, which are held twice a year</span>.
+  </span></div>
+  <div class="why">
+    文末の <code>twice a year</code> が動詞 <code>share</code> に掛かって、
+    <b>「共有するのは年 2 回だけ」</b>と読めます。実際は
+    <b>会議が年 2 回</b>という意味のはずなので、関係節で会議に結び付けてください。
+    <br>
+    <code>steering group meetings</code> は <code>steering-group meetings</code> と
+    ハイフンを入れると読みやすくなります（<a href="#s1">§1-B</a>）。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.30 ---- -->
+<section class="para" id="p30">
+<h3 class="sub"><span class="ln">l.30</span>International Cosmic Day と太陽イベント</h3>
+<div class="src"><span class="lb">原文</span>
+  International Cosmic Day is one of the main events of this network. In 2025, over 100 groups
+  from 28 countries participated. A great example of this network in action was when students
+  discovered a decrease in cosmic rays due to a solar flare—a global phenomenon rather than a
+  local one. Japanese students and Chicago students both observed it, collaborated through the
+  Global Cosmics network, and shared and analyzed the data together to confirm that the decrease
+  happened across various locations.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>減少の原因はフレアではなく CME</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    a decrease in cosmic rays <span class="bad">due to a solar flare</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">a coronal mass ejection hit the Earth, and its magnetic field pushed
+    galactic cosmic rays away from us</span>. The muon rate at ground level dropped —
+    <span class="good">a Forbush decrease</span>.
+  </span></div>
+  <div class="why">
+    <b>物理の因果が違います。</b>フォーブッシュ減少を起こすのは<b>CME（コロナ質量放出）が
+    運んでくる磁場</b>で、フレアそのものではありません。フレアと CME は同時に起きることが
+    多いだけで、別の現象です。<b>この聴衆には確実に伝わってしまう種類のずれ</b>なので、
+    ここは直しておくべきです。
+    <br>
+    さらに<b><code>Forbush decrease</code> という名前を出してください</b>。
+    現象に正式な名前で言及するだけで「生徒が本物の物理をやっている」ことが伝わりますし、
+    聴衆は説明を待たずに理解できるので<b>時間も節約できます</b>。
+    <br>
+    なお台本（<code>script.html</code>）では 2024 年 5 月の G5 磁気嵐として説明されています。
+    どの事象の話かは<a href="#s4">§4</a>で確認してください。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>discovered</code> は過大主張</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    students <span class="bad">discovered</span> a decrease in cosmic rays
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    students <span class="good">detected</span> it
+    <span style="opacity:.72">（<span class="good">caught</span> /
+    <span class="good">observed</span> も可）</span>
+  </span></div>
+  <div class="why">
+    <code>discover</code> は<b>「未知のものを発見する」</b>です。フォーブッシュ減少は
+    1930 年代から知られた現象なので、<code>discovered</code> と言うと
+    <b>「先行研究を知らないのかな」</b>と受け取られてしまいます。
+    <br>
+    生徒がやったのは<b>既知現象を自分の装置で捉えたこと</b>で、それ自体が十分すごい話です。
+    <code>detected</code> / <code>caught</code> と正確に言った方が、
+    かえって<b>信用が上がって成果が大きく聞こえます</b>。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>「日本の生徒」と「シカゴの生徒」の対応がずれる</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">Japanese students and Chicago students</span> both observed it
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Students in Japan and students in Chicago</span> each detected it,
+    independently, <span class="good">on opposite sides of the Pacific</span>.
+  </span></div>
+  <div class="why">
+    <code>Japanese students</code>（国籍）と <code>Chicago students</code>（都市）で
+    <b>並べている軸が違う</b>ため、対句になっていません。
+    <code>students in Japan and students in Chicago</code> と<b>場所で揃える</b>と、
+    「離れた 2 地点で」という論点にも直結します。
+    <br>
+    <code>across various locations</code> は情報が無い言い方です（<a href="#s1">§1-F</a>）。
+    <b><code>on opposite sides of the Pacific</code></b> にすると距離が絵として見え、
+    「ローカルな現象ではない」という主張が一気に強くなります。
+    <br>
+    <code>independently</code> を入れるのも効きます。<b>独立に観測した</b>ことが、
+    グローバルな現象であることの証拠だからです。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span><code>A great example … was when</code> が緩い</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">A great example of this network in action was when</span> students …
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">And here is what the network can do.</span> In May 2024, …
+  </span></div>
+  <div class="why">
+    <code>An example was when …</code> は口語では出ますが、<b>主語が抽象名詞で動詞が弱い</b>ため
+    山場の入口としては物足りません。ここは発表のクライマックスに繋がる場所なので、
+    <b>短く言い切って場面を切り替える</b>方が効果的です。
+    <br>
+    <code>In 2025, over 100 groups</code> の数字は、正確な値を言った方が信用されます
+    （<a href="#s4">§4</a>）。<code>over 100</code> より <code>a hundred and twelve</code>。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.32 ---- -->
+<section class="para" id="p32">
+<h3 class="sub"><span class="ln">l.32</span>生徒の国際交流</h3>
+<div class="src"><span class="lb">原文</span>
+  Japanese students tend to be very shy and often hesitate to communicate with students from
+  other countries. In this case, however, they were highly motivated to get data and results from
+  each country, making it an excellent opportunity for international communication and exchange.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>国民性の一般化は国際聴衆の前では効き方が変わる</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">Japanese students tend to be very shy</span> and often hesitate to
+    communicate with students from other countries.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Many of our students are shy about speaking English</span>;
+    normally they would never start a conversation with students abroad.
+  </span></div>
+  <div class="why">
+    英語の問題というより<b>受け取られ方</b>の問題です。<code>Japanese students tend to be
+    very shy</code> は<b>国民性の断定</b>として響き、国際的な聴衆の中には
+    国民性の一般化に敏感な人がいます。せっかくの良いエピソードの入口で、
+    余計な引っかかりを作る必要はありません。
+    <br>
+    言いたいのは「日本人だから」ではなく<b>「英語で話す自信がなかった生徒が、
+    データという口実を得て話し始めた」</b>ということだと思います。それなら
+    <code>our students</code>（＝自分が見てきた生徒たち）に限定し、
+    <b>語学の自信の話に寄せる</b>方が正確で、しかも共感されます。
+    どの国の教員にも「うちの生徒も同じだ」と思ってもらえる話になります。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>抽象名詞で締めると印象が残らない</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    they were highly motivated to get data and results <span class="bad">from each country</span>,
+    <span class="bad">making it an excellent opportunity for international communication and
+    exchange</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    But they wanted that data.
+    <span class="good">The data gave them a reason to talk.</span>
+    <span class="good">That is the part I did not expect.</span>
+  </span></div>
+  <div class="why">
+    <code>an excellent opportunity for international communication and exchange</code> は
+    <b>助成金の報告書の語彙</b>です。文法は正しいのですが、抽象名詞が 3 つ並ぶため
+    <b>聞き終えた瞬間に消えます</b>。
+    <br>
+    ここは発表の中でも<b>人間の話ができる数少ない場所</b>なので、
+    「データが、話しかける口実になった」のように<b>具体的で短い一文</b>に落とす方が
+    ずっと残ります。<code>That is the part I did not expect.</code> のような
+    <b>語り手の実感</b>を一言添えると、聴衆は自分の生徒を思い浮かべます。
+    <br>
+    <code>from each country</code> は、実際には日本とシカゴの 2 グループなので
+    <code>from the other group</code> の方が正確です。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.34 ---- -->
+<section class="para" id="p34">
+<h3 class="sub"><span class="ln">l.34</span>世界展開とダカール</h3>
+<div class="src"><span class="lb">原文</span>
+  We want to broaden this cosmic ray outreach to more countries. On my way to the conference in
+  Natal, I visited Dakar in Senegal, where I gave a lecture, introduced the detectors, and
+  explained how to use them. I left one detector set there, and Senegal is now a partner in our
+  cosmic group. They already have the setup to start measuring cosmic rays and sharing data with
+  our communities. After this conference, I plan to visit Venezuela and Dominica to broaden this
+  network even further.
+</div>
+
+<div class="warnbox">
+  <div class="wt">訪問先の国名を確認してください</div>
+  <code>Venezuela and Dominica</code> となっていますが、台本
+  （<code>script.html</code>）とこのリポジトリの構成からは
+  <b>Argentina（ネウケン）</b>と<b>the Dominican Republic（サントドミンゴ）</b>と読めます。
+  詳細は<a href="#s4">§4</a>。<b>Dominica と the Dominican Republic は別の国</b>なので、
+  取り違えたまま話すと現地の関係者に対して失礼になり得ます。
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>broaden … to</code> のコロケーション</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    We want to <span class="bad">broaden this cosmic ray outreach to more countries</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    We want to <span class="good">take this to more countries</span>.
+    <span style="opacity:.72">（<span class="good">extend this to</span> も可）</span>
+  </span></div>
+  <div class="why">
+    <code>broaden</code> は<b>範囲や視野そのものを「広げる」</b>語で、
+    <code>broaden our scope</code> のように使います。<b>行き先を示す <code>to</code> は取りません</b>。
+    場所に届ける話なら <code>take … to</code>（持っていく）／
+    <code>extend … to</code>（拡張する）。
+    <br>
+    <code>take this to more countries</code> は、実際に<b>自分が検出器を運んでいる</b>この発表の
+    内容にもぴったり合います。
+    <br>
+    同じ語が最後の文にも出ています（<code>to broaden this network even further</code>）。
+    そちらは <code>to grow the network further</code> などに。
+  </div>
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span>partner になるのは国ではなく団体</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    <span class="bad">Senegal is now a partner in our cosmic group</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">the group in Dakar is now a partner in our network</span>
+  </span></div>
+  <div class="why">
+    <code>Senegal is now a partner</code> だと<b>国家間の協定</b>のように聞こえます。
+    実際に連携しているのは現地の学校や団体なので、
+    <code>the group in Dakar</code> / <code>the team there</code> と主体を正確に言ってください。
+    <b>過大に聞こえる言い方は、かえって疑われます。</b>
+    <br>
+    <code>our cosmic group</code> は正式名で <code>our Global Cosmics network</code> か、
+    単に <code>our network</code>。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>細部を詰める</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    On my way to <span class="bad">the conference in Natal</span> … I left
+    <span class="bad">one detector set</span> there … sharing data with
+    <span class="bad">our communities</span>. They already
+    <span class="bad">have the setup to start measuring</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    On my way to <span class="good">this conference</span> … I left
+    <span class="good">a full detector kit</span> behind … and to share data with
+    <span class="good">the rest of the network</span>. They
+    <span class="good">are already set up to measure</span>.
+  </span></div>
+  <div class="why">
+    <code>the conference in Natal</code> … <b>いまナタールで話している</b>ので、
+    <code>this conference</code> の方が自然で、しかも「ここに来る途中で」という
+    臨場感が出ます。
+    <br>
+    <code>one detector set</code> … <code>set</code> は曖昧なので
+    <code>a full detector kit</code>（一式）。<code>left … behind</code> と
+    <code>behind</code> を付けると「置いてきた」が明確になります。
+    <br>
+    <code>our communities</code> … 複数形だと「複数のコミュニティ」になって焦点がぼけます。
+    <code>the rest of the network</code>（ネットワークの他のみんな）が言いたいことに近いはずです。
+    <br>
+    <code>have the setup to start measuring</code> … 名詞 <code>setup</code> より
+    <b>形容詞的な <code>be set up to …</code></b> の方が英語らしく、短くなります。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.36-39 ---- -->
+<section class="para" id="p36">
+<h3 class="sub"><span class="ln">l.36–39</span>Take-home messages</h3>
+<div class="src"><span class="lb">原文</span>
+  I have two main take-home messages from my talk:<br>
+  1. Student-built detectors are an excellent way to conduct cosmic ray outreach. Detectors are
+  often a "black box" to students, but when they build them themselves, they truly understand how
+  they work. They can take measurements on their own and start to innovate the technology.<br>
+  2. Cosmic rays are a fantastic tool for student exchange across different countries.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>innovate</code> は目的語を取らない</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    They can take measurements on their own and start to
+    <span class="bad">innovate the technology</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    and then they can measure on their own, and
+    <span class="good">start improving the instrument themselves</span>.
+  </span></div>
+  <div class="why">
+    <b><code>innovate</code> は基本的に自動詞</b>で、<code>innovate something</code> という
+    形は取りません（<code>We need to innovate.</code> のように単独で使います）。
+    「技術を改良する」なら <code>improve</code> / <code>develop</code> /
+    <code>push the technology forward</code>。
+    <br>
+    <code>the technology</code> より <code>the instrument</code> の方が、
+    ここで言っている「検出器そのもの」に近く具体的です。
+    <br>
+    最後の締めなので <code>themselves</code> を置いて<b>「自分たちで」を強調</b>すると、
+    メッセージ 1 の主張（作れば理解できる）が閉じます。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>締めの語を軽くする</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    two main take-home messages <span class="bad">from my talk</span> …
+    an excellent way to <span class="bad">conduct</span> cosmic ray outreach …
+    a fantastic tool for <span class="bad">student exchange across different countries</span>
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">Two take-home messages.</span> …
+    an excellent tool <span class="good">for outreach</span> …
+    a fantastic way <span class="good">to connect students across borders</span>
+  </span></div>
+  <div class="why">
+    <code>from my talk</code> … 自分の発表の中で言っているので<b>自明で冗長</b>です。
+    <code>Two take-home messages.</code> と<b>体言止めで置く</b>と、
+    スライドの見出しと呼応して締まります。
+    <br>
+    <code>conduct outreach</code> … 通じますが <code>conduct</code> は硬い語です。
+    英語圏のアウトリーチ関係者は普通に <code>do outreach</code> と言います。
+    <br>
+    <code>student exchange</code> … <b>英語では「交換留学プログラム」の含みが強い</b>ので、
+    ここで言いたい「国をまたいだ生徒同士のつながり」とはずれます。
+    <code>connect students across borders</code> なら誤解が無く、
+    しかも<a href="#p3">冒頭の「宇宙線は国境を越えて降る」</a>と韻を踏みます。
+    <code>across different countries</code> の <code>different</code> は冗長なので落とせます。
+  </div>
+</div>
+</section>
+
+<!-- ---- l.41 ---- -->
+<section class="para" id="p41">
+<h3 class="sub"><span class="ln">l.41</span>締めの呼びかけ</h3>
+<div class="src"><span class="lb">原文</span>
+  I hope to connect many more country outreach groups. Please feel free to contact me so we can
+  discuss how to connect, share our work, and build these wonderful collaborations.
+</div>
+
+<div class="item" data-sev="must">
+  <div class="hd"><span class="sev must">要修正</span><code>many more country outreach groups</code>
+    の語順が壊れている</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    I hope to connect <span class="bad">many more country outreach groups</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    I would like to connect with
+    <span class="good">outreach groups in many more countries</span>.
+  </span></div>
+  <div class="why">
+    <code>country outreach groups</code> という名詞の連結は英語として解釈できません
+    （<code>country</code> が <code>outreach</code> を修飾する形になってしまう）。
+    <b>「もっと多くの国の」は <code>in many more countries</code> と後ろから</b>付けてください。
+    <br>
+    <code>connect</code> は「AとBを繋ぐ」の他動詞用法もありますが、
+    自分が相手と繋がる話なら <b><code>connect with …</code></b> です。
+  </div>
+</div>
+
+<div class="item" data-sev="nice">
+  <div class="hd"><span class="sev nice">提案</span>最後の依頼を具体化する</div>
+  <div class="was"><span class="tag">原文</span><span class="en">
+    Please feel free to contact me so we can <span class="bad">discuss how to connect</span>,
+    share our work, and build <span class="bad">these wonderful collaborations</span>.
+  </span></div>
+  <div class="now"><span class="tag">こう言う</span><span class="en">
+    <span class="good">So please come and talk to me.</span>
+    If you teach, <span class="good">I can get a detector to your classroom, free of charge.</span>
+    If you want a build workshop, we can do one.
+    <span class="good">And I will be here all week.</span>
+  </span></div>
+  <div class="why">
+    <b>いまの締めは、聴衆が何をすればいいか分かりません。</b>
+    <code>discuss how to connect</code> は「繋がり方を相談する」で、
+    <b>相談すること自体が用件</b>になっているため動きにくいのです。
+    <br>
+    <b>具体的な提供物を 1 つずつ挙げるのが最も効きます</b>——
+    「教員なら教室に検出器を送れる（無償で）」「ワークショップができる」
+    「今週はずっと会場にいる」。この 3 つを言うだけで、
+    <b>その場で声をかけてくる人の数が変わります</b>。
+    <br>
+    <code>Please feel free to contact me</code> は丁寧ですが距離があります。
+    <code>Please come and talk to me.</code> の方が、その場にいる人への呼びかけとして直接的です。
+    <br>
+    <code>these wonderful collaborations</code> … <code>these</code> の指すものが
+    まだ存在しない（これから作る）ので指示語が空回りしています。加えて
+    <code>wonderful</code> は物理の発表の締めとしては<b>やや甘い</b>語です。
+    <code>new collaborations</code> で十分です。
+  </div>
+</div>
+</section>
+
+<!-- ================= §3 PHYSICS ================= -->
+<h2 class="sec" id="s3"><span class="no">§3</span>物理の精度に関わる言い方</h2>
+<p class="lede">
+  文法ではなく<b>中身の正確さ</b>の話です。聴衆は物理の専門家なので、
+  ここがずれると装置や生徒の成果まで割り引いて聞かれてしまいます。
+  逆に<b>正しい用語を使うだけで信用が上がる</b>ので、費用対効果が一番高い直しです。
+</p>
+
+<ul class="adv">
+  <li>
+    <span class="t">発光の主語 <span class="ln">l.5</span></span>
+    <code>When a muon passes through, it emits luminescence light.</code> は
+    <b>「ミューオンが発光する」</b>と述べたことになります。光るのはシンチレータ。
+    用語も <code>scintillation light</code> が正解で、<code>luminescence light</code> は
+    重複した非慣用表現です。<b>この段落の中で一番先に直すべき箇所</b>。
+  </li>
+  <li>
+    <span class="t">フォーブッシュ減少の原因 <span class="ln">l.30</span></span>
+    <code>a decrease … due to a solar flare</code> → 原因は
+    <b>CME（コロナ質量放出）の磁場</b>です。フレアと CME は同時に起きやすいだけの別現象で、
+    銀河宇宙線を掃き出すのは CME 側。<code>a coronal mass ejection</code> か
+    <code>a geomagnetic storm</code> と言ってください。
+  </li>
+  <li>
+    <span class="t"><code>discovered</code> → <code>detected</code> <span class="ln">l.30</span></span>
+    フォーブッシュ減少は 1930 年代から知られた現象です。<code>discovered</code> は
+    <b>先行研究への無理解</b>に聞こえます。<code>detected</code> / <code>caught</code> に。
+    正確に言った方が成果は大きく聞こえます。
+  </li>
+  <li>
+    <span class="t">見かけの寿命 <span class="ln">l.16</span></span>
+    物質中で変わるのは<b>ミューオンの寿命ではなく、観測される見かけの寿命</b>です
+    （原子核捕獲が崩壊と競合するため）。<code>the apparent lifetime</code> と
+    一語入れるだけで、理解の深さが伝わります。
+  </li>
+  <li>
+    <span class="t">「関係を測る」ことはできない <span class="ln">l.13</span></span>
+    <code>measure the relationship between cosmic rays and altitude</code> →
+    測るのは<b>量</b>（計数率）、関係は<b>そこから求めるもの</b>。
+    <code>measure how the muon rate changes with altitude</code>。
+  </li>
+  <li>
+    <span class="t">分野の標準語に寄せる</span>
+    <code>environmental radiation</code> → <code>background radiation</code>、
+    <code>by the height of the signal</code> → <code>from the pulse height</code>、
+    <code>light up together</code> → <code>fire in coincidence</code>、
+    <code>5x5x5 grid</code> → <code>5 × 5 × 5 array</code>。
+    <b>用語が合っていると、細部を説明しなくても伝わるので時間も節約できます。</b>
+  </li>
+  <li>
+    <span class="t">名前を出すと得をする用語</span>
+    <code>Forbush decrease</code>（l.30）／<code>time-of-flight</code>（l.20）／
+    <code>muography</code>（l.15）／<code>nuclear muon capture</code>（l.16）。
+    いずれも原稿では説明だけで名前が出ていません。
+    <b>正式名称を言うのは、生徒が本物の物理をやっている証拠として機能します。</b>
+  </li>
+</ul>
+
+<!-- ================= §4 FACTS ================= -->
+<h2 class="sec" id="s4"><span class="no">§4</span>事実の食い違い（要確認）</h2>
+<p class="lede">
+  ここは英語の問題ではありません。<b>練習原稿と、台本 <code>script.html</code> や
+  リポジトリの内容が合っていない</b>箇所です。どちらが正しいかは私には判断できないので、
+  <b>確認してください</b>という提示に留めます。ただし 1 行目は本番前に必ず確認した方が良いです。
+</p>
+
+<div class="tscroll">
+<table class="chk">
+  <thead>
+    <tr><th>練習原稿</th><th>台本 / リポジトリ</th><th>見立て</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="a">Venezuela and Dominica<br><span style="font-weight:400;color:var(--muted)">（l.34）</span></td>
+      <td class="b"><code>script.html:641</code> は
+        <b>Neuquén, Argentina</b> と <b>Santo Domingo, Dominican Republic</b>。
+        リポジトリにも <code>argentina/</code>（ネウケン公開講演 2026-08-05〜09）がある</td>
+      <td><b>国名の取り違えの可能性が高い。</b>加えて
+        <b>Dominica と the Dominican Republic は別の国</b>で、後者は
+        <code>the</code> が必須です（<code>the Dominican Republic</code>）</td>
+    </tr>
+    <tr>
+      <td class="a">We also participate in … IPPOG<br><span style="font-weight:400;color:var(--muted)">（l.28）</span></td>
+      <td class="b"><code>script.html:351, 563</code> は
+        <code>I coordinate IPPOG's Global Cosmic group</code></td>
+      <td>役割の過小申告。<code>coordinate</code> なら誘いの説得力が上がります
+        （<a href="#p28">l.28 の指摘</a>）</td>
+    </tr>
+    <tr>
+      <td class="a">over 19 countries<br><span style="font-weight:400;color:var(--muted)">（l.28）</span></td>
+      <td class="b"><code>script.html:563</code> は <code>nineteen countries</code></td>
+      <td><code>over</code> を外して言い切る。19 に <code>over</code> は付けません</td>
+    </tr>
+    <tr>
+      <td class="a">over 100 groups from 28 countries<br><span style="font-weight:400;color:var(--muted)">（l.30）</span></td>
+      <td class="b"><code>script.html:564</code> は
+        <code>a hundred and twelve groups, from twenty-eight countries</code></td>
+      <td><b>112 と言い切る方が信用されます。</b>28 カ国は一致</td>
+    </tr>
+    <tr>
+      <td class="a">a decrease … due to a solar flare<br><span style="font-weight:400;color:var(--muted)">（l.30）</span></td>
+      <td class="b"><code>script.html:598, 608</code> は
+        2024 年 5 月の G5 磁気嵐と CME による説明</td>
+      <td>年（2025 と言っている ICD の話と混ざっていないか）と原因の
+        両方を確認。物理は<a href="#s3">§3</a></td>
+    </tr>
+    <tr>
+      <td class="a">an icebreaker traveling to the Antarctic Ocean<br><span style="font-weight:400;color:var(--muted)">（l.14）</span></td>
+      <td class="b"><code>script.html:480</code> は
+        <code>an icebreaker to both poles</code></td>
+      <td>南極のみか<b>両極</b>かを確認。両極なら
+        <code>to both poles</code> の方が話として強くなります</td>
+    </tr>
+    <tr>
+      <td class="a">IPPOG Global Cosmics network<br><span style="font-weight:400;color:var(--muted)">（l.28）</span></td>
+      <td class="b"><code>script.html</code> は
+        <code>IPPOG's Global Cosmic group</code></td>
+      <td>表記の揺れ。<b>どちらかに統一</b>してください
+        （Cosmic / Cosmics、group / network）</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= §5 DELIVERY ================= -->
+<h2 class="sec" id="s5"><span class="no">§5</span>話し方・構成のアドバイス</h2>
+<p class="lede">
+  文法ではなく<b>効き方</b>の話です。原稿の構成自体は良いので、以下は仕上げの調整です。
+</p>
+
+<ul class="adv">
+  <li>
+    <span class="t">「1 年以上」と「オンライン」は、必ず声に出す <span class="ln">l.7, 11</span></span>
+    この 2 語が<b>この発表の一番強い部分</b>で、いま原稿に入っていません
+    （<a href="#flow">→ 探究の流れ</a>）。<b>自宅で 1 年以上、ひとりで測り続けている</b>。
+    <b>その支えはほぼすべてオンラインの大学生メンター</b>。
+    この 2 つを言って初めて、l.9 の学会発表と論文が
+    <b>「すごい生徒がいた」ではなく「仕組みが効いている」</b>と聞こえます。
+    どちらも 1 文で足せます。<b>削るところを探してでも入れる価値があります。</b>
+  </li>
+  <li>
+    <span class="t">数字は丸めずに言う</span>
+    <code>over 100 groups</code> より <code>a hundred and twelve</code>、
+    <code>over 10 workshops</code> より実数、<code>over 19 countries</code> より
+    <code>nineteen</code>。<b>この聴衆は数字の扱い方で話者の信用を測ります。</b>
+    丸めると「盛っているのでは」と逆に疑われます。正確な数字は、それ自体が
+    「ちゃんと記録している」という証明になります。
+  </li>
+  <li>
+    <span class="t">「無償貸与」を早めに明言する <span class="ln">l.3, 5, 7</span></span>
+    原稿は <code>distribute</code>（配る）で通していますが、実態は無償貸与のはずです。
+    <b><code>we lend them, free of charge</code> と早い段階で言い切ってください。</b>
+    ここを落とすと<b>質疑がコストの話に流れます</b>（「1 台いくら？」「誰が払うの？」）。
+    先に潰しておけば、質疑を中身の話に使えます。
+  </li>
+  <li>
+    <span class="t">列挙の時制を揃える <span class="ln">l.13–24</span></span>
+    終わった生徒プロジェクトは<b>全部過去形</b>に。途中で現在進行形が挟まると
+    「これは別の、いま進んでいる話か？」と聞き手が一瞬迷います。
+    <b>現在形は「いま進行中」を強調したいところだけ</b>に取っておくと、対比として効きます。
+  </li>
+  <li>
+    <span class="t">国民性の一般化は避ける <span class="ln">l.32</span></span>
+    「日本人は内気」と断定せず、<b>「英語で話すのが不安だった生徒が、
+    データという口実を得て話し始めた」という個別の話</b>にしてください。
+    同じ内容が、より正確になり、しかも<b>どの国の教員にも「うちも同じだ」と
+    思ってもらえる話</b>になります。国際的な聴衆の前では、この差が大きく出ます。
+  </li>
+  <li>
+    <span class="t">抽象名詞で締めない <span class="ln">l.32, 41</span></span>
+    <code>international communication and exchange</code> /
+    <code>these wonderful collaborations</code> のような語で段落を終えると、
+    <b>聞き終えた瞬間に消えます</b>。具体物か具体的な行動で落としてください
+    （「データが話しかける口実になった」「今週はずっと会場にいる」）。
+  </li>
+  <li>
+    <span class="t">最後の依頼を具体化する <span class="ln">l.41</span></span>
+    「連絡ください」だけでは人は動きません。<b>提供できるものを 1 つずつ挙げる</b>のが
+    最も効きます——教室に検出器を送れる（無償）／ワークショップができる／今週は会場にいる。
+    <b>Education &amp; Outreach セッションで一番の勧誘ポイント</b>なので、ここは具体で。
+  </li>
+  <li>
+    <span class="t">埋もれている「効く数字」を拾う</span>
+    <b>125 チャンネル</b>（l.24 の 5×5×5）と<b>富士山頂で約 4 倍</b>（l.13）は、
+    いま説明の中に埋もれています。<b>どちらも口に出せば会場が反応する数字</b>です。
+    高校生が 125 チャンネル読み出したという事実は、この聴衆にとって
+    この発表で一番の驚きになり得ます。
+  </li>
+  <li>
+    <span class="t">「引き算の設計」を言葉にする <span class="ln">l.22</span></span>
+    アクリルに替える工夫は、<b>「シンチレーションを消すと、残るのはチェレンコフ光だけ」</b>
+    という引き算の設計が肝です。いまの原稿はこの一番面白い部分が言葉になっていません。
+    一節足すだけで、生徒の理解の深さが伝わります。
+  </li>
+</ul>
+
+<!-- ================= §6 REWRITE ================= -->
+<h2 class="sec" id="s6"><span class="no">§6</span>全文リライト案</h2>
+<p class="lede">
+  §2 の指摘をすべて当てた通し原稿です。<b>段落構成は原文のまま</b>にしてあります
+  （練習で身についた流れを壊さないため）。注釈も強調も入れていないので、
+  そのまま読み上げ練習に使えます。数字と国名は<a href="#s4">§4</a>の確認後に確定してください。
+</p>
+
+<div class="rw">
+
+<h4>l.1 · Opening</h4>
+<p>Today I want to tell you about our cosmic-ray outreach programme. It is built around a
+detector that students assemble themselves, and around a school network that is now growing
+worldwide.</p>
+
+<h4>l.3 · Why cosmic rays</h4>
+<p>Particle physics has always been a hard subject for outreach. The particles are invisible,
+and the equipment is out of reach — no school can put an accelerator in a classroom. Cosmic rays,
+however, offer one of the best ways in. They arrive everywhere, and students can measure them on
+their own, as long as they have a simple detector. So that is what we do: we lend detectors to
+students, free of charge, and let them run their own cosmic-ray research.</p>
+
+<h4>l.5 · The instrument</h4>
+<p>The detector is based on CosmicWatch, one of the most widely used classroom cosmic-ray
+detectors. It is simple: a plastic scintillator and a silicon photomultiplier. When a muon passes
+through the scintillator, the scintillator emits a flash of scintillation light. The SiPM converts
+those photons into an electrical pulse, and a microcontroller records it. If the pulse height
+exceeds a preset threshold, the board counts it as an event. And because the pulse height tells us
+how much energy was deposited, we can separate background radiation — gammas and betas — from
+cosmic-ray muons.</p>
+
+<h4>l.7 · They build it themselves</h4>
+<p>But we do not just hand the detectors over ready-made. The students build them. We run more
+than ten build workshops a year, with over three hundred students taking part. They assemble their
+own detector, take it home — and then they keep measuring. Not for an afternoon: many of them run
+their own cosmic-ray measurement at home for more than a year. That matters, because the detector
+is no longer a black box to them. They know exactly how it detects a muon — and the data is
+their own.</p>
+
+<h4>l.9 · Beyond the kit</h4>
+<p>And because they have a year of their own data, they start to modify the detector, and to
+design detectors of their own. Some of them have even taken those detectors to real beamlines,
+presented the results at conferences, and published them in peer-reviewed journals.</p>
+
+<h4>l.11 · Mentors</h4>
+<p>And they are not doing it alone. Almost all of that year is supported online: university-student
+mentors sit with them over the internet, week after week — and many of those mentors came through
+this very programme themselves and have come back to help. That is where the talks and the papers
+actually come from. Through that system, students are running a wide range of their own
+projects.</p>
+
+<h4>l.13–16 · Student projects</h4>
+<ul>
+  <li>One student, a keen climber, carried a detector up Mount Fuji and measured how the muon
+  rate changes with altitude — about a factor of four at the summit.</li>
+  <li>Another put a detector on board an icebreaker bound for the Southern Ocean, and tracked how
+  the geomagnetic cutoff rigidity changed with latitude.</li>
+  <li>One measured how much material was above them inside a building, from the attenuation of
+  the muon flux — muography, on a small scale.</li>
+  <li>And one measured the muon lifetime and nuclear muon capture, showing how the apparent
+  lifetime depends on the atomic number of the absorber.</li>
+</ul>
+
+<h4>l.18 · Gamma-ray tracker</h4>
+<p>Students also build their own hardware on top of the kit. One team built a gamma-ray tracker,
+replacing the plastic scintillator with caesium iodide blocks arranged in a triangle. From which
+arms fire in coincidence, they can reconstruct the direction the gamma rays came from.</p>
+
+<h4>l.20 · Time of flight</h4>
+<p>Another group used Lego to hold two detectors a fixed distance apart, and measured the speed
+of the muons by timing the coincidence between them — a time-of-flight measurement.</p>
+
+<h4>l.22 · Cherenkov light</h4>
+<p>Another team replaced the scintillator with plain acrylic. Acrylic does not scintillate, so the
+only light left is Cherenkov light — and that is what they set out to measure.</p>
+
+<h4>l.24 · Segmented, then 5 × 5 × 5</h4>
+<p>One student wanted to know which segment a particle had passed through, so they cut a plastic
+scintillator into five segments and read each one out with SiPMs at both ends. The same team then
+stacked those segmented cubes into a five by five by five array — one hundred and twenty-five
+channels, built by school students.</p>
+
+<h4>l.26 · Real beams</h4>
+<p>Once they have built something of their own, they want to test it in a real beam. Through our
+collaborations, we get them beam time: heavy ions, electrons, neutrons. The students write a
+proposal setting out the idea and the measurement plan, it is reviewed, and the selected groups
+get the beam.</p>
+
+<h4>l.28 · IPPOG Global Cosmics</h4>
+<p>We also coordinate IPPOG's Global Cosmic group — a network of cosmic-ray outreach groups in
+nineteen countries. We share ideas and progress at the IPPOG steering-group meetings, which are
+held twice a year.</p>
+
+<h4>l.30 · The storm</h4>
+<p>International Cosmic Day is the main event of that network. Last year, a hundred and twelve
+groups from twenty-eight countries took part. And here is what the network can do. In May 2024, a
+coronal mass ejection hit the Earth, and its magnetic field pushed galactic cosmic rays away from
+us. The muon rate at ground level dropped — a Forbush decrease. Students in Japan and students in
+Chicago each detected it, independently, on opposite sides of the Pacific. Then they got on a call
+together, shared their data, and confirmed that the same decrease was there in both datasets. Not
+a local effect — a global one.</p>
+
+<h4>l.32 · What I did not expect</h4>
+<p>And this is the part I did not expect. Many of our students are shy about speaking English;
+normally they would never start a conversation with students abroad. But they wanted that data.
+The data gave them a reason to talk.</p>
+
+<h4>l.34 · Going further</h4>
+<p>We want to take this to more countries. On my way to this conference I stopped in Dakar, in
+Senegal, where I gave a lecture, showed the detectors, and taught the local team how to use them.
+I left a full detector kit behind, and the group in Dakar is now a partner in our network — they
+are already set up to measure, and to share data with the rest of the network. After this
+conference I go on to Neuquén in Argentina, and Santo Domingo in the Dominican Republic.</p>
+
+<h4>l.36–39 · Take-home messages</h4>
+<p>Two take-home messages.</p>
+<p>First: a detector the students build themselves is an excellent tool for outreach. A detector
+is normally a black box; when they build it, they understand it — and then they can measure on
+their own, and start improving the instrument themselves.</p>
+<p>Second: cosmic rays are a fantastic way to connect students across borders.</p>
+
+<h4>l.41–43 · Close</h4>
+<p>I would like to connect with outreach groups in many more countries. So please come and talk to
+me. If you teach, I can get a detector to your classroom, free of charge. If you want a build
+workshop, we can do one. And I will be here all week.</p>
+<p>Thank you.</p>
+
+</div>
+
+<footer class="foot">
+  対象ファイル: <code>practice/practice.txt</code>（書き起こしは変更していません）·
+  照合先: <code>script.html</code>, <code>README.md</code>, <code>argentina/</code> ·
+  作成 2026-07-30<br>
+  行番号は <code>practice/practice.txt</code> のものです。
+  <a href="#s0">先頭に戻る</a>
+</footer>
+
+</div>
+
+<script>
+/* §2 の表示フィルタ。JS が無くても全項目が表示されたままになる（display の初期値は block）。 */
+(function () {
+  var body = document.body;
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.bar button[data-filter]'));
+
+  /* 件数をボタンに出す */
+  var must = document.querySelectorAll('.item[data-sev="must"]').length;
+  var nice = document.querySelectorAll('.item[data-sev="nice"]').length;
+  document.getElementById('nMust').textContent = must;
+  document.getElementById('nNice').textContent = nice;
+  document.getElementById('nAll').textContent = (must + nice) + ' 件';
+
+  function apply(filter) {
+    body.classList.remove('only-must', 'only-nice');
+    if (filter !== 'all') body.classList.add('only-' + filter);
+
+    btns.forEach(function (b) {
+      b.classList.toggle('on', b.dataset.filter === filter);
+    });
+
+    /* 表示項目が無くなった段落は見出しごと隠す。
+       先に .empty を全部外してから測る——隠れたままだと offsetParent が
+       常に null になり、'all' に戻しても復帰しなくなる。 */
+    var paras = document.querySelectorAll('.para');
+    Array.prototype.forEach.call(paras, function (p) { p.classList.remove('empty'); });
+    Array.prototype.forEach.call(paras, function (p) {
+      var items = p.querySelectorAll('.item');
+      var visible = Array.prototype.some.call(items, function (i) {
+        return i.offsetParent !== null;
+      });
+      if (items.length && !visible) p.classList.add('empty');
+    });
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.dataset.filter); });
+  });
+})();
+</script>
+
+</body>
+</html>

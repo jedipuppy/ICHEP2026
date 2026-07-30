@@ -21,7 +21,7 @@
   function sceneName(panel) { return panel.getAttribute('data-scene'); }
 
   /* ---------- 測定シミュレータ（レール下段） ----------
-     ENGINE.Sim は lecture.html 向けに条件ボタン列まで作ってしまうが、
+     ENGINE.Sim は legacy/lecture.html 向けに条件ボタン列まで作ってしまうが、
      lecture2 では条件はシーン側のボタン（階・角度・枚数・距離）が持つ。
      ここでは「測定時間 → 測る → 点が増える」だけに絞った版を作る。
      カウントは必ずポアソン、エラーバーは √N ÷ 測定時間。
@@ -143,6 +143,7 @@
   }
 
   var HINTS = {
+    's-cosmic': 'hint.cosmic',
     's-intro': 'hint.intro',
     's-floors': 'hint.floors',
     's-zenith': 'hint.zenith',
@@ -151,7 +152,7 @@
   };
 
   /* ---------- WebGL が無いときのフォールバック ----------
-     ① lecture.html の 2D SVG シーンを動的に読み込んで表示する
+     ① legacy/lecture.html の 2D SVG シーンを動的に読み込んで表示する
      ② それが駄目でも必ずリンクカードは出す（真っ白にはしない） */
   var FALLBACK_SRC = {
     's-intro': ['assets/js/scene-histogram.js', 'histogram'],
@@ -161,9 +162,9 @@
     's-distance': ['assets/js/scene-distance.js', 'distance']
   };
   var MANUAL = {
-    's-intro': 'lecture.html#intro', 's-floors': 'lecture.html#task-a',
-    's-zenith': 'lecture.html#task-b', 's-shield': 'lecture.html#task-c',
-    's-distance': 'lecture.html#task-d'
+    's-intro': 'legacy/lecture.html#intro', 's-floors': 'legacy/lecture.html#task-a',
+    's-zenith': 'legacy/lecture.html#task-b', 's-shield': 'legacy/lecture.html#task-c',
+    's-distance': 'legacy/lecture.html#task-d'
   };
   var loaded = {};
 
@@ -174,7 +175,7 @@
 
     var note = E.h('div', { class: 'gl-note' }, box);
     I.mark(E.h('p', {}, note), 'fb.note');
-    I.mark(E.h('a', { href: MANUAL[panel.id] || 'lecture.html' }, note), 'fb.link');
+    I.mark(E.h('a', { href: MANUAL[panel.id] || 'legacy/lecture.html' }, note), 'fb.link');
 
     var spec = FALLBACK_SRC[panel.id];
     if (!spec) return;
@@ -247,7 +248,7 @@
       /* 全シーンの手続きジオメトリを1本のバッファへ */
       var b = window.GL3.meshBuilder();
       Object.keys(REG).forEach(function (name) {
-        if (name.indexOf('s3-') !== 0) return;      /* lecture.html 側の登録は無視 */
+        if (name.indexOf('s3-') !== 0) return;      /* legacy/lecture.html 側の登録は無視 */
         if (REG[name].world) worlds[name] = REG[name].world(b);
       });
       window.GL3.setWorld(b.upload());

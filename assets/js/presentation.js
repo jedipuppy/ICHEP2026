@@ -41,6 +41,9 @@
   function setActive(i) {
     current = i;
     dots.forEach((d, k) => d.classList.toggle('active', k === i));
+    // published for CSS: the QR dock moves out of the way on the slides whose
+    // top-right corner already carries type (see .qr-dock in style.css)
+    if (sections[i]) document.body.dataset.slide = sections[i].id;
   }
 
   function observe() {
