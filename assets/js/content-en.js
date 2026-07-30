@@ -210,11 +210,11 @@ window.CONTENT.T = {
     'One block cut into layers, each wrapped in reflective tape and read out by the board on top — so the detector shows how deep a particle got, not just that it passed.',
 
   /* ---------- 5 · PUBLISHED ----------
-     Two of the detectors on the row above became papers this year, with a
-     school student as first author on each. Everything printed on the slide is
-     taken from the papers themselves (assets/misc/), NOT from the press
-     releases — the releases quote a draft's resolution and a yen price that
-     the published versions do not.
+     Where the student work ends up: two papers this year, with a school student
+     as first author on each. Sits after #accel in the deck. Everything printed
+     on the slide is taken from the papers themselves (assets/misc/), NOT from
+     the press releases — the releases quote a draft's resolution and a yen
+     price that the published versions do not.
 
      'papers.2.ref' is the one line here with a shelf life: the Physics
      Education paper is accepted but has no volume or DOI yet. When the version
