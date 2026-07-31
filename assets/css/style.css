@@ -1337,6 +1337,10 @@ body[data-slide="model"] .qr-dock { top: auto; bottom: 12px; right: auto; left: 
 .rtag[data-side="b"] b { top: 1.4cqw;   left: 50%; transform: translateX(-50%); }
 
 /* ══════════ 8 · STORM ══════════ */
+
+/* .chips / .chip は 2026-07-31 に #storm から外した。archive/ の方針どおり
+   CSS は消さずに残してある —— 消すと戻すのが「貼り直し」でなく「作り直し」に
+   なるため。いま使っているのは archive/2026-07-31-storm-chips/ だけ。 */
 .chips { display: flex; gap: 12px; flex-wrap: wrap; flex: none; }
 .chip {
   border: 2px solid var(--yellow);
@@ -1346,21 +1350,40 @@ body[data-slide="model"] .qr-dock { top: auto; bottom: 12px; right: auto; left: 
   font-size: var(--fs-cap);
   font-weight: 700;
 }
-.storm-stage { display: grid; grid-template-columns: 1.62fr 1fr; gap: clamp(14px, 2vw, 30px); }
+/* チャートがこのスライドの主役なので、右の写真＋締め文より広く取る。
+   1.62fr から広げた（チャート幅 931 -> 1020px）。これ以上振ると右の
+   photo-card が縦長になりすぎて Zoom の顔が潰れる。 */
+.storm-stage { display: grid; grid-template-columns: 2.1fr 1fr; gap: clamp(14px, 2vw, 30px); }
 .storm-side { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
 .storm-side .photo-card { flex: 1; }
 .storm-side .closing { margin-top: auto; text-align: left; max-width: none; }
 
 /* ══════════ 9 · TOUR ══════════ */
 /* the map IS the slide here: it spans the whole frame, edge to edge, and the
-   heading and closing line ride on top of it. Overlap is intentional — the
-   land mass under the text is empty ocean at the sizes we ship. */
+   heading and closing line ride on top of it. Overlap with the OCEAN is
+   intentional — but not with the land or the photo bubbles.
+
+   The map SVG is viewBox="0 42 1000 372" (aspect 2.69) inside a 16:9 box, so
+   with the default xMidYMid it is width-bound and gets centred vertically —
+   which parked the top row of photo bubbles directly under the heading. The
+   top inset pushes the whole map below the header block instead of letting it
+   float up into it; the bottom inset keeps it clear of the closing line.
+   Measured: bubbles used to sit at y=193/217 against a header running to
+   y=367.
+
+   26%/3% was picked by sweeping both insets at 1366x768, 1600x900 and
+   1920x1080: it is the largest map that clears the heading at the top AND the
+   closing line at the bottom at every one of them. Going to 28%/3% or 30%/3%
+   puts the lowest photo bubble back on top of the closing line at 1366x768. */
 #tour .inner { position: static; }
 #tour .stage {
   position: absolute;
-  inset: 0;
+  inset: 26% 0 3% 0;
   z-index: 0;
 }
+/* the heading rides at the TOP of its row here, not baseline-aligned with the
+   lead — every pixel it drops is a pixel of map it covers */
+#tour .head-row { align-items: flex-start; }
 #tour-map { max-width: none; margin: 0; }
 /* text layers stay above the map, and the closing line stays pinned low */
 #tour .slide-head, #tour .tour-foot { position: relative; z-index: 2; }

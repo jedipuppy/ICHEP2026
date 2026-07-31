@@ -23,3 +23,4 @@
 |---|---|---|
 | 2026-07-25 | `#gap`「And it gives back real spectra.」スライド | [`2026-07-25-gap-spectra/`](2026-07-25-gap-spectra/) |
 | 2026-07-30 | `#research2` 上段「Citizen science, with real labs」 | [`2026-07-30-research2-citizen-science/`](2026-07-30-research2-citizen-science/) |
+| 2026-07-31 | `#storm` のチップ列（G5 / ~15% / ~4 days）と、見出しの語調 | [`2026-07-31-storm-chips/`](2026-07-31-storm-chips/) |

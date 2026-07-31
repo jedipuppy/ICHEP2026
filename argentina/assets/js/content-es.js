@@ -324,9 +324,12 @@ window.CONTENT.ES = {
 
   /* ---------- 11 · THE STORM ---------- */
   'storm.kicker': 'MAYO DE 2024',
-  'storm.title': 'Adolescentes vieron al Sol <span class="hl-red">empujar a la Galaxia</span>',
+  /* 英語版と同じく2行まで。伸ばすとチャートが縮む（content-en.js のコメント参照） */
+  'storm.title': 'Una tormenta solar, <span class="hl-red">dos continentes</span>',
   'storm.body':
     'El mundo miraba las auroras. Estudiantes de <b>Japón y Chicago</b> miraban sus detectores captar el <b>decrecimiento de Forbush</b> — a ambos lados del Pacífico.',
+  /* チップ列は 2026-07-31 に #storm から撤去。文言は archive/ の方針どおり残す。
+     いま使っているのは archive/2026-07-31-storm-chips/ だけ。 */
   'storm.chip.1': 'G5 — la más fuerte desde 2003',
   'storm.chip.2': 'caída de ~15 %',
   'storm.chip.3': '~4 días para recuperarse',
@@ -342,7 +345,7 @@ window.CONTENT.ES = {
   /* ---------- 12 · WORLD TOUR ---------- */
   'tour.kicker': 'DOS VERANOS, UNA VUELTA',
   'tour.title': 'Llevamos detectores <span class="hl-yellow">por todo el mundo</span>',
-  'tour.body': '<b>Dakar y Natal hechos. Neuquén hoy. Santo Domingo después.</b> Cada parada deja un detector y un equipo formado.',
+  'tour.body': '<b>Dakar y Natal hechos. Neuquén hoy. Santo Domingo después.</b> Cada parada deja un detector, un equipo formado y una facultad que lo sostiene.',
   'tour.legend.2026': '2026 · Dakar → Natal → Neuquén → Santo Domingo',
   'tour.legend.2025': '2025 · Hong Kong → Chiang Mai → Rangún',
   'tour.here': 'ESTAMOS ACÁ',

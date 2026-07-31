@@ -284,9 +284,18 @@ window.CONTENT.T = {
 
   /* ---------- 6 · THE STORM ---------- */
   'storm.kicker': 'MAY 2024',
-  'storm.title': 'Teenagers caught the Sun <span class="hl-red">pushing back the Galaxy</span>',
+  /* 2行に収まる長さで打ち止め。この見出しは3行を超えると .slide-head が伸びて
+     下のチャートの高さを直接削る（4行だとチャートが 535 -> 428px まで縮む）。
+     「students」は lead と closing の両方に出るので、見出しで背負わなくてよい。 */
+  'storm.title': 'One solar storm, <span class="hl-red">two continents</span>',
   'storm.body':
     'The world watched auroras. Students in <b>Japan and Chicago</b> watched their detectors catch the <b>Forbush decrease</b> — on both sides of the Pacific.',
+
+  /* チップ列は 2026-07-31 に #storm から撤去した。文言は archive/ の方針どおり
+     残してある（消すと戻すのが「貼り直し」でなく「作り直し」になるため）。
+     いま使っているのは archive/2026-07-31-storm-chips/ だけ。
+     ⚠ 戻すなら storm.chip.2 の「~15 %」は先に実測値を確定させること —
+     charts.js の再現図は 4.4–6.4 %、forbush-goes.svg の実データも 5〜6 % に見える。 */
   'storm.chip.1': 'G5 — strongest since 2003',
   'storm.chip.2': '~15 % dip',
   'storm.chip.3': '~4 days to recover',
@@ -297,10 +306,21 @@ window.CONTENT.T = {
   'storm.cap.zoom': 'Comparing results across the Pacific',
   'storm.closing': 'A free school experiment measured a solar eruption.',
 
-  /* ---------- 7 · WORLD TOUR ---------- */
+  /* ---------- 7 · WORLD TOUR ----------
+     'tour.body' carries the argument of the slide: a stop is not a hand-over,
+     it is a node the host institution takes on. The institutional half of that
+     claim is real and scheduled — the 2026 agendas put the visit in front of
+     the faculty deans, the university international-relations offices (mobility
+     agreements with Waseda) and the regional innovation agency, alongside the
+     detector workshop. Details in argentina/private/tour-2026-notes.md.
+
+     Deliberately says "deans", not "rectors": what the agendas actually book is
+     the Dean of Engineering at Comahue and the Faculty of Sciences authorities
+     at UASD. The Japanese embassy call is still pending confirmation, so it is
+     not claimed here. */
   'tour.kicker': 'TWO SUMMERS, ONE LAP',
   'tour.title': 'We deliver detectors <span class="hl-yellow">around the world</span>',
-  'tour.body': '<b>Dakar done. Natal today. Neuquén and Santo Domingo next.</b> Every stop leaves a detector and a trained team.',
+  'tour.body': '<b>Dakar done. Natal today. Neuquén and Santo Domingo next.</b> Every stop leaves a detector, a trained team, and a faculty that signed up to host it.',
   'tour.legend.2026': '2026 · Dakar → Natal → Neuquén → Santo Domingo',
   'tour.legend.2025': '2025 · Hong Kong → Chiang Mai → Yangon',
   'tour.here': 'YOU ARE HERE',
