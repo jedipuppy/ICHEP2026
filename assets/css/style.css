@@ -1849,6 +1849,17 @@ body[data-slide="model"] .qr-dock { top: auto; bottom: 12px; right: auto; left: 
   max-width: 100%;
   max-height: 100%;
 }
+/* the row the image(s) sit in. One image on its own behaves exactly as before;
+   with data-zoom-pair a second one joins it on the right. */
+.lb-imgs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
+  max-width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+}
 .lb-fig img {
   max-width: 100%;
   max-height: 82vh;
@@ -1862,6 +1873,15 @@ body[data-slide="model"] .qr-dock { top: auto; bottom: 12px; right: auto; left: 
   flex: 0 1 auto;
   min-height: 0;
   object-fit: contain;
+}
+/* paired view: the two share one row, so neither may take more than half of it.
+   The detector photos are landscape and the result plots are near-square, so
+   without the width cap the photo would eat the row and squash the plot. */
+.lb-imgs.is-pair img { max-width: calc(50% - clamp(6px, 1vw, 14px)); }
+@media (max-width: 900px) {
+  /* too narrow to read two plots side by side — stack them instead */
+  .lb-imgs.is-pair { flex-direction: column; }
+  .lb-imgs.is-pair img { max-width: 100%; max-height: 38vh; }
 }
 .lb-fig figcaption { flex: none; }
 .lb-fig figcaption {

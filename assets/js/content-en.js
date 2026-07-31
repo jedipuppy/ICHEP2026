@@ -197,7 +197,7 @@ window.CONTENT.T = {
      waits until somebody enlarges the photo. Two sentences at most: the
      lightbox caption is centred and capped at 80ch. */
   'research.zoo.note.1':
-    'Palm-sized, and an imaging detector rather than a counter: it maps <b>where</b> the radiation comes from, not just how much of it there is.',
+    'Palm-sized, and an imaging detector rather than a counter: it maps <b>where</b> the radiation comes from, not just how much of it there is. Beside it, what it returns — counts binned by position in x and y, so a source reads as a place instead of a number.',
   'research.zoo.note.2':
     'A counter wired into a cloud chamber’s camera. When a particle crosses it, the shutter fires — so the photograph catches the track instead of an empty chamber.',
   'research.zoo.note.3':
@@ -205,9 +205,19 @@ window.CONTENT.T = {
   'research.zoo.note.4':
     'Two counters a fixed distance apart, on a LEGO stand. The few nanoseconds between their pulses give the particle’s speed.',
   'research.zoo.note.5':
-    'An acrylic block wrapped in foil. Only particles faster than light travels in acrylic make Cherenkov light in it, so the block picks out the fast ones and ignores the rest.',
+    'An acrylic block wrapped in foil. Only particles faster than light travels in acrylic make Cherenkov light in it, so the block picks out the fast ones and ignores the rest. Beside it, the pulse from the acrylic next to one from a plastic scintillator on the same time axis.',
   'research.zoo.note.6':
-    'One block cut into layers, each wrapped in reflective tape and read out by the board on top — so the detector shows how deep a particle got, not just that it passed.',
+    'One block cut into layers, each wrapped in reflective tape and read out from both ends — so the detector shows how deep a particle got, not just that it passed. Beside it, the two readouts plotted against each other, one point per event.',
+
+  /* alt text for the measurement shown alongside each detector (data-zoom-pair).
+     Kept descriptive rather than interpretive — these say what is plotted, not
+     what it proves. */
+  'research.zoo.res.1':
+    'Two-dimensional map of counts against position in x and y in millimetres, with the counts concentrated in one region of the frame',
+  'research.zoo.res.5':
+    'Two pulses on the same microsecond time axis, one labelled scintillator and one labelled acryl, plotted as voltage against time',
+  'research.zoo.res.6':
+    'Scatter of the two readout channels’ pulse heights against each other in volts, on a logarithmic colour scale',
 
   /* ---------- 5 · PUBLISHED ----------
      Where the student work ends up: two papers this year, with a school student

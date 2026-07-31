@@ -243,7 +243,7 @@ window.CONTENT.ES = {
      thumbnail: el rótulo de la diapositiva queda en una línea corta y la
      explicación espera a que alguien agrande la imagen. */
   'research.zoo.note.1':
-    'Cabe en la mano, y no es un contador sino un detector de imagen: muestra <b>de dónde</b> viene la radiación, no solo cuánta hay.',
+    'Cabe en la mano, y no es un contador sino un detector de imagen: muestra <b>de dónde</b> viene la radiación, no solo cuánta hay. Al lado, lo que entrega — cuentas agrupadas por posición en x e y, así una fuente se lee como un lugar y no como un número.',
   'research.zoo.note.2':
     'Un contador conectado a la cámara de una cámara de niebla. Cuando pasa una partícula, se dispara el obturador — así la foto agarra la traza y no una cámara vacía.',
   'research.zoo.note.3':
@@ -251,9 +251,18 @@ window.CONTENT.ES = {
   'research.zoo.note.4':
     'Dos contadores separados por una distancia fija, sobre un soporte de LEGO. Los pocos nanosegundos entre sus pulsos dan la velocidad de la partícula.',
   'research.zoo.note.5':
-    'Un bloque de acrílico envuelto en papel metalizado. Solo las partículas más rápidas que la luz en el acrílico generan luz Cherenkov, así que el bloque separa a las rápidas del resto.',
+    'Un bloque de acrílico envuelto en papel metalizado. Solo las partículas más rápidas que la luz en el acrílico generan luz Cherenkov, así que el bloque separa a las rápidas del resto. Al lado, el pulso del acrílico junto al de un centellador plástico sobre el mismo eje de tiempo.',
   'research.zoo.note.6':
-    'Un bloque cortado en capas, cada una envuelta en cinta reflectante y leída por la placa de arriba — el detector muestra hasta qué profundidad llegó la partícula, no solo que pasó.',
+    'Un bloque cortado en capas, cada una envuelta en cinta reflectante y leída por ambos extremos — el detector muestra hasta qué profundidad llegó la partícula, no solo que pasó. Al lado, las dos lecturas graficadas una contra otra, un punto por evento.',
+
+  /* texto alternativo de la medición que acompaña a cada detector
+     (data-zoom-pair): describe qué se grafica, no qué demuestra. */
+  'research.zoo.res.1':
+    'Mapa bidimensional de cuentas según la posición en x e y en milímetros, con las cuentas concentradas en una región del cuadro',
+  'research.zoo.res.5':
+    'Dos pulsos sobre el mismo eje de tiempo en microsegundos, uno rotulado centellador y otro acrílico, en voltaje contra tiempo',
+  'research.zoo.res.6':
+    'Dispersión de las alturas de pulso de los dos canales de lectura, una contra otra en volts, en escala de color logarítmica',
 
   /* ---------- 8 · PUBLISHED ----------
      Los títulos de los dos papers NO se traducen: están publicados en inglés y

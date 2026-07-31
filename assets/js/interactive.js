@@ -16,7 +16,7 @@
   window.OVERLAY_OPEN = false;
 
   /* ────────────── lightbox ────────────── */
-  let box, boxImg, boxCap, lastFocus = null;
+  let box, boxImg, boxPair, boxImgs, boxCap, lastFocus = null;
   /* images whose zoom view should be a different (or extra) file */
   let altSrc = null;
 
@@ -26,15 +26,24 @@
     box.hidden = true;
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
+    /* two <img> in a row: the second one only gets a src when the thumbnail
+       carries data-zoom-pair (detector on the left, its measurement on the
+       right). It stays in the DOM either way so opening a plain zoom does not
+       have to rebuild the figure. */
     box.innerHTML =
       '<button class="lb-close" type="button" aria-label="' + T()['ui.close'] + '">&times;</button>' +
-      '<figure class="lb-fig"><img alt=""><figcaption></figcaption></figure>';
+      '<figure class="lb-fig">' +
+        '<div class="lb-imgs"><img alt=""><img class="lb-second" alt="" hidden></div>' +
+        '<figcaption></figcaption>' +
+      '</figure>';
     document.body.appendChild(box);
-    boxImg = box.querySelector('img');
+    boxImgs = box.querySelector('.lb-imgs');
+    boxImg = boxImgs.querySelector('img');
+    boxPair = boxImgs.querySelector('.lb-second');
     boxCap = box.querySelector('figcaption');
 
     box.addEventListener('click', (e) => {
-      // clicking the backdrop (not the image) closes; clicking the image
+      // clicking the backdrop (not an image) closes; clicking the image
       // swaps to the alternate view when one exists
       if (e.target === boxImg && altSrc) {
         const cur = boxImg.getAttribute('src');
@@ -56,6 +65,20 @@
     boxImg.dataset.primary = src;
     boxImg.setAttribute('src', src);
     boxImg.setAttribute('alt', img.getAttribute('alt') || img.getAttribute('aria-label') || '');
+    /* data-zoom-pair puts a second image alongside the first instead of behind
+       a second click: the detector next to what it actually measured. Its alt
+       comes from data-zoom-pair-alt (a copy key, so it translates). */
+    const pair = img.dataset.zoomPair || null;
+    boxPair.hidden = !pair;
+    boxImgs.classList.toggle('is-pair', !!pair);
+    if (pair) {
+      boxPair.setAttribute('src', pair);
+      const pk = img.dataset.zoomPairAlt;
+      boxPair.setAttribute('alt', (pk && T()[pk]) || '');
+      if (pk && !T()[pk]) console.warn('missing zoom pair alt:', pk);
+    } else {
+      boxPair.removeAttribute('src');
+    }
     /* data-zoom-note names a copy key with the longer explanation. On the slide
        the thumbnail keeps its one-line label; enlarging it is what asks for more,
        so the note only exists here. */
@@ -73,6 +96,9 @@
     if (!box || box.hidden) return;
     box.hidden = true;
     boxImg.removeAttribute('src');
+    boxPair.removeAttribute('src');
+    boxPair.hidden = true;
+    boxImgs.classList.remove('is-pair');
     /* a latched map panel is still an open overlay — clearing this flat would
        hand the arrow keys back to the deck while the panel is on screen */
     window.OVERLAY_OPEN =
