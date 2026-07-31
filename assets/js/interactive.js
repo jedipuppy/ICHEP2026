@@ -77,7 +77,10 @@
       boxPair.setAttribute('alt', (pk && T()[pk]) || '');
       if (pk && !T()[pk]) console.warn('missing zoom pair alt:', pk);
     } else {
+      /* clear the alt too — a stale one on a src-less <img> renders as the
+         broken-image glyph with the previous description beside it */
       boxPair.removeAttribute('src');
+      boxPair.setAttribute('alt', '');
     }
     /* data-zoom-note names a copy key with the longer explanation. On the slide
        the thumbnail keeps its one-line label; enlarging it is what asks for more,
@@ -97,6 +100,7 @@
     box.hidden = true;
     boxImg.removeAttribute('src');
     boxPair.removeAttribute('src');
+    boxPair.setAttribute('alt', '');
     boxPair.hidden = true;
     boxImgs.classList.remove('is-pair');
     /* a latched map panel is still an open overlay — clearing this flat would

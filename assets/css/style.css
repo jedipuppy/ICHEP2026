@@ -1874,6 +1874,12 @@ body[data-slide="model"] .qr-dock { top: auto; bottom: 12px; right: auto; left: 
   min-height: 0;
   object-fit: contain;
 }
+/* The second image is hidden by CLASS, not by its `hidden` attribute: the
+   global `img { display: block }` up at the top of this file is an author rule
+   and so beats the UA sheet's `[hidden] { display: none }`. Left as `hidden` in
+   the DOM as well, for assistive tech — but this is what actually hides it. */
+.lb-second { display: none; }
+.lb-imgs.is-pair .lb-second { display: block; }
 /* paired view: the two share one row, so neither may take more than half of it.
    The detector photos are landscape and the result plots are near-square, so
    without the width cap the photo would eat the row and squash the plot. */
