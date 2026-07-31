@@ -113,6 +113,26 @@ python -m http.server 8765
 # → http://127.0.0.1:8765/index.html
 ```
 
+## PDF に焼く
+
+配布・印刷用に、1 枚 1 ページの PDF を書き出せる。
+
+```sh
+pip install playwright pymupdf pillow && playwright install chromium
+
+python tools/build_slides_pdf.py                        # → dist/ichep2026-slides.pdf
+python tools/build_slides_pdf.py argentina/index.html   # ネウケン版（英）
+python tools/build_slides_pdf.py argentina/index.html --lang es
+python tools/build_slides_pdf.py --png                  # 可逆（重くなる）
+```
+
+**スクリーンショットを綴じた PDF であって、テキスト PDF ではない。** 3D（WebGL）・
+粒子（canvas）・波形（SVG アニメ）は Chromium の印刷経路では再現されないため、
+`?static` で最終フレームに固めた画面をそのまま撮っている。文字は選択できない。
+
+焼いたあと PDF 自身を読み直して、ページ数・寸法・各ページに絵が載っているか
+（撮り損ねた単色ページが無いか）を検査し、落ちたら非ゼロで終了する。
+
 デッキと講習ページで使えるクエリ:
 
 - `?static` … アニメーションを止めて 1 フレームだけ描く（配布・印刷・スクショ用）

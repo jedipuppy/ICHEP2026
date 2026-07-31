@@ -30,6 +30,11 @@ assets/video/*
 !assets/video/disc-*.jpg
 !assets/video/SOURCES.md
 
+# ---- 書き出した配布用 PDF ----
+# tools/build_slides_pdf.py の出力。デッキから何度でも焼き直せるうえ 1 本 8 MB 前後
+# あるので、Git には入れない。配布のために置きたくなったら個別に追跡すること。
+dist/
+
 # OS / エディタが勝手に置くものだけを外す。
 # 動画以外の素材（画像・CAD・フォント）は使っていなくても丸ごと追跡する
 # （大きいものは .gitattributes で Git LFS に載せてある）。
