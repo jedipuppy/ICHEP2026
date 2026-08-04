@@ -1,0 +1,1651 @@
+/* ============================================================
+   intro.css — everything this deck adds on top of the shared
+   ../../assets/css/style.css.
+
+   Started as a copy of argentina/assets/css/intro.css (which styles the two
+   self-introduction slides #origin and #branches) and grows three things the
+   research talk needs: the opening #universe slide, the one layout all seven
+   research slides share, and the beat machinery steps.js drives.
+
+   ADDITIVE ONLY. Every selector here is new, so the ICHEP deck — whose
+   stylesheet this one is loaded after, and which is SHARED not copied — is
+   untouchable from this file.
+
+   Everything reuses the shared tokens (--blue, --red, --head, --fs-floor,
+   --radius, --shadow …). The rule that matters most is inherited too: nothing
+   may be set below --fs-floor. If a slide overflows, cut words — do not shrink
+   type. Where type is sized in cqw inside an aspect-locked frame, the figure
+   is chosen to land AT the floor on a 1920-wide frame (1.8cqw ≈ 34.5 px), the
+   same reckoning style.css:717 uses.
+   ============================================================ */
+
+/* ══════════ 日本語 ══════════
+   Neither bundled face has Japanese glyphs — Fredoka is Latin-only and Inter
+   carries Latin/Greek/Cyrillic. The repo forbids CDN loads, and a CJK webfont
+   is megabytes even subsetted, so Japanese falls through to whatever the
+   presenting machine has. Every desktop OS ships something usable:
+   Hiragino on macOS, Yu Gothic UI / Meiryo on Windows, Noto on Linux.
+
+   Fredoka and Inter stay FIRST in both stacks on purpose. Font fallback is
+   per-character, so the numbers, "CP", "CERN", the τ and the journal citations
+   keep the deck's own type and only the kana and kanji drop to the system
+   face. Hiragino Maru Gothic is listed ahead of the rest for headings because
+   it is round, like Fredoka; style.css:342 already reaches for it. */
+html[lang="ja"] {
+  --head: 'Fredoka', 'Hiragino Maru Gothic ProN', 'Yu Gothic UI', 'Yu Gothic',
+          'Noto Sans JP', 'Meiryo', system-ui, sans-serif;
+  --body: 'Inter', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic',
+          'Noto Sans JP', 'Meiryo', system-ui, sans-serif;
+}
+/* Japanese has no spaces, so the browser may break anywhere unless told the
+   kinsoku rules — `strict` keeps small kana, 「」 and 、。 off a line start.
+   word-break stays `normal` so a Latin run like "arXiv:2602.23487" is not
+   chopped mid-token. */
+html[lang="ja"] body {
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+/* Kanji at --fs-floor need a little more air between lines than Latin does,
+   and the deck's headline tracking was set for Fredoka's Latin. */
+html[lang="ja"] .slide p,
+html[lang="ja"] .slide li,
+html[lang="ja"] figcaption { line-height: 1.5; }
+html[lang="ja"] .slide h2,
+html[lang="ja"] .kicker { letter-spacing: .01em; }
+
+/* ══════════ 0 · BEATS ══════════
+   steps.js puts .on on every [data-step] whose number has been reached, and
+   .spent on the section once the last beat is up. A beat that has not arrived
+   is not merely invisible, it is inert — pointer-events:none — so a presenter
+   cannot click a link that is not on screen yet.
+
+   Deliberately the same easing and travel as .rv in style.css:206, so a beat
+   arriving mid-slide looks like the slide's own entrance continuing rather
+   than a different animation.
+
+   Scoped to .has-steps, which steps.js sets on <html>: with JS off nothing
+   would ever add .on, and every beat on the deck would be permanently blank.
+   Same escape hatch the <noscript> block in index.html gives .rv. */
+.has-steps [data-steps] [data-step] {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition: opacity .5s ease, transform .5s ease;
+}
+.has-steps [data-steps] [data-step].on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* a small "›" that tells the presenter this slide still has beats to give */
+.more {
+  position: absolute;
+  right: clamp(14px, 1.6vw, 32px);
+  bottom: clamp(10px, 1.4vh, 24px);
+  font-size: var(--fs-floor);
+  color: var(--muted-dark);
+  opacity: .45;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.more::after { content: ' ›'; }
+[data-steps].spent .more { opacity: 0; }
+
+/* ══════════ HERO — this deck's own opening ══════════
+   ../../assets/css/style.css:312-318 puts cover-sky.webp behind #hero and
+   styles #sky for the shared cosmic-ray canvas. Both are used by all three
+   decks, so neither is edited. This block loads afterwards and overrides the
+   background for this deck only; the canvas is #herofx so the shared #sky rule
+   never applies to it. See assets/js/herofx.js. */
+#hero {
+  background:
+    linear-gradient(rgba(6, 12, 26, .30), rgba(6, 12, 26, .60) 26%,
+                    rgba(6, 12, 26, .66) 58%, rgba(6, 12, 26, .80)),
+    url('../img/intro-hero-chamber.webp') center / cover no-repeat,
+    var(--navy);
+}
+#herofx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+/* ══════════ 1 · UNIVERSE — 13.8 billion years, then the question ══════════
+   Aspect-locked to the artwork's own 2000x1400 viewBox, the same idiom
+   #branches uses for its 16:9 (see the note there): captions are pinned to
+   places in a drawing, so they are positioned in % of the frame and sized in
+   cqw, never in viewport units. inline-size containment, never size —
+   below 1100px .slide becomes height:auto and size containment needs a
+   definite height to resolve. */
+#universe { display: flex; align-items: center; justify-content: center; background: #01202e; }
+.uscene {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  width: min(100%, calc(100vh * 10 / 7));
+  container-type: inline-size;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-w: 100%;
+}
+.uscene > * { position: absolute; }
+.uscene-bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The spotlight. A single scrim over the whole frame with an elliptical hole
+   masked out of it, so the era under discussion keeps its own colour and
+   everything else sinks. Moving --spot-x/--spot-w moves the hole; there is no
+   second copy of the artwork and nothing is re-rendered.
+
+   The scrim is #01202e, the artwork's own deepest blue, rather than black:
+   over a teal illustration black reads as a smear of dirt, while the artwork's
+   own darkest value reads as distance. */
+.uspot {
+  inset: 0;
+  background: #01202e;
+  opacity: .74;
+  pointer-events: none;
+  transition: -webkit-mask-position .85s ease, mask-position .85s ease,
+              opacity .6s ease;
+  -webkit-mask-image: radial-gradient(ellipse calc(var(--spot-w) * 1.5) 58% at var(--spot-x) 54%,
+              transparent 0%, transparent 46%, rgba(0, 0, 0, .55) 74%, #000 100%);
+          mask-image: radial-gradient(ellipse calc(var(--spot-w) * 1.5) 58% at var(--spot-x) 54%,
+              transparent 0%, transparent 46%, rgba(0, 0, 0, .55) 74%, #000 100%);
+}
+/* the last beat pulls back to the whole picture — no hole, no scrim */
+#universe[data-at="10"] .uspot { opacity: 0; }
+/* before the first keypress the picture is whole but quiet, so the title reads */
+#universe[data-at="0"] .uspot { opacity: .5; }
+
+/* ---- the era captions ----
+   Measured: the top 33.9% of the frame carries no artwork, and its brightest
+   pixel is luminance 59 out of 255 — so unlike #branches, white type is safe
+   at every x and no caption needs nudging off its era.
+
+   ONLY THE ERA'S NAME IS PINNED. The first build put the descriptive sentence
+   here too, and it could not work: this frame is 10:7, so on any 16:9 screen it
+   is letterboxed and its width — which is what cqw measures — is only
+   height × 10/7. At 1600×900 that is 1286px, against the full 1600 that
+   #branches gets from its 16:9 frame. Type sized in cqw is therefore ~20 %
+   smaller here than the same figure would be there, and a sentence set at
+   --fs-floor in a 15cqw column wraps to six lines. So the names accumulate
+   across the top, exactly like the captioned reference artwork, and the
+   sentence for the current era appears once, wide, in .unow below.
+
+   Two rows, alternated with --row, because the eras are not evenly spaced:
+   'particles' and 'nuclei' are only 10% of the frame apart and would touch. */
+.ucap {
+  left: var(--x);
+  top: calc(4% + var(--row, 0) * 9%);
+  transform: translateX(-50%);
+  width: 17cqw;
+  text-align: center;
+  color: #fff;
+}
+.ucap b {
+  display: block;
+  font-family: var(--head);
+  font-weight: 600;
+  /* never below the deck's floor, however small the letterboxed frame gets */
+  font-size: max(2.3cqw, var(--fs-floor));
+  line-height: 1.1;
+  color: var(--yellow);
+  text-shadow: 0 .12cqw .6cqw rgba(0, 0, 0, .95);
+}
+/* the leader: a hairline from the name down towards its era */
+.ucap::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 0;
+  height: calc(7cqw - var(--row, 0) * 2cqw);
+  border-left: 1px solid rgba(157, 188, 251, .42);
+}
+
+/* The sentence for the era being talked about. One box, one line of narration,
+   replaced rather than added to — steps.js marks the current beat .now. */
+.unow-box {
+  left: 8%;
+  right: 8%;
+  top: 25%;
+  height: 7cqw;
+  pointer-events: none;
+}
+.unow {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  text-align: center;
+  font-size: max(2.1cqw, var(--fs-floor));
+  line-height: 1.25;
+  color: #e8f2ff;
+  text-shadow: 0 .12cqw .5cqw rgba(0, 0, 0, .95),
+               0 .3cqw 1.4cqw rgba(0, 0, 0, .8);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.has-steps [data-steps] .unow.on { opacity: 0; }   /* accumulating is wrong here */
+.has-steps [data-steps] .unow.now { opacity: 1; }
+
+/* ---- the TIME rail ----
+   The SVG reserves y 76.3%..100% as an empty band (its own
+   <rect y="1067.8" height="332.2">); this sits in it. */
+.urail {
+  left: 6%;
+  right: 6%;
+  bottom: 15%;
+  height: 0;
+  border-top: .28cqw solid rgba(255, 255, 255, .55);
+}
+.urail-cap {
+  position: absolute;
+  left: 0;
+  bottom: 1.4cqw;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: max(1.8cqw, var(--fs-floor));
+  letter-spacing: .12em;
+  color: rgba(255, 255, 255, .72);
+}
+.urail-marker {
+  position: absolute;
+  left: var(--at, 0%);
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 1.5cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 .45cqw rgba(240, 184, 16, .25);
+  transition: left .85s ease;
+}
+/* Four ticks, not one per era. At the floor size "200 million years" is about
+   250px wide and neighbouring eras are 150px apart, so a tick per era simply
+   overprints itself. The era names across the top already say what happened;
+   the rail only has to carry the SWEEP, and the marker says where we are. */
+.utick {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  transform: translateX(-50%);
+  width: 18cqw;
+  padding-top: 1.1cqw;
+  text-align: center;
+  font-size: max(1.8cqw, var(--fs-floor));
+  line-height: 1.15;
+  color: rgba(232, 242, 255, .82);
+}
+/* the first and last are pulled inside the rail so they cannot run off frame */
+.utick:first-of-type { transform: none; text-align: left; }
+.utick:last-of-type  { transform: translateX(-100%); text-align: right; }
+.utick::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -.55cqw;
+  width: 1px;
+  height: 1.1cqw;
+  background: rgba(255, 255, 255, .5);
+}
+
+/* ---- beat 3: the annihilation ----
+   Sits over the middle of the frame, only while its beat is current. Its own
+   dark plate, because six pairs of characters over a field of galaxies is
+   unreadable — and because the plate makes it obvious this is OUR annotation
+   and not part of the illustration. */
+/* The plate holds BOTH the animation and its one line of explanation, stacked.
+   Floating the text just below the plate was the first attempt and it landed
+   on top of the animation instead: `bottom` on an absolutely positioned child
+   resolves against the plate's padding box, so a negative value fights the
+   plate's own padding and the grid centring. A column is simply correct, and
+   it also makes the two read as one object rather than a caption that happens
+   to be nearby. */
+.uann {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70cqw;
+  border-radius: 2cqw;
+  background: rgba(3, 20, 32, .88);
+  border: 1px solid rgba(157, 188, 251, .28);
+  box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, .6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  padding: 2.2cqw 2.6cqw 2.6cqw;
+}
+.uann.on { opacity: 1; }
+.uann-svg { width: 100%; aspect-ratio: 10 / 3.2; display: block; }
+.uann-note {
+  margin: 0;
+  text-align: center;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: max(2.1cqw, var(--fs-floor));
+  line-height: 1.24;
+  color: #fff;
+  text-shadow: 0 .2cqw 1cqw rgba(0, 0, 0, .95);
+}
+
+/* ---- the headline, and the closing question ---- */
+.uhead {
+  left: 0;
+  top: 0;
+  width: 46%;
+  padding: 3.4cqw 3cqw 6cqw 3.6cqw;
+  background: radial-gradient(115% 125% at 8% 14%,
+              rgba(1, 24, 36, .95) 0%, rgba(1, 24, 36, .78) 44%,
+              rgba(1, 24, 36, .34) 68%, rgba(1, 24, 36, 0) 84%);
+}
+.uhead .kicker { margin: 0 0 .5cqw; font-size: max(1.85cqw, var(--fs-floor)); color: var(--yellow); }
+.uhead h2 { margin: 0; font-size: 4cqw; line-height: 1.06; color: #fff; }
+/* the headline steps aside once the walk starts — it has done its job and the
+   first two eras sit directly under it */
+#universe:not([data-at="0"]) .uhead { opacity: 0; transition: opacity .5s ease; }
+
+/* The closing question. The spotlight is off by now, so the artwork is at full
+   brightness under it and shadow alone is not enough — it gets its own soft
+   plate, wide and feathered so no edge of it reads as a box. */
+.uask {
+  left: 6%;
+  right: 6%;
+  top: 46%;
+  transform: translateY(-50%);
+  padding: 7cqw 4cqw 7.5cqw;
+  text-align: center;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: max(4.4cqw, var(--fs-h3));
+  line-height: 1.14;
+  color: #fff;
+  /* Both radii stay under 50 % so the wash reaches full transparency inside
+     the box. At 60 % × 130 % — the first attempt — the gradient was still at a
+     third of its opacity when it hit the edges, and printed as a grey rectangle
+     ruled straight across the artwork. */
+  background: radial-gradient(50% 48% at 50% 50%,
+              rgba(1, 24, 36, .94) 0%, rgba(1, 24, 36, .82) 45%,
+              rgba(1, 24, 36, .34) 76%, rgba(1, 24, 36, 0) 100%);
+  text-shadow: 0 .3cqw 1.6cqw rgba(0, 0, 0, .9);
+}
+.uask small {
+  display: block;
+  margin-top: 1.6cqw;
+  font-size: max(2.1cqw, var(--fs-floor));
+  font-weight: 500;
+  color: var(--yellow);
+}
+
+/* ══════════ 2 · ORIGIN — the exotic atoms (chapter opener) ══════════
+   Carried over from the outreach deck. Four equal columns, plain flex: there
+   is no background illustration to keep labels glued to (the atoms are
+   generated), so ordinary flow is simpler and cannot push text off-frame.
+
+   Column order, top to bottom: photo with the generated atom riding its corner
+   → name → place. The art carries the atom's own symbol and the names of its
+   constituents, which is why there is no separate "made of" line — seeing p̄
+   and e⁺ snap together IS the explanation. */
+.xrow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 26px);
+}
+.xstop {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(3px, .55vh, 10px);
+  cursor: pointer;
+  border-radius: var(--radius);
+  outline-offset: 4px;
+}
+
+/* The photograph carries the slide. These are the actual places — a CERN
+   beamline, a shielded room at J-PARC, the francium laser table, the n2EDM
+   coil at PSI — and they say "this happened" in a way a diagram cannot.
+   6:5 rather than square: all four are landscape, and a square crop throws
+   away the half of each frame that shows the apparatus. */
+.xshot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  flex: none;
+}
+.xshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--op, 50% 50%);
+  border-radius: clamp(10px, 1vw, 18px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+  transition: transform .3s ease;
+}
+.xstop:hover .xshot img { transform: translateY(-3px) scale(1.012); }
+
+/* The atom rides the photo's top-left corner as a small medallion — present,
+   identifying, and deliberately quiet. */
+.xart {
+  position: absolute;
+  left: -4%;
+  top: -6.5%;
+  width: 37%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* opaque, not a wash: half of this disc sits over the photograph and half
+     over the navy slide, and a translucent fill read as a bite taken out of
+     the corner rather than a badge pinned to it */
+  background: #131a2e;
+  border: 2px solid rgba(157, 188, 251, .45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .55);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.xart svg { width: 94%; height: 94%; display: block; }
+
+.xname {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  text-align: center;
+}
+.xwhere {
+  font-size: var(--fs-floor);
+  color: var(--muted-dark);
+  text-align: center;
+  line-height: 1.25;
+}
+/* the jump to this atom's own slide. #origin is a chapter opener here, so each
+   stop is a way in as well as a picture; the caption is the link because the
+   photo already belongs to the lightbox and the medallion to the replay. */
+.xgo {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s ease, color .2s ease;
+}
+.xgo:hover, .xgo:focus-visible { color: var(--yellow); border-bottom-color: var(--yellow); }
+.xgo::after { content: ' ›'; opacity: .5; }
+
+/* Two brackets, each spanning one pair of columns, carrying the question that
+   pair was really asking. flex:1 on two children over four equal columns lands
+   the bracket edges under stations 1–2 and 3–4 automatically. */
+.xgroups {
+  display: flex;
+  gap: clamp(8px, 1.2vw, 26px);
+  margin-top: clamp(4px, .8vh, 14px);
+}
+.xgroup {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3px, .5vh, 9px);
+}
+.xbracket {
+  width: 76%;
+  height: clamp(7px, 1.05vh, 15px);
+  border: 2px solid var(--blue-soft);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  opacity: .45;
+}
+.xgroup p {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: var(--fs-floor);
+  color: var(--yellow);
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* ---- the generated atom art (classes are set by exotic.js / chars.js) ---- */
+.xa-orbit { fill: none; stroke: rgba(157, 188, 251, .34); stroke-width: 1.6; }
+.xa-part-label {
+  font-family: var(--head);
+  font-weight: 600;
+  fill: #fff;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.xa-sym {
+  font-family: var(--head);
+  font-weight: 700;
+  fill: var(--yellow);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+/* the H of antihydrogen wants its bar; drawn as a real line by exotic.js so it
+   does not depend on the font carrying U+0304 */
+.xa-symbar { stroke: var(--yellow); stroke-width: 2.4; stroke-linecap: round; }
+.xa-laser { stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; opacity: .85; }
+.xa-spin  { stroke: var(--yellow); stroke-width: 2.6; stroke-linecap: round; fill: none; }
+.xa-flash { fill: #fff; }
+
+/* ══════════ 3 · BRANCHES — one detector, three directions (chapter opener) ══════════
+   A single cross-section — sky, street, soil — with the three pictures set into
+   the layer each belongs to. The drawing carries the argument, so the text is
+   down to a label per direction.
+
+   Aspect-locked to the artwork's 16:9: the cards must stay in their stratum at
+   every size, so they are placed in % of the frame and sized in cqw, never in
+   viewport units. */
+#branches { display: flex; align-items: center; justify-content: center; background: var(--navy); }
+.bscene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc(100vh * 16 / 9));
+  container-type: inline-size;
+  overflow: hidden;
+}
+.bscene > * { position: absolute; }
+.bscene-bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bscene-head {
+  left: 0;
+  top: 0;
+  /* narrow enough to clear the top disc at --x:49% */
+  width: 45%;
+  padding: 4.5cqw 3cqw 7cqw 3.6cqw;
+  background: radial-gradient(115% 125% at 8% 14%,
+              rgba(9, 14, 28, .93) 0%, rgba(9, 14, 28, .74) 42%,
+              rgba(9, 14, 28, .34) 66%, rgba(9, 14, 28, 0) 82%);
+}
+.bscene-head .kicker { margin: 0 0 .5cqw; font-size: max(1.85cqw, var(--fs-floor)); color: var(--yellow); }
+.bscene-head h2 { margin: 0; font-size: 4.2cqw; line-height: 1.06; color: #fff; }
+
+/* One disc per layer of the drawing. Round rather than square, and large: the
+   pictures are the substance of the slide, so they get the room.
+
+   --x/--y are set against the background's MEASURED brightness, not by eye. In
+   the column the labels occupy, white type is only safe over 4–64% and 86–98%;
+   between those the road and the cream/yellow soil bands reach luminance 224.
+   Hence the bottom disc sits at 71% rather than level with the pipe it refers
+   to, and its label is aligned to the foot of the disc rather than its middle. */
+.bstop {
+  left: var(--x);
+  top: var(--y);
+  width: 51cqw;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  z-index: 2;
+}
+.bstop[data-dir="down"] { align-items: flex-end; }
+.bstop[data-dir="down"] figcaption { padding-bottom: .4cqw; font-size: max(2.5cqw, var(--fs-floor)); }
+
+.bshot {
+  flex: none;
+  position: relative;
+  width: 15cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  /* No ring and no plate. These illustrations already sit on the same night
+     navy as the sky behind them, so a feathered edge lets them settle into the
+     scene rather than being pasted onto it — which is the whole difference
+     between a picture IN the drawing and a thumbnail ON it. */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, .35) 88%, transparent 100%);
+          mask-image: radial-gradient(circle at 50% 50%, #000 62%, rgba(0, 0, 0, .35) 88%, transparent 100%);
+}
+.bshot img { width: 100%; height: 100%; object-fit: cover; }
+.bshot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 4cqw 1.4cqw rgba(9, 14, 28, .55);
+  pointer-events: none;
+}
+.bstop figcaption {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: max(2.7cqw, var(--fs-floor));
+  line-height: 1.14;
+  color: #fff;
+  /* the type sits on artwork, not on a plate — two shadows, one tight for the
+     edge and one wide for the halo, keep it legible wherever it lands */
+  text-shadow: 0 .12cqw .35cqw rgba(0, 0, 0, .95),
+               0 .3cqw 1.4cqw rgba(0, 0, 0, .85);
+}
+.bstop figcaption a { color: inherit; text-decoration: none; }
+.bstop figcaption a:hover, .bstop figcaption a:focus-visible { color: var(--yellow); }
+.barrow { font-style: normal; line-height: 1; flex: none; }
+.bstop[data-dir="up"]   .barrow { color: var(--blue-soft); }
+.bstop[data-dir="in"]   .barrow { color: #ff9aa0; }
+.bstop[data-dir="down"] .barrow { color: var(--yellow); }
+
+/* ══════════ 4 · THE SEVEN RESEARCH SLIDES ══════════
+   One layout, used seven times. The audience learns the shape once — figure on
+   the left is what the paper actually shows, picture on the right is where it
+   happened, the list underneath is the argument in three or four beats — and
+   after that every slide is about physics rather than about navigation.
+
+   Plain flex over the aspect-locked frame: these carry no background artwork,
+   so nothing has to stay glued to a coordinate and ordinary flow is both
+   simpler and safer against overflow. */
+/* The headline is the one place this deck steps down from the shared scale.
+   --fs-h2 reaches 80px, which on these slides costs two lines of the tallest
+   type in the deck and leaves the beats no room. This is NOT the floor rule
+   being bent: --fs-floor governs the SMALLEST type, and these headings stay
+   far above it — they are simply not the biggest thing on the slide any more,
+   because the figure is. */
+.research h2 { font-size: clamp(2rem, 3.9vw, 3.9rem); line-height: 1.04; }
+
+.rstage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: clamp(12px, 1.8vw, 34px);
+  align-items: stretch;
+}
+
+/* the paper's own figure — the substance, so it gets the room.
+   1.2 rather than the 1.45 this started at: the beats sit in the other column
+   at --fs-floor and cannot be made narrower without wrapping every one of them
+   onto a third line, which is what pushed the first build off the bottom of
+   the slide. */
+.rfig {
+  flex: 1.2 1 0;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, .7vh, 12px);
+  min-height: 0;
+}
+.rfig img {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  /* Journal figures are drawn for white paper. Left on a navy slide they float
+     as a bright rectangle with a hard edge; a white plate with a real radius
+     turns that into a deliberate object — a page laid on the slide. */
+  background: #fff;
+  border-radius: clamp(8px, .8vw, 16px);
+  padding: clamp(6px, .8vw, 16px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+}
+.rfig figcaption {
+  font-size: var(--fs-floor);
+  line-height: 1.25;
+  color: var(--muted-dark);
+  text-align: center;
+}
+
+/* ---- the concept animations that replaced the paper figures ----
+   #antihydrogen, #muonium, #francium and #neutron no longer show a journal
+   figure; assets/js/experiments.js draws the question each one is asking.
+
+   No white plate here, unlike .rfig img above. That plate exists to stop a
+   figure drawn for paper from floating on a navy slide as a bright rectangle.
+   These are drawn IN the deck's palette on the deck's own background, so a
+   plate would be a box around something that is already at home. */
+.rart {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+/* Fill the box and let preserveAspectRatio letterbox inside it. The first cut
+   used `height: auto` with a max-height, which on a replaced element CLIPS
+   rather than scales — #antihydrogen lost the bottom of its frequency axis
+   while #francium sat in a pool of dead space.
+   Absolute, because #muography stacks an <img> and the animated SVG in the
+   same box: object-fit:contain on the image and the same-aspect viewBox with
+   `meet` on the SVG produce the SAME letterbox, so the overlay's measured
+   lanes land exactly on the artwork's own muon tracks. */
+.rart { position: relative; }
+.rart .rart-svg,
+.rart .rart-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.rart .rart-img { object-fit: contain; }
+/* The journal-figure white plate (.rfig img) must NOT touch the keyvisual:
+   the artwork carries its own palette and alpha, and the plate's padding
+   would shift the letterbox out from under the overlay's measured lanes. */
+.rfig .rart-img {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* the one-line control row under an animated figure */
+.rbtns {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 1vw, 18px);
+  margin-top: clamp(2px, .4vh, 8px);
+}
+
+/* #mouse: the two real energy-window images, side by side */
+.rpair {
+  flex: none;
+  display: flex;
+  gap: clamp(6px, .8vw, 14px);
+}
+.rpair figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.rpair img {
+  width: 100%;
+  /* a fixed height, not aspect-ratio: square tiles at column width ate the
+     whole side column and pushed every beat off the slide */
+  height: clamp(78px, 9.4vh, 150px);
+  object-fit: cover;
+  border-radius: clamp(8px, .8vw, 14px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .4);
+}
+.rpair figcaption {
+  font-size: var(--fs-floor);
+  line-height: 1.15;
+  color: var(--muted-dark);
+  text-align: center;
+  margin-top: .15em;
+}
+/* Groups inside those SVGs appear beat by beat. experiments.js owns .on here,
+   the same way symmetry.js owns it on .symcell — so these must never also
+   carry data-step, or two things would be fighting over one class. */
+.rart .xb { opacity: 0; transition: opacity .5s ease; }
+.rart .xb.on { opacity: 1; }
+
+/* ---- #antihydrogen's strip of three ----
+   ASACUSA is not the only way CERN asks whether antimatter matches matter, and
+   the last beat says so. Names and subjects only, no numbers: three figures at
+   --fs-floor across a third of a column each would not fit, and the sources for
+   BASE and ALPHA-g are not in assets/research/ (see README). */
+.cstrip {
+  flex: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(5px, .7vw, 12px);
+}
+.cstrip li {
+  border: 1px solid rgba(157, 188, 251, .34);
+  border-radius: clamp(8px, .7vw, 14px);
+  background: rgba(56, 96, 168, .16);
+  padding: clamp(4px, .6vh, 9px) clamp(5px, .5vw, 10px);
+  text-align: center;
+}
+.cstrip b {
+  display: block;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: var(--fs-floor);
+  color: #fff;
+  line-height: 1.14;
+}
+.cstrip span {
+  display: block;
+  font-size: var(--fs-floor);
+  color: var(--muted-dark);
+  line-height: 1.18;
+}
+
+.rside {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vh, 20px);
+  min-height: 0;
+}
+/* Where it happened. Smaller than the figure on purpose: the photograph is
+   evidence that the place is real, not the argument itself.
+
+   Sized in vh rather than by aspect-ratio, because it shares a column with the
+   beats and an aspect-ratio box grows with the column width — which is exactly
+   the wrong way round. The beats have a hard floor and the photograph does
+   not, so the photograph is what yields. */
+.rphoto {
+  margin: 0;
+  flex: none;
+  width: 100%;
+  height: clamp(96px, 13.5vh, 200px);
+}
+.rphoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--op, 50% 50%);
+  border-radius: clamp(8px, .8vw, 16px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+}
+
+/* the argument, one beat per line */
+.rbeats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 16px);
+  min-height: 0;
+}
+.rbeats li {
+  position: relative;
+  padding-left: 1.5em;
+  font-size: var(--fs-floor);
+  line-height: 1.3;
+}
+.rbeats li::before {
+  content: '';
+  position: absolute;
+  left: .25em;
+  top: .52em;
+  width: .5em;
+  height: .5em;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  opacity: .8;
+}
+/* the beat that lands the result gets the deck's accent, so the shape of every
+   research slide is: setup, setup, THIS */
+.rbeats li.key::before { background: var(--yellow); opacity: 1; }
+.rbeats li.key { color: #fff; }
+
+/* the citation. Small, quiet, and always in the same corner — this audience
+   includes people who will want to look it up. */
+.rref {
+  margin: clamp(4px, .8vh, 12px) 0 0;
+  font-size: var(--fs-floor);
+  line-height: 1.25;
+  color: var(--muted);
+  text-align: right;
+}
+.theme-navy .rref, .theme-blue .rref { color: var(--muted-dark); opacity: .85; }
+.rref em { font-style: italic; }
+
+/* ══════════ 4b · THE THEORY SECTION ══════════
+   #laws #antiparticle #antiworld #cp #parity #timerev #entropy #cpt
+
+   These eight sit in front of the research half and are the most animated part
+   of the deck, so they get the most restraint in type: everything is sized off
+   the shared tokens, nothing is in cqw except inside the two aspect-locked
+   frames, and every control is a real <button> — which is also the only element
+   steps.js's click-to-advance skips, so anything else would fire a beat as well
+   as its own action. */
+
+.intro .rbeats li { line-height: 1.28; }
+
+/* the one control style the whole section shares */
+.opbtn, .symop {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: var(--fs-floor);
+  color: #fff;
+  background: rgba(56, 96, 168, .28);
+  border: 2px solid var(--blue-soft);
+  border-radius: 999px;
+  padding: .25em 1.1em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.opbtn:hover, .symop:hover { background: rgba(56, 96, 168, .55); transform: translateY(-1px); }
+.opbtn:focus-visible, .symop:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* The operator pills leave that chrome behind: with a pill border around the
+   whole stack, the DISC — which is supposed to BE the icon — shrank to a
+   badge inside a bigger circle. Now the disc is the only drawn shape; the
+   letter floats above it and the word below, and hover/click affordance moves
+   onto the disc itself. The buttons stay buttons — steps.js still skips them
+   for click-to-advance, and their handlers are untouched. */
+.symop, .symop-static {
+  background: none;
+  border: none;
+  border-radius: 12px;
+  padding: .05em .4em;
+}
+.symop:hover { background: none; transform: translateY(-1px); }
+.symop:hover .opdisc svg > circle:first-of-type { stroke: var(--yellow); }
+
+/* the statement each slide lands on */
+.symsay {
+  margin: clamp(4px, .8vh, 14px) 0 0;
+  font-size: var(--fs-floor);
+  line-height: 1.3;
+  color: var(--muted-dark);
+}
+.symsay.key { color: #fff; font-family: var(--head); font-weight: 600; }
+/* #cpt stacks a three-row grid, two statements and a citation. Tighten the
+   statements there rather than shrinking the diagram any further — the
+   diagram is the slide. */
+#cpt .symsay { margin-top: 0; line-height: 1.2; }
+#cpt .rref { margin-top: .2em; }
+
+/* ---- #laws ---- */
+.lawstage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: clamp(12px, 1.8vw, 34px);
+  align-items: stretch;
+}
+.lawsim { flex: .95 1 0; min-width: 0; margin: 0; display: flex; flex-direction: column; justify-content: center; gap: .5em; }
+.lawsim img {
+  /* The brain-in-a-vat art is a portrait composition, and letting it keep its
+     own ratio made a tall thin column. 4:3 with cover crops it to a landscape
+     window — the tank and the rack both survive the crop. */
+  aspect-ratio: 4 / 3;
+  flex: 0 1 auto; min-height: 0; width: 100%; object-fit: cover;
+  border-radius: clamp(8px, .8vw, 16px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+}
+.lawsim figcaption { font-size: var(--fs-floor); line-height: 1.25; color: var(--muted-dark); text-align: center; }
+.lawslab { flex: 1.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: clamp(6px, 1vh, 14px); min-height: 0; }
+.lawsrigs { display: flex; gap: clamp(8px, 1.2vw, 22px); }
+.lawsrig { flex: 1 1 0; min-width: 0; text-align: center; }
+.lawsrig .lawsart { display: block; width: 100%; }
+.lawsrig .lawsart svg { width: 100%; height: auto; max-height: 17vh; display: block; }
+.lawsrig b { font-size: var(--fs-floor); color: var(--muted-dark); font-weight: 500; }
+/* once they have been knocked apart, say so in the frame itself */
+.laws-nudged .lawsrig[data-rig="b"] b { color: var(--yellow); }
+.lawsdelta { margin: 0; font-size: var(--fs-floor); color: var(--muted-dark); text-align: center; }
+.lawsdelta b { color: var(--yellow); font-variant-numeric: tabular-nums; }
+.lawsbtns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.lawsbeats { flex: 1; min-height: 0; }
+
+/* ---- the symmetry stages ---- */
+.symstage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.symcell { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .35em; }
+/* No aspect-ratio here: the SVG's own viewBox is already sized to its content,
+   so letting it set the height keeps every caption directly under its picture.
+   Forcing a square left a third of each cell empty and pushed the labels away. */
+/* The SVG's own viewBox sets the ratio, so height follows width — but on a
+   16:9 slide the constraint that actually bites is HEIGHT, especially on the
+   2×2 where two rows of cells plus their captions have to share it with a
+   headline and a punchline. max-height bounds it; preserveAspectRatio then
+   centres the drawing in whatever width is left. */
+.symcell .symart { display: block; width: 100%; }
+.symcell .symart svg { width: 100%; height: auto; display: block; }
+/* These were 30/26/11.5vh. They got that low because the previous pass fixed
+   overflow by shrinking the picture — the only thing that CAN shrink, since
+   --fs-floor pins the type. That is backwards: the repo rule is cut words, not
+   pictures. The words were cut instead and these went back up.
+   The viewBoxes in symmetry.js were also reshaped wide-and-short to match these
+   boxes, so the drawing now fills the cap instead of being letterboxed inside
+   it — measured, that change is worth more than the cap change on its own. */
+.sym-pair .symart svg { max-height: 34vh; }
+.sym-row  .symart svg { max-height: 21vh; }
+.sym-quad .symart svg { max-height: 26vh; }
+/* #cpt carries two statements and a citation under its grid where #timerev
+   carries one line, so it gets a little less picture. It is also `solo`, one
+   big particle per cell, so it can afford it. */
+/* The 2x2 rows must be able to GIVE. `1fr` alone resolves to minmax(auto,1fr),
+   whose auto minimum is the cell's min-content — so a cell holding a 21vh
+   drawing could never shrink below 21vh, and any headline that wrapped to an
+   extra line (Spanish does, on this slide) pushed the bottom row straight out
+   of the stage. minmax(0,1fr) lets the row shrink; the cell then hands its
+   height to .symart, and the SVG's preserveAspectRatio does the rest.
+   max-height stays as the CAP for the roomy case (English, 1920x1080). */
+.sym-quad { grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); }
+.sym-quad .symcell { height: 100%; min-height: 0; justify-content: center; }
+/* The svg is ABSOLUTE inside the art box. With it in flow, its height came
+   from the base `height: auto` — the viewBox ratio times the cell WIDTH — and
+   the moment the ledger narrowed #cpt's side columns, that ratio height
+   overshot the elastic row and the drawing bled 40 px out of its cell in both
+   directions. Absolutely positioned, the svg gets the art box's laid-out size
+   by definition and preserveAspectRatio letterboxes inside it; the box itself
+   can never overflow the cell because flex is sizing an empty rectangle. */
+.sym-quad .symart { flex: 1; min-height: 0; position: relative; }
+.sym-quad .symart svg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+.symcell figcaption {
+  font-size: var(--fs-floor); line-height: 1.2; text-align: center;
+  color: var(--muted-dark);
+}
+/* symmetry.js owns .on here — these must never also carry data-step */
+.has-steps .symcell, .has-steps .symop, .has-steps .symop-static, .has-steps .symask {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+/* ---- #cpt's flip ledger: the derivation of "and back to the start?" ----
+   Lives in the quad's centre cell (gx2, gy2) — the middle row is `auto`, so
+   however tall the ledger runs, the elastic 1fr cell rows absorb it and
+   nothing overflows (the reason it is NOT in the top row the old seal used).
+   Every glyph inside is a symbol or a letter; the words come from data-t. */
+.ctledger {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: auto repeat(3, auto) auto;
+  gap: clamp(1px, .25vh, 6px) clamp(8px, .8vw, 18px);
+  align-items: center;
+  border: 1px solid rgba(157, 188, 251, .32);
+  background: rgba(56, 96, 168, .14);
+  border-radius: clamp(10px, .9vw, 18px);
+  padding: clamp(4px, .7vh, 12px) clamp(10px, 1vw, 20px);
+  max-width: 100%;
+}
+.ctledger .clh {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: var(--fs-floor);
+  color: var(--yellow);
+  text-align: center;
+  line-height: 1.1;
+}
+.ctledger .cll { font-size: var(--fs-floor); color: #fff; line-height: 1.15; }
+.ctledger .clf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1em;
+  font-size: var(--fs-floor);
+  color: var(--yellow);
+}
+.ctledger .clf:empty::before { content: '\00b7'; color: var(--muted-dark); opacity: .6; }
+.ctledger .clf svg { width: .72em; height: .9em; display: block; }
+.ctledger .clr {
+  font-size: var(--fs-floor);
+  font-style: normal;
+  color: #fff;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.ctledger .clsame { color: var(--yellow); font-weight: 600; }
+.ctledger .clsame small {
+  display: inline;
+  margin-left: .4em;
+  font-size: var(--fs-floor);
+  font-weight: 500;
+  color: var(--muted-dark);
+}
+
+
+.has-steps .symcell.on, .has-steps .symop.on,
+.has-steps .symop-static.on, .has-steps .symask.on { opacity: 1; transform: none; }
+.symcell.on figcaption { color: #fff; }
+
+.symop, .symop-static {
+  display: flex; flex-direction: column; align-items: center; gap: .1em; line-height: 1.15;
+}
+/* The operator icon, round and FILLED — the letter sits above it, the word
+   below, and the whole disc is the drawing: charges swapping, an arrow and
+   its mirror image, the film rewinding. The first cut inlined a 48x20 strip
+   between letter and word and it read as decoration; a disc the size of a
+   coin reads as the thing the button does. No words inside — translation
+   stays in the DOM. */
+.opdisc {
+  display: block;
+  width: clamp(48px, 6.6vh, 92px);
+  aspect-ratio: 1;
+  margin: .06em 0;
+}
+/* The 2x2's P pill lives in a 1fr CELL row, which cannot grow — so inside the
+   quad the pills go compact: letter and disc, no word. By this slide the
+   operators have been introduced three times each; the disc carries it. */
+.sym-quad .opdisc { width: clamp(34px, 4.2vh, 54px); }
+.sym-quad .opword { display: none; }
+/* #cpt only: the ledger's column heads name C, P and T right next to the
+   pills, so the pills there are just the discs — the letter was the 12-18 px
+   its bottom row did not have. #timerev keeps its letters: it has no ledger. */
+#cpt .symop b { display: none; }
+.opdisc svg { display: block; width: 100%; height: 100%; }
+.opword { font-size: var(--fs-floor); color: var(--muted-dark); font-weight: 500; }
+.symop b, .symop-static b { font-size: var(--fs-h3); color: var(--yellow); }
+/* the 2×2 has three rows to fit, so its operator pills stay compact */
+.sym-quad .symop b { font-size: var(--fs-floor); }
+.sym-quad .symop { padding: .15em .8em; }
+.symop span, .symop-static span { font-size: var(--fs-floor); color: var(--muted-dark); font-weight: 500; }
+.symop-static { border: none; background: none; }
+
+.sym-pair, .sym-row { gap: clamp(10px, 1.6vw, 30px); }
+/* #antiparticle: the electron row above, the neutrino row below. The stage
+   becomes a column of two pair-rows; each row keeps the normal pair layout. */
+.sym-2rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* the element also carries .symstage, whose base rule centres its items —
+     in a COLUMN that centring shrink-wraps each row to its text and the top
+     row collapsed to caption width. Stretch is what a row of cells needs. */
+  align-items: stretch;
+  gap: clamp(4px, 1vh, 16px);
+}
+.sym-2rows .sym-pair {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sym-2rows .symcell { position: relative; height: 100%; min-height: 0; }
+.sym-2rows .symart { flex: 1; min-height: 0; position: relative; display: block; width: 100%; }
+.sym-2rows .symart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The stamp over the antineutrino: nature has no such particle.
+   Centred with the independent `translate` property, NOT transform — the
+   generic beat rule sets `transform` on every [data-step] element (18px drop,
+   then `none` on .on), and a transform-based centring would be overwritten
+   by it. `translate` composes with that instead of losing to it. */
+.nostamp {
+  position: absolute;
+  left: 50%; top: 40%;
+  width: clamp(90px, 11vh, 170px); height: auto;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.nocell figcaption.no { color: var(--red); font-weight: 600; }
+/* flex-grow, not a fixed basis: with the wide-and-short viewBox these cells
+   are limited by WIDTH, not by the max-height, so every pixel the operator
+   pills do not need should go to the drawing. */
+.sym-pair .symcell { flex: 1 1 0; max-width: 44%; }
+.sym-row .symcell { flex: 1 1 0; }
+.sym-quad .symcell { max-width: 34vw; }
+
+/* the 2×2. A 3-column grid: cells on the corners, operators on the edges. */
+.sym-quad {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(4px, .8vh, 14px) clamp(8px, 1.2vw, 24px);
+  place-items: center;
+  width: 100%;
+}
+.sym-quad > * { grid-column: var(--gx); grid-row: var(--gy); }
+.sym-quad .symcell { width: 100%; }
+.symask {
+  font-family: var(--head); font-weight: 600; font-size: var(--fs-floor);
+  color: var(--yellow); text-align: center; line-height: 1.2;
+}
+
+/* the property table on #antiparticle */
+.symtable { margin: clamp(4px, .8vh, 12px) 0 0; padding: 0; list-style: none; display: flex; gap: clamp(10px, 1.6vw, 30px); justify-content: center; }
+.symtable li { font-size: var(--fs-floor); color: var(--muted-dark); }
+.symtable b { color: #fff; margin-left: .5em; }
+
+/* ---- #positron / #pairprod: the two evidence slides ----
+   One layout for both, and it is the research slides' layout on purpose —
+   picture on the left carrying the argument, beats on the right carrying the
+   sentences. These two are the only theory slides that show EVIDENCE rather
+   than an operator, so they are shaped like the evidence half of the deck.
+   Everything is sized off the shared tokens; no new sizes are introduced. */
+.ppstage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 40px);
+}
+/* The picture gets the room: on #positron the whole claim is a difference in
+   curvature, and on #pairprod it is a mark on a five-decade rail. Both stop
+   being readable from the back of a hall long before the text does.
+   1.2 and not the 1.35 this started at, measured: at 1.35 neither drawing was
+   width-limited anyway (#positron binds on height at 1.03, #pairprod at 0.87),
+   so the extra column was going to nobody — while the beats beside it were
+   spilling five lines deep out of the bottom of the slide in Spanish. */
+.ppleft {
+  flex: 1.2 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, .8vh, 12px);
+  min-height: 0;
+}
+/* The svg is ABSOLUTE inside its box, for the reason .sym-2rows gives: in flow
+   its height would come from the viewBox ratio times the cell WIDTH, which
+   overshoots an elastic row and bleeds out of the cell. Absolutely positioned,
+   it gets the laid-out size by definition and preserveAspectRatio letterboxes
+   inside it. */
+.ppart { flex: 1; min-height: 0; position: relative; }
+.ppart .pp-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ppright {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.ppbtns { display: flex; gap: clamp(8px, 1vw, 18px); justify-content: center; flex-wrap: wrap; }
+/* a control that is currently doing something says so on itself, the same way
+   #entropy's play/reverse pair does */
+.opbtn.is-on { background: var(--blue); border-color: var(--yellow); }
+
+/* Beat layers inside the two SVGs. pairprod.js owns .on here, exactly as
+   experiments.js does on .rart .xb — so these must never also carry
+   data-step. */
+.ppart .xb { opacity: 0; transition: opacity .5s ease; }
+.ppart .xb.on { opacity: 1; }
+/* the electron that would have curved the other way. The BUTTON owns this one,
+   which is why it is not a beat layer: two owners of one class fight. */
+.ppghost { opacity: 0; transition: opacity .4s ease; }
+.ppghost.on { opacity: 1; }
+
+/* The three verdicts of the dial, stacked in ONE grid cell so that the row
+   keeps its height and the picture above it never jumps as the energy moves.
+   Same shape as #universe's .unow-box, and for the same reason: these are
+   sentences, so they stay in the DOM under data-t keys instead of being
+   written into the SVG where they could not translate. */
+.ppsay-box { display: grid; }
+.ppsay {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: var(--fs-floor);
+  line-height: 1.25;
+  color: var(--muted-dark);
+  text-align: center;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.ppsay.on { opacity: 1; }
+.ppsay b { color: var(--yellow); }
+
+/* ---- #parity: four mirror pairs, every mirror a CSS transform ----
+   Was four full-width rows of [label | picture | verdict], which gave the
+   picture the middle third of the width and a 9vh cap — 81 px on a 900-tall
+   screen, an eleven-fold downscale of a 900x900 source. On a slide whose entire
+   argument IS the mirror pair, the pair was the smallest thing on it.
+   Now a 2x2 of cells, each one picture-first: short heading, big pair, one-line
+   verdict. Reading order is still the ladder — buildings, body, molecule,
+   nucleus — running left to right and then down. */
+.ladder {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(6px, 1.2vh, 18px) clamp(14px, 2vw, 40px);
+}
+.rung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, .5vh, 8px);
+  min-height: 0;
+}
+.rung-lab { margin: 0; text-align: center; }
+.rung-lab b { font-family: var(--head); font-weight: 600; font-size: var(--fs-floor); color: #fff; line-height: 1.15; }
+/* The descriptions were hidden in the picture-first rebuild; they are back,
+   and carrying real content now — the molecule's name, chirality, the Co-60
+   emission direction. The pictures give the height up from their flex share;
+   if a language overflows, the WORDS get cut, never the type. */
+.rung-lab span {
+  display: block;
+  font-size: var(--fs-floor);
+  color: var(--muted-dark);
+  line-height: 1.22;
+  max-width: 62ch;
+  margin: .1em auto 0;
+}
+.rung-pair {
+  flex: 1;
+  min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(8px, 1.4vw, 26px);
+  width: 100%;
+}
+.rung-pair img, .rung-pair svg { height: 100%; width: auto; max-width: 42%; }
+/* THE mirror. Everything on this slide is reflected by this one rule. */
+.rung-pair .mir { transform: scaleX(-1); }
+.mirror {
+  flex: none; width: 3px; align-self: stretch;
+  background: linear-gradient(180deg, transparent, var(--blue-soft) 18%, var(--blue-soft) 82%, transparent);
+  opacity: .7;
+}
+.rung-verdict { margin: 0; font-size: var(--fs-floor); line-height: 1.18; text-align: center; }
+.rung-verdict.ok { color: var(--blue-soft); }
+.rung-verdict.no { color: var(--red); font-family: var(--head); font-weight: 600; }
+
+.mol path { fill: none; stroke: var(--blue-soft); stroke-width: 2.4; stroke-linecap: round; }
+.mol circle { fill: var(--navy-card); stroke: var(--blue-soft); stroke-width: 2; }
+.mol text { fill: #e8f2ff; font-size: 13px; text-anchor: middle; font-family: var(--body); }
+.mol .mol-c { fill: #fff; font-size: 12px; }
+.co60 .spin, .co60 .spin-h { fill: none; stroke: var(--yellow); stroke-width: 2.6; stroke-linecap: round; }
+.co60 .nuc { fill: #7a4b8f; stroke: #b98ccb; stroke-width: 2; }
+.co60 text { fill: #fff; font-size: 13px; text-anchor: middle; font-family: var(--head); font-weight: 600; }
+.co60 .emit { fill: none; stroke: var(--blue-soft); stroke-width: 2.2; stroke-linecap: round; }
+.co60 .beta { fill: #65c5cd; }
+.co60 .cross { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; opacity: .9; }
+.co60.no { opacity: .8; }
+
+/* ---- #entropy ---- */
+.entstage { flex: 1; min-height: 0; display: flex; gap: clamp(12px, 1.8vw, 34px); align-items: stretch; }
+.entleft { flex: 1.25 1 0; min-width: 0; display: flex; flex-direction: column; gap: clamp(6px, 1vh, 14px); min-height: 0; }
+.entbox { flex: 1; min-height: 0; }
+.entbox .ent-svg { max-height: 30vh; }
+.entbox .ent-svg { width: 100%; height: 100%; display: block; }
+.entbtns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+/* the running state is worth showing on the control itself */
+.ent-run [data-ent-act="play"], .ent-rev [data-ent-act="reverse"] {
+  background: var(--blue); border-color: var(--yellow);
+}
+.entright { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: clamp(4px, .8vh, 12px); min-height: 0; }
+.entcount, .entways { margin: 0; font-size: var(--fs-floor); color: var(--muted-dark); line-height: 1.25; }
+.entcount b, .entways b { color: #fff; font-variant-numeric: tabular-nums; }
+.entcount i { display: inline-block; width: 1.4em; }
+.entways b.hl { color: var(--yellow); }
+.entways i { font-style: normal; color: var(--blue-soft); margin: 0 .3em; }
+.entstrip { width: 100%; aspect-ratio: 250 / 60; max-height: 5vh; }
+.entstrip .ent-strip-svg { width: 100%; height: 100%; display: block; }
+.entstrip { margin-inline: auto; }
+.ent-bar { fill: rgba(157, 188, 251, .28); transition: fill .18s ease, opacity .45s ease; }
+.ent-bar.on { fill: var(--yellow); }
+/* The last beat is the point of the slide: the reversed film is legal, and it
+   is also one arrangement out of sixteen million. Dimming everything except
+   the one the box is actually in says that without another sentence. */
+.ent-aim .ent-bar { opacity: .18; }
+.ent-aim .ent-bar.on { opacity: 1; }
+/* The solo beat: the counters, the arrangement count and the whole strip are
+   statements about the crowd, and the crowd has just left the stage. */
+.entcount, .entways, .entstrip, .entstrip-cap { transition: opacity .4s ease; }
+.ent-solo .entcount, .ent-solo .entways,
+.ent-solo .entstrip, .ent-solo .entstrip-cap { opacity: .15; }
+.entstrip-cap { margin: 0; font-size: var(--fs-floor); color: var(--muted); line-height: 1.2; }
+.theme-navy .entstrip-cap { color: var(--muted-dark); opacity: .8; }
+
+/* ---- narrow screens ---- */
+@media (max-width: 1100px) {
+  .lawstage, .entstage { flex-direction: column; }
+  /* .ppstage deliberately NOT stacked. Measured at 1000x800: stacking it puts
+     its beats 580 px below the slide, the way it does to .lawstage (425) and
+     .entstage (3982); left as a row it behaves like .kvstage, which is 0 — the
+     drawings here are height-limited anyway, so squeezing the column just makes
+     them smaller instead of making the slide taller. */
+  .lawsim { display: none; }          /* the pendulums are the argument */
+  .ladder { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); }
+  .rung-pair img, .rung-pair svg { max-height: 12vh; }
+  .sym-quad { width: 100%; }
+}
+
+/* ══════════ 5 · language switch ══════════
+   Mirrors #dots on the opposite corner: small, always reachable, never in the
+   way of the artwork. */
+#langsw {
+  position: fixed;
+  top: clamp(12px, 1.8vh, 26px);
+  right: clamp(12px, 1.4vw, 30px);
+  z-index: 60;
+  display: flex;
+  gap: 8px;
+}
+#langsw button {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3.4vh, 48px);
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-radius: 6px;
+  background: rgba(20, 27, 46, .3);
+  cursor: pointer;
+  opacity: .5;
+  transition: opacity .2s ease, transform .2s ease, border-color .2s ease;
+}
+#langsw button:hover { opacity: .85; transform: translateY(-1px); }
+#langsw button.active { opacity: 1; border-color: var(--yellow); }
+#langsw svg { width: 100%; height: 100%; display: block; border-radius: 3px; }
+#langsw.on-light button { border-color: rgba(20, 27, 46, .35); background: rgba(255, 255, 255, .55); }
+
+/* ══════════ 6 · narrow screens ══════════
+   Below 1100px style.css lets .slide grow to height:auto. #origin follows by
+   wrapping into two rows and the research slides stack figure over side.
+   #universe and #branches keep their aspect-locked frames at every size — both
+   pin content to places in a drawing, and any reflow that moves a caption off
+   its era loses the slide's whole point; the frame just letterboxes instead. */
+@media (max-width: 1100px) {
+  .xrow { flex-wrap: wrap; }
+  .xstop { flex: 1 1 44%; }
+  .xgroups { display: none; }            /* the brackets stop lining up — drop them */
+  .rstage { flex-direction: column; }
+  .rfig { flex: none; }
+  .rfig img { max-height: 46vh; }
+  .rphoto { display: none; }             /* the figure is the argument; the photo is not */
+}
+@media (max-width: 700px) {
+  .xstop { flex: 1 1 100%; }
+}
+
+/* ══════════ 7 · reduced motion ══════════
+   exotic.js and universe.js both draw their finished frame instead of
+   animating when this matches; these rules kill the CSS-side motion too. */
+@media (prefers-reduced-motion: reduce) {
+  .xstop, .xshot img, #langsw button,
+  [data-steps] [data-step], .uspot, .urail-marker, .uann { transition: none; }
+  [data-steps] [data-step] { transform: none; }
+}
+
+
+/* ---- #cpviol: the kaon counter ----
+   Left: the drawing (kaon, tally bars, the amplified lead gauge) plus the
+   HTML counters and the run button. Right: the beats. Same skeleton as
+   #entropy's stage, and .rbeats/.opbtn are reused as-is. */
+.kvstage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 40px);
+}
+.kvleft {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, .8vh, 12px);
+  min-height: 0;
+}
+.kvbox { flex: 1; min-height: 0; position: relative; }
+.kvbox .kv-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kvright {
+  flex: 1.3 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.kvcount, .kvdiff {
+  margin: 0;
+  font-size: var(--fs-floor);
+  color: var(--muted-dark);
+  display: flex;
+  align-items: baseline;
+  gap: .45em;
+  flex-wrap: wrap;
+}
+.kvcount b, .kvdiff b { color: #fff; font-family: var(--head); font-weight: 600; }
+.kvcount i { flex: 0 0 1.2em; }
+.kvdiff .hl { color: var(--yellow); }
+.kvbtns { display: flex; gap: clamp(8px, 1vw, 18px); }
+
+
+/* ---- #cp's observation table: what has actually been seen ----
+   A 2x2 of neutrino/antineutrino x left/right. Only the diagonal carries a
+   check, and that diagonal IS the argument for CP: C alone moves you
+   vertically into an empty box, P alone horizontally into an empty box, and
+   C-with-P moves along the diagonal between the two particles nature has. */
+.nuinv {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: clamp(3px, .5vh, 8px) clamp(10px, 1.2vw, 24px);
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: clamp(2px, .4vh, 8px) auto 0;
+  padding: clamp(4px, .6vh, 10px) clamp(12px, 1.2vw, 24px);
+  border: 1px solid rgba(157, 188, 251, .3);
+  border-radius: clamp(10px, .9vw, 18px);
+  background: rgba(56, 96, 168, .12);
+}
+.nuinv b {
+  font-family: var(--head); font-weight: 600;
+  font-size: var(--fs-floor); color: #fff; text-align: center;
+}
+.nuinv em {
+  font-style: normal; font-size: var(--fs-floor);
+  text-align: center; line-height: 1.2; white-space: nowrap;
+}
+.nuinv em i { font-style: normal; font-weight: 700; }
+.nuinv .yes { color: #fff; }
+.nuinv .yes i { color: var(--yellow); }
+.nuinv .no { color: var(--muted-dark); }
+.nuinv .no i { color: var(--red); }
+.nuinv-cap {
+  margin: .1em 0 0;
+  font-size: var(--fs-floor); color: var(--muted-dark); text-align: center;
+}
+
+
+/* #cp's cells are WIDTH-limited (wide-short viewBox), so their height is
+   fixed by the column width and no max-height can shave them — the 6 px the
+   1600x900 sweep flagged comes out of the caption gap instead */
+#cp .symcell { gap: .12em; }
+#cp .symcell figcaption { line-height: 1.05; }
+
+/* the two-row stage's C pills: the floor-size letter is plenty there, and the
+   full-size one was 3 px taller than the row at 1600x900 */
+.sym-2rows .symop-static b { font-size: var(--fs-floor); }
+
+/* two half-line reclaims the 1600x900 sweep asked for: line-height only —
+   the font sizes never move */
+#entropy .rbeats li { line-height: 1.22; }
+html[lang="ja"] #antihydrogen .rbeats li { line-height: 1.4; }
+
+
+/* the interdisciplinary beats run to full sentences; same half-line reclaim
+   the entropy column uses */
+#therapy .rbeats li, #mouse .rbeats li, #satellite .rbeats li { line-height: 1.24; }
+/* The full-sentence beats plus the untrimmed photographs need the width more
+   than the animations do — the art and the contained images both scale down
+   gracefully, a wrapped line does not. */
+#therapy .rside, #mouse .rside, #satellite .rside { flex: 1.3 1 0; }
+#satellite .rbeats { gap: clamp(4px, .7vh, 10px); }
+#mouse .rbeats { gap: clamp(4px, .7vh, 10px); }
+.rpair figcaption { line-height: 1.1; }
+
+
+/* ---- the real images, shown WHOLE ----
+   The 13.5vh cover strips cropped the experiment photographs into ribbons —
+   "the picture is there" without anyone being able to tell what it shows.
+   These variants trade a little height for the entire frame:
+   · .rreal — a measured-result image under its concept animation, full
+     column width, contained (the CT dose slice is 2.16:1, so this is tall
+     enough to show all of it);
+   · .rp-tall — a side photograph at ~2x the strip height, contained;
+   · .rp-contain — the CAD render, whole, letterboxed on the navy. */
+/* .rfig .rreal, not .rreal: the journal-plate rule is `.rfig img` (0,1,1)
+   and a lone class (0,1,0) loses to it — the CT kept its white card until
+   this selector outranked it. */
+.rfig .rreal {
+  flex: none;
+  width: 100%;
+  max-height: 24vh;
+  object-fit: contain;
+  border-radius: clamp(8px, .8vw, 16px);
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+/* Portraits: WHOLE, and as tall as the column can actually spare — flex,
+   not a fixed height. The beats take the space they need and the photograph
+   absorbs the remainder up to a cap, so no viewport/language combination can
+   push the last beat off the slide again. */
+.rp-tall {
+  flex: 1 1 0;
+  min-height: 120px;
+  height: auto;
+  max-height: 30vh;
+}
+.rp-tall img { object-fit: contain; box-shadow: none; }
+.rp-contain { height: clamp(110px, 15vh, 220px); }
+.rp-contain img { object-fit: contain; box-shadow: none; }
+/* ---- the split layout (#mouse, #satellite) ----
+   A TRUE 16:9 apparatus photograph at real size cannot share a column with
+   four beats — its height alone eats the column. So these two slides split
+   horizontally instead: animation and photo side by side on top, the beats
+   in two columns underneath. The photo is genuinely 16:9 at every viewport
+   (the sources were re-cut to that ratio around their centre of interest;
+   the flattening cap that shrank it "much smaller than 9" is gone). */
+.rsplit { flex-direction: column; gap: clamp(6px, 1vh, 16px); }
+.rsplit .rtop {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 32px);
+}
+.rsplit .rfig { flex: 1 1 0; min-width: 0; height: 100%; }
+.rphoto16 {
+  flex: 1.05 1 0;
+  min-width: 0;
+  margin: 0;
+  align-self: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(8px, .8vw, 16px);
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+}
+.rphoto16 img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.rb2 {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(18px, 2.2vw, 44px);
+  row-gap: clamp(5px, .8vh, 12px);
+}
+/* the split slides' result thumbnails stay compact under the animation */
+.rsplit .rpair img { height: clamp(64px, 9.5vh, 120px); }
+
+/* #therapy's left column also carries the measured CT strip. Once the
+   apparatus photo becomes a full 16:9 half-stage, keep that strip compact so
+   the concept animation and its caption still have a clear primary read. */
+#therapy .rsplit .rreal { max-height: clamp(76px, 10vh, 118px); }
+
+/* the mouse results now live in the LEFT column under the animation */
+.rfig .rpair { margin-top: clamp(2px, .4vh, 8px); }
+.rfig .rpair img {
+  height: clamp(96px, 15vh, 210px);
+  object-fit: contain;
+  box-shadow: none;
+  border-radius: clamp(6px, .6vw, 12px);
+  /* outranks the .rfig img journal plate, same as .rfig .rreal above */
+  background: none;
+  padding: 0;
+}

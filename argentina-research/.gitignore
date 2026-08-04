@@ -1,0 +1,24 @@
+# ---- 一次資料の PDF ----
+#   このデッキが引用している論文9本の現物。ルートの .gitignore が
+#   assets/misc/ を外しているのと理由は同じで、こちらのほうが重い：
+#
+#   · 出版社版がある      — APS (PRL 105/PRA 104)、AIP (APL 124/126)、
+#                            Elsevier (NIM-A 1017)。このリポジトリは public なので
+#                            再配布ポリシー・エンバーゴに触れうる
+#   · 本人の申請書がある  — forest2025-application-lite.pdf は JST 創発の申請書で、
+#                            経歴・予算内訳・利益相反の相手先まで載っている。
+#                            argentina/private/ と同格の扱いをすること
+#
+#   デッキが読むのは assets/img/fig-*.webp のほう（tools/render_research_figs.py が
+#   ここから焼く）なので、除外してもスライドは壊れない。
+#   ⚠ GitHub にバックアップされない。別途保全すること。
+assets/research/
+
+# ---- 2019年の元スライド ----
+#   assets/img/introduction/ は STEM Summer Program 2019 の自作スライド8枚
+#   （stem-summer-program2019-slide2_Page_*.jpg、計 5.4 MB）。
+#   理論セクション（#laws 〜 #cpt）を組むときの下敷きにしただけで、デッキは
+#   1枚も参照していない —— 図は全部この deck の SVG／canvas で描き直してある。
+#   スキャン画像を public リポジトリに置く必要がないので外す。
+#   ⚠ GitHub にバックアップされない。別途保全すること。
+assets/img/introduction/

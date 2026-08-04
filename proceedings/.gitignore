@@ -1,0 +1,12 @@
+# pdflatex の中間生成物。build_pdf.py が毎回焼き直す
+*.aux
+*.log
+*.out
+*.toc
+
+# --png で出す目視用プレビュー。提出物ではない
+preview-p*.png
+preview-ja-p*.png
+
+# build_pdf_ja.py が build_pdf.py を import したときの副産物
+__pycache__/

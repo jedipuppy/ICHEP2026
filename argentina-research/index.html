@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Atoms That Should Not Exist — Universidad Nacional del Comahue, Neuquén</title>
+<meta name="description" content="Research talk for teachers and science-education students: antihydrogen, muonium, francium and the neutron, and where the detectors built for them went next. Universidad Nacional del Comahue, Neuquén, Argentina, August 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="assets/css/intro.css">
+<!--
+  Offline-first slide deck for the Neuquén RESEARCH talk (Universidad Nacional
+  del Comahue · Facultad de Ingeniería, 5–9 August 2026).
+
+  This is the SECOND deck for that visit. argentina/index.html is the outreach
+  talk — the student-built cosmic-ray detector and the school network — and it
+  carries two self-introduction slides, #origin and #branches, because the
+  hosts asked for "a brief discussion of your research" alongside it. They then
+  asked for the research itself as a talk of its own, which is this.
+
+  So #origin and #branches are here too, but promoted: each is now the CHAPTER
+  OPENER for the slides that unpack it. Four exotic atoms become four slides,
+  three directions become three, and the outreach half of the ICHEP deck is not
+  included at all.
+
+  It SHARES ../assets/ with the ICHEP deck rather than copying it (the images
+  and video alone run to 300 MB), so every shared path here is ../assets/… and
+  window.ASSET_BASE is set below. Three files ARE copied into assets/ rather
+  than shared — intro.css, exotic.js, lang.js — because this deck changes how
+  they behave and the repo rule is that a sub-deck may not edit a sibling's
+  files. See README.md.
+
+  Nothing in this folder is allowed to modify the ICHEP deck's own files, and
+  nothing here modifies argentina/ either.
+
+  Run locally:  python -m http.server 8765   →  http://127.0.0.1:8765/argentina-research/
+  Keys: → / Space = next beat, then next slide · ← = back · Home/End · F = fullscreen
+  URL switches: ?static = no animation, every beat open (this is what the PDF
+                          exporter shoots) · ?only=<id> = one slide
+                ?lang=en|es = language (also set by the flag buttons)
+-->
+<script>
+  /* Must run before anything that resolves a shared asset path of its own.
+     See the comment on `A` in ../assets/js/charts.js. */
+  window.ASSET_BASE = '../';
+</script>
+</head>
+<body>
+
+<!-- Accel Kitchen logo (white version), inlined as a <symbol> so the wordmark
+     can use the bundled Fredoka face; an <img>-loaded SVG cannot see the
+     page's @font-face. Source: ../assets/img/
+     "accel-kitchen-material-logo copy-04.svg". -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="ak-logo" viewBox="0 0 337 52.7">
+    <text class="akl-word" transform="translate(118.3 41.4)"><tspan x="0" y="0">Accel Kitchen</tspan></text>
+    <g>
+    <path class="akl-red" d="M58.4,32.9c-.6.2-1.2.3-1.8.3s-.8,0-1.3-.2c0,.6,0,1.2-.1,1.9,1.2.8,2.7.9,4.1.2.6-.3,1-.7,1.4-1.1-.5-.5-.9-1.1-1.1-1.8-.4.3-.7.5-1.2.7Z"/>
+    <path class="akl-red" d="M67.9,31c-.7.4-1.5.5-2.2.5-1.2,0-2.3-.4-3.2-1.2-.2-.2-.5-.4-.7-.7,0,0-.1-.2-.2-.2,0,.2-.1.3-.2.5,0,.1,0,.3-.1.4-.2.5-.5,1-.9,1.4,0,0,0,.2,0,.2.2.5.5,1,.9,1.4.1.1.2.2.3.3.1,0,.2.2.3.3,1.1.8,2.5,1,3.8.5,1.1-.4,1.9-1.1,2.4-2.1.1-.3.2-.5.3-.8,0-.3,0-.6,0-.9-.2.1-.4.3-.6.4Z"/>
+    <g>
+    <path class="akl-stroke-w" d="M68.3,31.5c0-.3.1-.6.1-.9,0,0,0,0,0,0,0,.3,0,.6,0,.9Z"/>
+    <path class="akl-blue" d="M68.3,31.5c0-.3.1-.6.1-.9,0,0,0,0,0,0,0,.3,0,.6,0,.9Z"/>
+    </g>
+    <path class="akl-blue" d="M75.9,31.3c-.4.1-.8.2-1.3.2-.7,0-1.5-.2-2.2-.5-1-.5-1.8-1.3-2.3-2.3-.2.4-.5.8-.8,1.2-.1.1-.3.3-.4.4-.1.1-.3.2-.4.3,0,.3,0,.6-.1.9,0,.3,0,.6.1.9,0,.2,0,.4.2.6.2.6.5,1.1,1,1.6,1.8,1.8,4.7,1.9,6.5.1.3-.3.6-.7.8-1.1-.6-.7-.9-1.5-1.1-2.3Z"/>
+    <path class="akl-red" d="M69.7,25.6c0-.3-.2-.6-.3-.9-.7-1.5-2.2-2.3-3.7-2.3s-1.3.1-1.9.4c-1.4.7-2.2,2.1-2.3,3.6,0,.2,0,.3,0,.5,0,0,0,.1,0,.2,0,0,0,.2,0,.3,0,0,0,.2,0,.3,0,.2.2.5.3.7,1,2.1,3.5,2.9,5.6,1.9.3-.2.6-.4.9-.6.1-.1.2-.2.4-.3.1-.1.2-.3.3-.4.2-.3.4-.6.5-1,0-.1,0-.3,0-.4-.1-.6-.1-1.2,0-1.8Z"/>
+    <g>
+    <path class="akl-red" d="M54.4,32.7c-.4-.2-.7-.4-1.1-.7-.2-.1-.3-.3-.5-.5-.1-.2-.3-.3-.4-.5-.2-.3-.4-.7-.6-1,0,0,0-.2,0-.2-.5-.2-1-.3-1.5-.3s-1,0-1.5.3c-1,.4-1.9,1.2-2.3,2.2-.5,1-.5,2.2,0,3.2s1.2,1.9,2.2,2.3c1,.5,2.2.5,3.2,0,1-.4,1.9-1.2,2.3-2.2,0,0,0,0,0-.1,0-.1.1-.3.1-.4,0-.2,0-.3.1-.5,0-.5,0-1,0-1.6Z"/>
+    <path class="akl-red" d="M52.8,29.7s0,0,0,0c0,0,0,0,0,0,0,0,0,0,0,0Z"/>
+    </g>
+    <polygon class="akl-blue" points="60.7 27.6 60.7 27.6 60.7 27.6 60.7 27.6"/>
+    <path class="akl-blue" d="M60.8,28.2c0-.2,0-.3,0-.5,0,0,0-.1,0-.2,0,0,0,0,0,0,0,0,0,0,0,0,0-.1,0-.2,0-.3,0,0,0-.1,0-.2,0-.1,0-.3-.1-.4-.6-1.7-2.2-2.7-3.9-2.7s-1,0-1.5.3c-1,.4-1.9,1.2-2.3,2.2-.4.8-.4,1.8-.2,2.6,0,.2,0,.4.2.6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,.2.2.4.3.6,0,.1.1.2.2.3,0,0,0,.1.1.2.1.1.2.3.4.4.3.2.5.4.8.6.2.1.4.2.6.3.9.4,2,.4,3,0,.5-.2.9-.4,1.2-.8.1-.1.3-.2.4-.4.2-.2.3-.3.4-.5.3-.5.5-1,.6-1.6,0-.2,0-.4,0-.5,0,0,0,0,0,0Z"/>
+    <path class="akl-red" d="M78.5,25.1c-.4-1.1-1.1-1.9-2.1-2.4-.6-.3-1.2-.4-1.8-.4s-.9,0-1.4.2c-1.1.4-1.9,1.1-2.4,2.1-.1.3-.2.6-.3.9-.1.6-.1,1.2,0,1.8,0,0,0,0,0,.1,0,.1,0,.2,0,.4.4,1.1,1.1,1.9,2.1,2.4,1,.5,2,.5,3,.2,0,0,0,0,0,0,0-.7.2-1.4.5-2.1.3-.5.6-1,1.1-1.5.4-.4.9-.7,1.4-.9,0-.3-.1-.6-.2-.8Z"/>
+    <path class="akl-blue" d="M83.9,27.6c-.8-.9-1.9-1.3-3-1.3s-.8,0-1.2.2c-.1,0-.3,0-.4.1-.2,0-.3.1-.5.2-.3.2-.5.3-.8.6-.5.5-.8,1.1-1,1.7-.1.3-.2.6-.2.9,0,.2,0,.3,0,.5,0,.2,0,.3,0,.5,0,.6.3,1.2.6,1.7.1.2.3.4.5.6,1.6,1.7,4.2,1.7,5.9.1.8-.8,1.3-1.8,1.3-2.9,0-1.1-.4-2.2-1.2-3Z"/>
+    </g>
+    <g>
+    <g>
+    <path class="akl-red" d="M99.7,18.6c-.7-.3-1.3-.7-1.9-1.2-.3-.3-.5-.7-.7-1-.5.5-1,1.1-1.2,1.8-.4,1.1-.3,2.2.2,3.2.8,1.6,2.5,2.5,4.2,2.3-.3-.4-.5-.8-.7-1.2-.5-1.2-.4-2.6,0-3.8Z"/>
+    <path class="akl-blue" d="M108.5,20c-.2.1-.5.2-.7.3-.5.2-1.1.3-1.7.3s-.9,0-1.3-.2c-.1,0-.3,0-.4-.1-.1,0-.3-.1-.4-.2,0,0,0,0,0,0-.6-.3-1.2-.7-1.6-1.2-.3,0-.5,0-.8,0s-.6,0-.9,0c0,0,0,0,0,0-.5,1-.5,2.2,0,3.2.2.5.5.9.8,1.3.1.1.2.2.3.3.1.1.2.2.4.3.2.1.4.3.7.4,1,.5,2.2.5,3.2,0,1.8-.7,2.9-2.6,2.6-4.5Z"/>
+    <path class="akl-red" d="M110,14.2c-.4-1.1-1.1-1.9-2.1-2.4-.6-.3-1.2-.4-1.8-.4s-.2,0-.2,0c.8,1.4.9,3,.3,4.5,0,.1-.1.3-.2.4,0,.1-.1.3-.2.4-.2.3-.4.6-.7.9-.1.1-.2.2-.4.3-.1,0-.2.2-.4.3-.1,0-.3.1-.4.2-.2.1-.4.2-.6.3.2.2.5.4.8.6,0,0,.2.1.3.2,0,0,.1,0,.2,0,.1,0,.3.1.4.2.8.3,1.8.3,2.6,0,.3,0,.5-.2.8-.4.1,0,.2-.2.4-.3.1,0,.2-.2.3-.3,1.2-1.1,1.6-2.8,1.1-4.4Z"/>
+    <path class="akl-blue" d="M101.1,18.1c.2,0,.4,0,.7,0,0-.2-.2-.3-.2-.5-.2.1-.3.3-.4.5Z"/>
+    <path class="akl-blue" d="M104.9,11.6c0-.1-.2-.2-.3-.4,0,0,0-.1-.1-.2,0,0-.1,0-.2-.2-.8-.7-1.7-1.1-2.7-1.1,0,0,0,0,0,0-1.1,0-2.1.4-2.9,1.2-1.2,1.1-1.5,2.7-1.1,4.1,0,.1,0,.3.1.4,0,.1.1.3.2.4.2.3.4.7.7,1,.5.5,1.1.8,1.7,1,.1,0,.3.1.4.1.2,0,.3,0,.5,0,.1-.2.3-.3.4-.5,0,.2.1.3.2.5.2,0,.3,0,.5,0,.2,0,.3,0,.4-.1.3,0,.6-.2.9-.4.1,0,.2-.1.4-.2.1,0,.2-.2.3-.3,0,0,0,0,.1-.1.2-.1.3-.3.4-.5,0-.1.2-.3.3-.4,0-.1.2-.3.2-.4.6-1.3.5-2.9-.3-4.1Z"/>
+    </g>
+    <line class="akl-stroke-b" x1="97.3" y1="25.4" x2="93.7" y2="28.8"/>
+    <line class="akl-stroke-b" x1="96.1" y1="24.1" x2="90.8" y2="29.2"/>
+    <line class="akl-stroke-b" x1="94.9" y1="22.9" x2="92.2" y2="25.4"/>
+    </g>
+    <path class="akl-white" d="M89.6,16.7c-1.1-3.5-4.8-5.6-8.4-4.5h0s-15.1,4.6-15.1,4.6c-.7-1.9-2.9-3-4.9-2.4-2,.6-3.2,2.7-2.7,4.7l-17.4,5.3c-3.6,1.1-5.6,4.8-4.5,8.4l6.4-1.9,40.1-12.1h0s6.4-1.9,6.4-1.9Z"/>
+    <path class="akl-white" d="M96.7,33.4l-.4-4L3.7,37.7c-1.1,0-1.9,1.1-1.8,2.2h0c0,.3.1.5.2.8h0c.4,1,1.3,2.3,2.7,2.2,1.4,0,7.8-2,10.8-2.2h0l10.1-.9h0c2.9-.3,14.2-.7,15.8,1.3,0,0,0,0,0,0,1.6,4.6,6.2,7.7,11.3,7.3l33.9-3c6.1-.5,10.5-5.9,10-11.9Z"/>
+  </symbol>
+</svg>
+
+<!-- With JS off, .rv never gets .on and beats never arrive. Show everything. -->
+<noscript><style>
+  .rv { opacity: 1 !important; transform: none !important; }
+  .uspot { opacity: 0 !important; }
+</style></noscript>
+
+<!-- progress dots (populated by presentation.js) -->
+<nav id="dots" aria-label="Sections"></nav>
+
+<!-- language switch (populated by assets/js/lang.js). The flags are drawn as
+     inline SVG rather than emoji, for the same reason lecture/ does it:
+     emoji flags do not render on Windows. -->
+<nav id="langsw" aria-label="Language"></nav>
+
+<!-- ══════════════ 0 · HERO ══════════════ -->
+<section class="slide theme-navy" id="hero" data-label="Hello">
+  <!-- #herofx, not #sky: #sky is styled in the SHARED style.css, and this
+       deck draws something different on it. See assets/js/herofx.js. -->
+  <canvas id="herofx" aria-hidden="true"></canvas>
+  <div class="inner hero-inner">
+    <p class="kicker rv" data-t="hero.kicker"></p>
+    <h1 class="rv" data-t="hero.title"></h1>
+    <!-- hero.subtitle used to sit here; cut on request — the title and
+         the speaker line carry the page. The key stays in the content
+         files, off the slide. -->
+    <div class="hero-byline rv">
+      <svg class="hero-logo" role="img" aria-label="Accel Kitchen"><use href="#ak-logo"/></svg>
+      <div>
+        <p class="hero-author" data-t="hero.author"></p>
+        <p class="hero-affil" data-t="hero.affil"></p>
+      </div>
+    </div>
+    <p class="hero-hint rv" data-t="hero.hint"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 1 · LAWS ══════════════
+     The simulation hypothesis is the hook; the claim physics actually makes is
+     narrower, and the slide separates three things people run together —
+     determinism, unpredictability, and the quantum measurement postulate.
+     Two double pendulums, driven by assets/js/laws.js. -->
+<section class="slide fill theme-navy intro" id="laws" data-label="Laws or a rendering?" data-steps="5">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="law.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="law.title"></h2></div>
+    </header>
+
+    <div class="lawstage">
+      <figure class="lawsim" data-step="1">
+        <img src="assets/img/intro-sim-brain.webp" data-t-alt="law.sim.alt" alt="">
+        <figcaption data-t="law.sim.cap"></figcaption>
+      </figure>
+
+      <div class="lawslab">
+        <div class="lawsrigs" data-step="2">
+          <div class="lawsrig" data-rig="a"><span class="lawsart"></span><b data-t="law.rig.a"></b></div>
+          <div class="lawsrig" data-rig="b"><span class="lawsart"></span><b data-t="law.rig.b"></b></div>
+        </div>
+        <p class="lawsdelta" data-step="2">
+          <span data-t="law.delta"></span> <b data-laws="delta">0.000</b> <span data-t="law.rad"></span>
+        </p>
+        <div class="lawsbtns" data-step="2">
+          <button class="opbtn" type="button" data-laws-act="same" data-t="law.btn.same"></button>
+          <button class="opbtn" type="button" data-laws-act="nudge" data-t="law.btn.nudge"></button>
+        </div>
+        <ol class="rbeats lawsbeats">
+          <li data-step="3" data-t="law.b1"></li>
+          <li data-step="4" data-t="law.b2"></li>
+          <li class="key" data-step="5" data-t="law.b3"></li>
+        </ol>
+      </div>
+    </div>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 2 · UNIVERSE ══════════════
+     Ten beats from the Big Bang to now, and then the question the rest of the
+     talk answers. Beat 3 is why the slide exists: matter and antimatter are
+     made in equal numbers and annihilate, so on the arithmetic there should be
+     nothing here — and there is.
+
+     assets/img/universe.svg is licensed stock artwork carrying NO text at all
+     (see README.md), which is what makes it usable: every word here is ours,
+     in the deck's type, translated like any other slide.
+
+     THE COORDINATES ARE MEASURED, NOT GUESSED — the same rule README.md sets
+     for #branches. The SVG was rendered at its own 2000×1400 viewBox and
+     profiled: artwork occupies y 33.9%–75.0%, the clear sky above peaks at
+     luminance 59/255 (so white type is safe at every x, unlike #branches), the
+     SVG's own empty band below starts at 76.3%, and the eras centre on the x
+     fractions used by each .ucap. assets/js/universe.js repeats the same list.
+     Re-measure before moving anything; the procedure is in README.md. -->
+<section class="slide bleed" id="universe" data-label="13.8 billion years" data-steps="10">
+  <div class="uscene">
+    <img class="uscene-bg" src="assets/img/universe.svg" data-t-alt="uni.alt.bg" alt="">
+    <div class="uspot" aria-hidden="true"></div>
+
+    <header class="uhead">
+      <p class="kicker" data-t="uni.kicker"></p>
+      <h2 data-t="uni.title"></h2>
+    </header>
+
+    <!-- The era NAMES pin to their part of the drawing and accumulate, so by
+         the end the picture is captioned the way the reference artwork is.
+         --row alternates them between two lines: 'particles' and 'nuclei' are
+         only 10% of the frame apart and would collide on one. -->
+    <div class="ucap" data-step="1" style="--x:9%;    --row:0"><b data-t="uni.e1.h"></b></div>
+    <div class="ucap" data-step="2" style="--x:17%;   --row:1"><b data-t="uni.e2.h"></b></div>
+    <div class="ucap" data-step="4" style="--x:27%;   --row:0"><b data-t="uni.e4.h"></b></div>
+    <div class="ucap" data-step="5" style="--x:39%;   --row:1"><b data-t="uni.e5.h"></b></div>
+    <div class="ucap" data-step="6" style="--x:48.7%; --row:0"><b data-t="uni.e6.h"></b></div>
+    <div class="ucap" data-step="7" style="--x:56%;   --row:1"><b data-t="uni.e7.h"></b></div>
+    <div class="ucap" data-step="8" style="--x:65%;   --row:0"><b data-t="uni.e8.h"></b></div>
+    <div class="ucap" data-step="9" style="--x:87.5%; --row:1"><b data-t="uni.e9.h"></b></div>
+
+    <!-- …and the sentence for whichever era is being talked about now. These
+         are stacked in one box and only the current one shows: steps.js marks
+         it .now. Pinning a sentence to each era instead would put it in a
+         17cqw column, which at this frame's letterboxed width wraps to six
+         lines — see the note in intro.css. -->
+    <div class="unow-box">
+      <p class="unow" data-step="1" data-t="uni.e1.b"></p>
+      <p class="unow" data-step="2" data-t="uni.e2.b"></p>
+      <p class="unow" data-step="4" data-t="uni.e4.b"></p>
+      <p class="unow" data-step="5" data-t="uni.e5.b"></p>
+      <p class="unow" data-step="6" data-t="uni.e6.b"></p>
+      <p class="unow" data-step="7" data-t="uni.e7.b"></p>
+      <p class="unow" data-step="8" data-t="uni.e8.b"></p>
+      <p class="unow" data-step="9" data-t="uni.e9.b"></p>
+    </div>
+
+    <!-- Beat 3. NOT marked data-step: universe.js owns its .on class, because
+         the annihilation has to switch off again when the walk moves past it,
+         whereas every caption stays up. Two owners of one class would fight. -->
+    <div class="uann" aria-hidden="true">
+      <p class="uann-note" data-t="uni.ann.note"></p>
+    </div>
+
+    <!-- the TIME rail, in the empty band the artwork itself reserves.
+         --x here is a fraction of the RAIL (inset 6% either side), not of the
+         frame: rail_x = (frame_x − 6) / 88. -->
+    <div class="urail" aria-hidden="true">
+      <span class="urail-cap" data-t="uni.rail"></span>
+      <span class="urail-marker"></span>
+      <span class="utick" style="--x:3.4%"  data-t="uni.t1"></span>
+      <span class="utick" style="--x:37.5%" data-t="uni.t5"></span>
+      <span class="utick" style="--x:92.6%" data-t="uni.t9"></span>
+    </div>
+
+    <!-- uni.ask.sub used to sit here as a <small>. "Two questions. Four atoms.
+         Fifteen years." read as a riddle rather than a summary, so it is off the
+         slide. The keys stay in the content files, like uni.t2 and friends. -->
+    <p class="uask" data-step="10"><span data-t="uni.ask"></span></p>
+  </div>
+  <p class="more" data-t="ui.more"></p>
+</section>
+
+<!-- ══════════════ 2b · POSITRON ══════════════
+     How anybody knows any of this. #universe has just said that matter and
+     antimatter were made in equal numbers and annihilated; #antiparticle is
+     about to say what an antiparticle IS. Between the two sits the evidence,
+     and it is one photograph.
+
+     The argument is entirely geometric, which is why assets/js/pairprod.js
+     builds the picture rather than drawing it by hand: both halves of the track
+     bend the SAME way, and the half above the lead plate bends HARDER. Less
+     momentum above means the plate took energy, means it was travelling
+     upward — and only once the direction of travel is settled does the sense
+     of the bend name a sign of charge. The two radii are in Anderson's own
+     ratio, 63 MeV : 23 MeV.
+
+     The button is the identification: it lays the electron that would have
+     curved the other way over the track that was actually photographed. -->
+<section class="slide fill theme-navy intro" id="positron" data-label="The positron"
+         data-steps="5">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="po.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="po.title"></h2></div>
+    </header>
+
+    <div class="ppstage">
+      <div class="ppleft">
+        <div class="ppart"></div>
+        <div class="ppbtns" data-step="4">
+          <button class="opbtn" type="button" data-po-act="ghost" data-t="po.btn"></button>
+        </div>
+      </div>
+      <div class="ppright">
+        <ol class="rbeats">
+          <li data-step="1" data-t="po.b1"></li>
+          <li data-step="2" data-t="po.b2"></li>
+          <li data-step="3" data-t="po.b3"></li>
+          <li data-step="4" data-t="po.b4"></li>
+          <li class="key" data-step="5" data-t="po.b5"></li>
+        </ol>
+      </div>
+    </div>
+    <p class="rref rv" data-t="po.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 2c · PAIR PRODUCTION ══════════════
+     And now nobody waits for a cosmic ray. The dial is the energy AVAILABLE TO
+     MAKE MASS, and its two marks are just 2mc² — 1.022 MeV for an electron
+     pair, 1.88 GeV for a proton pair. Below a mark the beam lands and nothing
+     comes out; above it, a pair springs from the vertex and curls apart, which
+     is #hero's picture and Anderson's photograph in one glyph.
+
+     Why "available" rather than a beam energy, and where the Bevatron's 6.2 GeV
+     belongs instead: the header of assets/js/pairprod.js, and README.md.
+
+     The three verdict lines are stacked in one box and only the current one
+     shows — the same thing #universe does with .unow, and for the same reason:
+     a sentence has to translate, so it stays in the DOM under a data-t key
+     rather than being written into the SVG by hand. -->
+<section class="slide fill theme-navy intro" id="pairprod" data-label="Pair production"
+         data-steps="5">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="pp.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="pp.title"></h2></div>
+    </header>
+
+    <div class="ppstage">
+      <div class="ppleft">
+        <div class="ppart"></div>
+        <!-- pairprod.js owns .on inside this box; the box itself is the beat -->
+        <div class="ppsay-box" data-step="2">
+          <p class="ppsay" data-pp-say="no" data-t="pp.say.no"></p>
+          <p class="ppsay" data-pp-say="e" data-t="pp.say.e"></p>
+          <p class="ppsay" data-pp-say="p" data-t="pp.say.p"></p>
+        </div>
+        <div class="ppbtns" data-step="2">
+          <button class="opbtn" type="button" data-pp-act="down" data-t="pp.btn.down"></button>
+          <button class="opbtn" type="button" data-pp-act="up" data-t="pp.btn.up"></button>
+        </div>
+      </div>
+      <div class="ppright">
+        <ol class="rbeats">
+          <li data-step="1" data-t="pp.b1"></li>
+          <li data-step="2" data-t="pp.b2"></li>
+          <li data-step="3" data-t="pp.b3"></li>
+          <li data-step="4" data-t="pp.b4"></li>
+          <li class="key" data-step="5" data-t="pp.b5"></li>
+        </ol>
+      </div>
+    </div>
+    <p class="rref rv" data-t="pp.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 3 · ANTIPARTICLE ══════════════
+     Same mass, opposite charge, opposite spin. The pair production itself is
+     not repeated here — #pairprod has just done it on demand, and #universe
+     beat 3 annihilated a whole crowd of them before that. This slide is the
+     definition the two of them earned. -->
+<section class="slide fill theme-navy intro" id="antiparticle" data-label="Antiparticle"
+         data-steps="6" data-symmetry="solo">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="ap.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="ap.title"></h2></div>
+    </header>
+
+    <div class="symstage sym-2rows">
+      <div class="sym-pair">
+        <figure class="symcell" data-chain="" data-cell-at="1">
+          <span class="symart"></span><figcaption data-t="ap.cell.e"></figcaption>
+        </figure>
+        <div class="symop-static" data-cell-at="2"><b>C</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 15A17 17 0 0 0 32 49Z" fill="#e85058"/><path d="M32 15A17 17 0 0 1 32 49Z" fill="#3860a8"/><path d="M23 28v8M19 32h8M37 32h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 17A22 21 0 0 1 48 17" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M42 11l7 6-9 3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 47A22 21 0 0 1 16 47" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M22 53l-7-6 9-3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="ap.op"></span></div>
+        <figure class="symcell" data-chain="C" data-cell-at="2">
+          <span class="symart"></span><figcaption data-t="ap.cell.p"></figcaption>
+        </figure>
+      </div>
+
+      <!-- The row that breaks C. Neutrinos have only ever been found
+           left-handed — spin against the motion. Apply C (the whole operation
+           this slide just introduced) and you get a left-handed antineutrino:
+           a particle nature simply does not have. The stamp says so. This is
+           the picture #cp resolves two slides later, once helicity has a name:
+           C alone maps our world onto one that does not exist. -->
+      <div class="sym-pair nurow">
+        <figure class="symcell" data-chain="" data-cell-at="4" data-pop="nu">
+          <span class="symart"></span><figcaption data-t="ap.cell.nu"></figcaption>
+        </figure>
+        <div class="symop-static" data-cell-at="5"><b>C</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 15A17 17 0 0 0 32 49Z" fill="#e85058"/><path d="M32 15A17 17 0 0 1 32 49Z" fill="#3860a8"/><path d="M23 28v8M19 32h8M37 32h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 17A22 21 0 0 1 48 17" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M42 11l7 6-9 3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 47A22 21 0 0 1 16 47" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M22 53l-7-6 9-3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="ap.op"></span></div>
+        <figure class="symcell nocell" data-chain="C" data-cell-at="5" data-pop="nu">
+          <span class="symart"></span>
+          <!-- white over a dark halo: the first cut drew the cross red, on a
+               disc that is itself red under C, and it vanished into it -->
+          <svg class="nostamp" data-step="5" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M16 16 84 84M84 16 16 84" stroke="#141b2e" stroke-width="18"
+                  stroke-linecap="round" opacity=".85"/>
+            <path d="M16 16 84 84M84 16 16 84" stroke="#fff" stroke-width="9"
+                  stroke-linecap="round"/>
+          </svg>
+          <figcaption class="no" data-t="ap.cell.nubar"></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <ul class="symtable">
+      <li data-step="3"><span data-t="ap.t1.k"></span><b data-t="ap.t1.v"></b></li>
+      <li data-step="3"><span data-t="ap.t2.k"></span><b data-t="ap.t2.v"></b></li>
+      <li data-step="3"><span data-t="ap.t3.k"></span><b data-t="ap.t3.v"></b></li>
+    </ul>
+    <p class="symsay" data-step="4" data-t="ap.nu1"></p>
+    <p class="symsay" data-step="5" data-t="ap.nu2"></p>
+    <p class="symsay key" data-step="6" data-t="ap.punch"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 4 · ANTIWORLD ══════════════
+     C alone. Every charge flips and the two arrows do not move, so the
+     handedness is untouched — and that is why this is not the antimatter world. -->
+<section class="slide fill theme-navy intro" id="antiworld" data-label="Charge alone"
+         data-steps="4" data-symmetry="box">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="aw.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="aw.title"></h2></div>
+    </header>
+
+    <div class="symstage sym-row">
+      <figure class="symcell" data-chain="" data-cell-at="1">
+        <span class="symart"></span><figcaption data-t="aw.cell.ours"></figcaption>
+      </figure>
+      <button class="symop" type="button" data-op-at="2">
+        <b>C</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 15A17 17 0 0 0 32 49Z" fill="#e85058"/><path d="M32 15A17 17 0 0 1 32 49Z" fill="#3860a8"/><path d="M23 28v8M19 32h8M37 32h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 17A22 21 0 0 1 48 17" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M42 11l7 6-9 3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 47A22 21 0 0 1 16 47" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M22 53l-7-6 9-3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="aw.op"></span>
+      </button>
+      <figure class="symcell" data-chain="C" data-cell-at="2">
+        <span class="symart"></span><figcaption data-t="aw.cell.c"></figcaption>
+      </figure>
+    </div>
+
+    <p class="symsay" data-step="3" data-t="aw.b1"></p>
+    <p class="symsay key" data-step="4" data-t="aw.punch"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 5 · CP ══════════════
+     C, then the mirror. P flips momentum and leaves spin alone, so now the
+     handedness flips too and this really is the antimatter world. -->
+<section class="slide fill theme-navy intro" id="cp" data-label="CP"
+         data-steps="5" data-symmetry="box">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="cp.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="cp.title"></h2></div>
+    </header>
+
+    <div class="symstage sym-row">
+      <figure class="symcell" data-chain="" data-cell-at="1">
+        <span class="symart"></span><figcaption data-t="cp.cell.ours"></figcaption>
+      </figure>
+      <button class="symop" type="button" data-op-at="2">
+        <b>C</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 15A17 17 0 0 0 32 49Z" fill="#e85058"/><path d="M32 15A17 17 0 0 1 32 49Z" fill="#3860a8"/><path d="M23 28v8M19 32h8M37 32h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 17A22 21 0 0 1 48 17" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M42 11l7 6-9 3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 47A22 21 0 0 1 16 47" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M22 53l-7-6 9-3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="cp.op.c"></span>
+      </button>
+      <figure class="symcell" data-chain="C" data-cell-at="2">
+        <span class="symart"></span><figcaption data-t="cp.cell.c"></figcaption>
+      </figure>
+      <button class="symop" type="button" data-op-at="3">
+        <b>P</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 8v48" stroke="#f0b810" stroke-width="2.6" stroke-dasharray="4.5 4.5"/><path d="M10 32h14" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round"/><path d="M19 25l7 7-7 7" fill="none" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 32H40" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round"/><path d="M45 25l-7 7 7 7" fill="none" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="cp.op.p"></span>
+      </button>
+      <figure class="symcell" data-chain="CP" data-cell-at="3">
+        <span class="symart"></span><figcaption data-t="cp.cell.cp"></figcaption>
+      </figure>
+    </div>
+
+    <p class="symsay" data-step="4" data-t="cp.b1"></p>
+
+    <!-- Everything ever OBSERVED, as a 2x2. Only the diagonal is populated —
+         which is the whole argument made visual: C alone moves vertically
+         (into an empty box), P alone horizontally (empty box), and CP moves
+         along the diagonal, from one observed particle to the other. -->
+    <div class="nuinv" data-step="4">
+      <span class="nv0"></span>
+      <b data-t="nv.left"></b>
+      <b data-t="nv.right"></b>
+      <b data-t="nv.nu"></b>
+      <em class="yes"><i>✓</i> <span data-t="nv.seen"></span></em>
+      <em class="no"><i>✗</i> <span data-t="nv.never"></span></em>
+      <b data-t="nv.nubar"></b>
+      <em class="no"><i>✗</i> <span data-t="nv.never"></span></em>
+      <em class="yes"><i>✓</i> <span data-t="nv.seen"></span></em>
+    </div>
+    <p class="nuinv-cap" data-step="4" data-t="nv.cap"></p>
+
+    <p class="symsay key" data-step="5" data-t="cp.punch"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 6 · PARITY ══════════════
+     Four rungs, and NO JavaScript: every mirror on this slide is a CSS
+     scaleX(-1) on a duplicate, and the two molecules are two inline SVGs whose
+     labels differ by one swap — which is exactly what an enantiomer is.
+
+     The climb is not "the mirror doesn't happen to occur". For the first three
+     rungs the mirror is allowed AND real: mirror buildings get built, situs
+     inversus is about 1 in 10,000 people, and both enantiomers are routinely
+     synthesised. Only on the fourth does nature refuse. -->
+<section class="slide fill theme-navy intro" id="parity" data-label="Parity in nature" data-steps="5">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="pa.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="pa.title"></h2></div>
+    </header>
+
+    <div class="ladder">
+      <div class="rung" data-step="1">
+        <p class="rung-lab"><b data-t="pa.r1.h"></b><span data-t="pa.r1.b"></span></p>
+        <div class="rung-pair">
+          <img src="assets/img/intro-city.webp" data-t-alt="pa.r1.alt" alt="">
+          <span class="mirror" aria-hidden="true"></span>
+          <img class="mir" src="assets/img/intro-city.webp" alt="">
+        </div>
+        <p class="rung-verdict ok" data-t="pa.ok"></p>
+      </div>
+
+      <div class="rung" data-step="2">
+        <p class="rung-lab"><b data-t="pa.r2.h"></b><span data-t="pa.r2.b"></span></p>
+        <div class="rung-pair">
+          <img src="assets/img/intro-body.webp" data-t-alt="pa.r2.alt" alt="">
+          <span class="mirror" aria-hidden="true"></span>
+          <img class="mir" src="assets/img/intro-body.webp" alt="">
+        </div>
+        <p class="rung-verdict ok" data-t="pa.r2.v"></p>
+      </div>
+
+      <div class="rung" data-step="3">
+        <p class="rung-lab"><b data-t="pa.r3.h"></b><span data-t="pa.r3.b"></span></p>
+        <div class="rung-pair">
+          <!-- an enantiomer is the same drawing with two substituents swapped,
+               so these are two SVGs and not a transform: the labels have to stay
+               the right way round to be read. -->
+          <svg viewBox="0 0 120 120" class="mol" aria-hidden="true">
+            <path d="M60 34 60 62M60 62 30 78M60 62 90 78M60 62 60 100" />
+            <circle cx="60" cy="62" r="9" /><text x="60" y="66" class="mol-c">C</text>
+            <text x="60" y="24">NH₂</text><text x="20" y="90">HOOC</text>
+            <text x="100" y="90">H</text><text x="60" y="115">CH₃</text>
+          </svg>
+          <span class="mirror" aria-hidden="true"></span>
+          <svg viewBox="0 0 120 120" class="mol" aria-hidden="true">
+            <path d="M60 34 60 62M60 62 30 78M60 62 90 78M60 62 60 100" />
+            <circle cx="60" cy="62" r="9" /><text x="60" y="66" class="mol-c">C</text>
+            <text x="60" y="24">NH₂</text><text x="20" y="90">H</text>
+            <text x="100" y="90">COOH</text><text x="60" y="115">CH₃</text>
+          </svg>
+        </div>
+        <p class="rung-verdict ok" data-t="pa.r3.v"></p>
+      </div>
+
+      <div class="rung last" data-step="4">
+        <p class="rung-lab"><b data-t="pa.r4.h"></b><span data-t="pa.r4.b"></span></p>
+        <div class="rung-pair">
+          <!-- spin is axial and survives the mirror; the electrons' momentum
+               does not. So the mirror world emits them the other way — and that
+               is the one nature never does. -->
+          <svg viewBox="0 0 120 120" class="co60" aria-hidden="true">
+            <path class="spin" d="M42 30a18 7 0 1 0 36 0" /><path class="spin-h" d="M78 30l-5-5M78 30l-6 5" />
+            <circle class="nuc" cx="60" cy="58" r="17" /><text x="60" y="63">Co</text>
+            <path class="emit" d="M48 78 40 104M60 80 60 106M72 78 80 104" />
+            <circle class="beta" cx="38" cy="108" r="5" /><circle class="beta" cx="60" cy="110" r="5" />
+            <circle class="beta" cx="82" cy="108" r="5" />
+          </svg>
+          <span class="mirror" aria-hidden="true"></span>
+          <svg viewBox="0 0 120 120" class="co60 no" aria-hidden="true">
+            <path class="spin" d="M42 30a18 7 0 1 0 36 0" /><path class="spin-h" d="M78 30l-5-5M78 30l-6 5" />
+            <circle class="nuc" cx="60" cy="58" r="17" /><text x="60" y="63">Co</text>
+            <path class="emit" d="M48 40 40 16M60 38 60 14M72 40 80 16" />
+            <circle class="beta" cx="38" cy="12" r="5" /><circle class="beta" cx="60" cy="10" r="5" />
+            <circle class="beta" cx="82" cy="12" r="5" />
+            <path class="cross" d="M22 22 98 98M98 22 22 98" />
+          </svg>
+        </div>
+        <p class="rung-verdict no" data-t="pa.r4.v"></p>
+      </div>
+    </div>
+
+    <p class="symsay key" data-step="5" data-t="pa.punch"></p>
+    <p class="rref rv" data-t="pa.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 6b · CP VIOLATION, MEASURED ══════════════
+     The counter slide. K_L's semileptonic charge asymmetry run live:
+     δ_L = 3.3e-3 (PDG), seeded so every showing counts the same. The 1964
+     discovery is the citation; the physics note is at the top of cpviol.js.
+     This is the hinge of the whole talk: CP is broken — measured — but far
+     too little to explain the matter around us, which is the licence for the
+     EDM searches the research half is about. -->
+<section class="slide fill theme-navy intro" id="cpviol" data-label="CP, measured" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="kv.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="kv.title"></h2></div>
+    </header>
+
+    <div class="kvstage">
+      <div class="kvleft">
+        <div class="kvbox"></div>
+        <p class="kvcount">
+          <span data-t="kv.minus"></span> <b data-kv="minus">0</b>
+          <i></i>
+          <span data-t="kv.plus"></span> <b data-kv="plus">0</b>
+        </p>
+        <p class="kvdiff">
+          <span data-t="kv.diff"></span> <b class="hl" data-kv="diff">+0</b>
+          <i>→</i> <b class="hl" data-kv="rate">0.0</b> <span data-t="kv.permil"></span>
+        </p>
+        <div class="kvbtns">
+          <button class="opbtn" type="button" data-kv-act="run" data-t="kv.btn"></button>
+        </div>
+      </div>
+      <div class="kvright">
+        <ol class="rbeats">
+          <li data-step="1" data-t="kv.b1"></li>
+          <li data-step="2" data-t="kv.b2"></li>
+          <li data-step="3" data-t="kv.b3"></li>
+          <li class="key" data-step="4" data-t="kv.b4"></li>
+        </ol>
+      </div>
+    </div>
+    <p class="rref rv" data-t="kv.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 7 · TIME REVERSAL ══════════════
+     T across the top, C then P around the bottom. The two right-hand boxes are
+     NOT the same picture and never can be — T does not touch charge. The
+     question is whether they are the same physics. -->
+<section class="slide fill theme-navy intro" id="timerev" data-label="Time reversal"
+         data-steps="5" data-symmetry="box">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="tr.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="tr.title"></h2></div>
+    </header>
+
+    <div class="symstage sym-quad">
+      <figure class="symcell" data-chain="" data-cell-at="1" style="--gx:1; --gy:1">
+        <span class="symart"></span><figcaption data-t="tr.cell.ours"></figcaption>
+      </figure>
+      <button class="symop across" type="button" data-op-at="2" style="--gx:2; --gy:1">
+        <b>T</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M29 32 47 21v22ZM11 32 29 21v22Z" fill="#9dbcfb"/></svg></span><span class="opword" data-t="tr.op.t"></span>
+      </button>
+      <figure class="symcell" data-chain="T" data-cell-at="2" style="--gx:3; --gy:1">
+        <span class="symart"></span><figcaption data-t="tr.cell.t"></figcaption>
+      </figure>
+
+      <button class="symop down" type="button" data-op-at="3" style="--gx:1; --gy:2">
+        <b>C</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 15A17 17 0 0 0 32 49Z" fill="#e85058"/><path d="M32 15A17 17 0 0 1 32 49Z" fill="#3860a8"/><path d="M23 28v8M19 32h8M37 32h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 17A22 21 0 0 1 48 17" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M42 11l7 6-9 3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 47A22 21 0 0 1 16 47" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M22 53l-7-6 9-3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="tr.op.c"></span>
+      </button>
+      <div class="symask" data-cell-at="5" style="--gx:3; --gy:2" data-t="tr.ask"></div>
+
+      <figure class="symcell" data-chain="C" data-cell-at="3" style="--gx:1; --gy:3">
+        <span class="symart"></span><figcaption data-t="tr.cell.c"></figcaption>
+      </figure>
+      <button class="symop across" type="button" data-op-at="4" style="--gx:2; --gy:3">
+        <b>P</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 8v48" stroke="#f0b810" stroke-width="2.6" stroke-dasharray="4.5 4.5"/><path d="M10 32h14" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round"/><path d="M19 25l7 7-7 7" fill="none" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 32H40" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round"/><path d="M45 25l-7 7 7 7" fill="none" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="tr.op.p"></span>
+      </button>
+      <figure class="symcell" data-chain="CP" data-cell-at="4" style="--gx:3; --gy:3">
+        <span class="symart"></span><figcaption data-t="tr.cell.cp"></figcaption>
+      </figure>
+    </div>
+
+    <p class="symsay key" data-step="5" data-t="tr.punch"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 8 · ENTROPY ══════════════
+     The gas box. Integer arithmetic, no particle–particle collisions, so the
+     reversal is the real time-reversed solution rather than a replayed
+     recording, and C(N,k)/2^N is exactly right rather than approximately.
+     See the header of assets/js/entropy.js. -->
+<section class="slide fill theme-navy intro" id="entropy" data-label="Entropy" data-steps="5">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="en.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="en.title"></h2></div>
+    </header>
+
+    <div class="entstage">
+      <div class="entleft">
+        <div class="entbox"></div>
+        <div class="entbtns">
+          <button class="opbtn" type="button" data-ent-act="play" data-t="en.btn.play"></button>
+          <button class="opbtn" type="button" data-ent-act="reverse" data-t="en.btn.rev"></button>
+        </div>
+      </div>
+
+      <div class="entright">
+        <p class="entcount">
+          <span data-t="en.left"></span> <b data-ent="left">24</b>
+          <i></i>
+          <span data-t="en.right"></span> <b data-ent="right">0</b>
+        </p>
+        <p class="entways">
+          <b data-ent="ways">1</b> <span data-t="en.ways"></span>
+          <b data-ent="total">16,777,216</b>
+          <i>→</i> <b class="hl" data-ent="pct">0.0000060 %</b>
+        </p>
+        <div class="entstrip"></div>
+        <p class="entstrip-cap" data-t="en.strip"></p>
+        <ol class="rbeats">
+          <li data-step="3" data-t="en.b1"></li>
+          <li data-step="4" data-t="en.b2"></li>
+          <li class="key" data-step="5" data-t="en.b3"></li>
+        </ol>
+      </div>
+    </div>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 9 · CPT ══════════════
+     One particle, all four corners, and the theorem stated correctly.
+     T does not touch charge, so CPT of an electron is a POSITRON with reversed
+     spin — not an electron. The 2019 original labels that corner "electron
+     (should be)", which no product of C, P and T can reach. What CPT actually
+     guarantees is that this positron has EXACTLY the electron's mass and
+     lifetime and exactly the opposite charge — which is a measurement, and it
+     is the next chapter of this deck. -->
+<section class="slide fill theme-navy intro" id="cpt" data-label="CPT"
+         data-steps="5" data-symmetry="solo">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="ct.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="ct.title"></h2></div>
+    </header>
+
+    <div class="symstage sym-quad solo">
+      <figure class="symcell" data-chain="" data-cell-at="1" style="--gx:1; --gy:1">
+        <span class="symart"></span><figcaption data-t="ct.cell.e"></figcaption>
+      </figure>
+      <button class="symop down" type="button" data-op-at="2" style="--gx:1; --gy:2">
+        <b>C</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 15A17 17 0 0 0 32 49Z" fill="#e85058"/><path d="M32 15A17 17 0 0 1 32 49Z" fill="#3860a8"/><path d="M23 28v8M19 32h8M37 32h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 17A22 21 0 0 1 48 17" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M42 11l7 6-9 3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 47A22 21 0 0 1 16 47" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round"/><path d="M22 53l-7-6 9-3" fill="none" stroke="#f0b810" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="ct.op.c"></span>
+      </button>
+      <figure class="symcell" data-chain="C" data-cell-at="2" style="--gx:1; --gy:3">
+        <span class="symart"></span><figcaption data-t="ct.cell.c"></figcaption>
+      </figure>
+      <button class="symop across" type="button" data-op-at="3" style="--gx:2; --gy:3">
+        <b>P</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M32 8v48" stroke="#f0b810" stroke-width="2.6" stroke-dasharray="4.5 4.5"/><path d="M10 32h14" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round"/><path d="M19 25l7 7-7 7" fill="none" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 32H40" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round"/><path d="M45 25l-7 7 7 7" fill="none" stroke="#9dbcfb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="opword" data-t="ct.op.p"></span>
+      </button>
+      <figure class="symcell" data-chain="CP" data-cell-at="3" style="--gx:3; --gy:3">
+        <span class="symart"></span><figcaption data-t="ct.cell.cp"></figcaption>
+      </figure>
+      <button class="symop up" type="button" data-op-at="4" style="--gx:3; --gy:2">
+        <b>T</b><span class="opdisc"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#16233f" stroke="#9dbcfb" stroke-width="2"/><path d="M29 32 47 21v22ZM11 32 29 21v22Z" fill="#9dbcfb"/></svg></span><span class="opword" data-t="ct.op.t"></span>
+      </button>
+      <figure class="symcell" data-chain="CPT" data-cell-at="4" style="--gx:3; --gy:1">
+        <span class="symart"></span><figcaption data-t="ct.cell.cpt"></figcaption>
+      </figure>
+
+      <!-- The FLIP LEDGER, in the free centre cell — the physical middle of
+           the four corners it summarises. The seal that used to close this
+           slide ("identical: mass / lifetime / decay rate") was an assertion;
+           this is the derivation it was asserting. Each operator's column
+           fills in on the beat that operator fires (2/3/4 — plain data-step,
+           steps.js does the revealing), and the net column lands on 5:
+
+               charge   flipped by C only          → once  → opposite
+               motion   flipped by P, then by T    → twice → SAME (x2 = 0)
+               turning  flipped by T only          → once  → opposite
+
+           "Twice is none" is the visible reason the round trip closes, and
+           the net column — same, opposite, opposite — is exactly the
+           antiparticle definition #antiparticle opened with. What returns is
+           the physics; what stays flipped is precisely "anti". -->
+      <div class="ctledger" data-step="2" style="--gx:2; --gy:2">
+        <span class="clh"></span><b class="clh">C</b><b class="clh">P</b><b class="clh">T</b><span class="clh" data-t="ct.lg.net"></span>
+
+        <span class="cll" data-t="ct.lg.q"></span>
+        <i class="clf" data-step="2"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 4v16M5.5 8.5 10 4l4.5 4.5M5.5 15.5 10 20l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="clf"></i><i class="clf"></i>
+        <em class="clr" data-step="5" data-t="ct.lg.opp"></em>
+
+        <span class="cll" data-t="ct.lg.p"></span>
+        <i class="clf"></i><i class="clf" data-step="3"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 4v16M5.5 8.5 10 4l4.5 4.5M5.5 15.5 10 20l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="clf" data-step="4"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 4v16M5.5 8.5 10 4l4.5 4.5M5.5 15.5 10 20l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <em class="clr clsame" data-step="5"><span data-t="ct.lg.same"></span> <small>×2 = 0</small></em>
+
+        <span class="cll" data-t="ct.lg.s"></span>
+        <i class="clf"></i><i class="clf"></i><i class="clf" data-step="4"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 4v16M5.5 8.5 10 4l4.5 4.5M5.5 15.5 10 20l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+        <em class="clr" data-step="5" data-t="ct.lg.opp2"></em>
+      </div>
+    </div>
+
+    <p class="symsay" data-step="5" data-t="ct.b1"></p>
+    <p class="symsay key" data-step="5" data-t="ct.punch"></p>
+    <!-- The mirror-orientation note. It lived in the grid's top-middle cell
+         for one commit and overlapped the headline — the 1fr rows centre
+         their content and won't grow for it. Down here it costs two full-width
+         lines, which the compacted ledger paid for. -->
+    <p class="rref" data-step="5" data-t="ct.conv"></p>
+    <p class="rref rv" data-t="ct.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 10 · ORIGIN — the exotic atoms (chapter opener) ══════════════
+     Carried over from argentina/index.html, where it was the whole research
+     story in one frame. Here it opens a chapter: four stops, four slides.
+
+     Each is an atom that does not occur in nature and has to be assembled
+     before it can be measured — which is the point. The through-line is not
+     the atom, it is the detector, and that is what the second half is about.
+
+     The atom art is drawn by assets/js/exotic.js into the empty .xart spans
+     (constituents fly in → bind → orbit), using the same characters
+     assets/js/chars.js gives #universe for the annihilation. -->
+<section class="slide fill theme-navy" id="origin" data-label="Exotic atoms">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="xa.kicker"></p>
+      <div class="head-row">
+        <h2 class="rv" data-t="xa.title"></h2>
+        <p class="lead rv" data-t="xa.lead"></p>
+      </div>
+    </header>
+
+    <div class="xrow" id="xrow">
+      <!-- data-atom selects the recipe in exotic.js; data-sym is the label it
+           reveals once the parts have bound. Both are notation, not prose, so
+           they stay in the markup rather than the copy file. -->
+      <figure class="xstop rv" data-atom="antihydrogen" data-sym="H" data-anti="1"
+              tabindex="0" role="button">
+        <span class="xshot"><img src="../assets/img/bio-cern-antihydrogen.jpg" data-t-alt="xa.a1.alt" data-zoom alt="">
+          <span class="xart" aria-hidden="true"></span>
+        </span>
+        <b class="xname"><a class="xgo" href="#antihydrogen" data-t="xa.a1.name"></a></b>
+        <span class="xwhere" data-t="xa.a1.place"></span>
+      </figure>
+
+      <figure class="xstop rv" data-atom="muonium" data-sym="Mu"
+              tabindex="0" role="button">
+        <span class="xshot"><img src="../assets/img/bio-jparc-muonium.jpg" data-t-alt="xa.a2.alt" data-zoom alt="">
+          <span class="xart" aria-hidden="true"></span>
+        </span>
+        <b class="xname"><a class="xgo" href="#muonium" data-t="xa.a2.name"></a></b>
+        <span class="xwhere" data-t="xa.a2.place"></span>
+      </figure>
+
+      <figure class="xstop rv" data-atom="francium" data-sym="Fr"
+              tabindex="0" role="button">
+        <span class="xshot"><img src="../assets/img/bio-cyric-francium.jpg" data-t-alt="xa.a3.alt" data-zoom alt="">
+          <span class="xart" aria-hidden="true"></span>
+        </span>
+        <b class="xname"><a class="xgo" href="#francium" data-t="xa.a3.name"></a></b>
+        <span class="xwhere" data-t="xa.a3.place"></span>
+      </figure>
+
+      <figure class="xstop rv" data-atom="neutron" data-sym="n"
+              tabindex="0" role="button">
+        <span class="xshot"><img src="../assets/img/bio-psi-neutron.jpg" data-t-alt="xa.a4.alt" data-zoom alt="">
+          <span class="xart" aria-hidden="true"></span>
+        </span>
+        <b class="xname"><a class="xgo" href="#neutron" data-t="xa.a4.name"></a></b>
+        <span class="xwhere" data-t="xa.a4.place"></span>
+      </figure>
+    </div>
+
+    <!-- the two questions the four stops actually divide into: the first pair
+         asks whether antimatter mirrors matter (CPT), the second why there is
+         any matter left at all — CP violation for francium's electron EDM,
+         B−L violation for the neutron's mirror partner -->
+    <div class="xgroups rv">
+      <div class="xgroup"><span class="xbracket" aria-hidden="true"></span><p data-t="xa.q1"></p></div>
+      <div class="xgroup"><span class="xbracket" aria-hidden="true"></span><p data-t="xa.q2"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 3 · ANTIHYDROGEN ══════════════
+     Enomoto et al., Phys. Rev. Lett. 105, 243401 (2010). ASACUSA at the CERN
+     Antiproton Decelerator — the cusp trap that makes the polarised BEAM the
+     hyperfine measurement needs.
+
+     The picture is no longer the paper's Fig. 1. What this slide is asking is
+     "is antihydrogen's hyperfine splitting the same as hydrogen's", and an
+     apparatus cross-section does not ask that — it answers a different
+     question, in type too small to project. assets/js/experiments.js draws the
+     question instead: the same tuning fork struck twice.
+
+     Five beats, not four: the extra one is the strip of three, because ASACUSA
+     is not the only way CERN asks this. -->
+<section class="slide fill theme-navy research" id="antihydrogen" data-label="Antihydrogen" data-steps="5">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="ah.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="ah.title"></h2></div>
+    </header>
+    <div class="rstage">
+      <figure class="rfig rv">
+        <span class="rart" data-t-alt="ah.fig.alt"></span>
+        <ul class="cstrip" data-step="5">
+          <li><b data-t="ah.x1.h"></b><span data-t="ah.x1.b"></span></li>
+          <li><b data-t="ah.x2.h"></b><span data-t="ah.x2.b"></span></li>
+          <li><b data-t="ah.x3.h"></b><span data-t="ah.x3.b"></span></li>
+        </ul>
+        <figcaption data-t="ah.fig.cap"></figcaption>
+      </figure>
+      <aside class="rside">
+        <figure class="rphoto rv">
+          <img src="../assets/img/bio-cern-antihydrogen.jpg" data-t-alt="ah.photo.alt" data-zoom alt="">
+        </figure>
+        <ol class="rbeats">
+          <li data-step="1" data-t="ah.b1"></li>
+          <li data-step="2" data-t="ah.b2"></li>
+          <li data-step="3" data-t="ah.b3"></li>
+          <li class="key" data-step="4" data-t="ah.b4"></li>
+          <li data-step="5" data-t="ah.b5"></li>
+        </ol>
+      </aside>
+    </div>
+    <p class="rref rv" data-t="ah.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 4 · MUONIUM ══════════════
+     Nishimura et al. (MuSEUM), Phys. Rev. A 104, L020801 (2021), at J-PARC
+     MLF. The paper's Fig. 2 argues about METHOD — a resonance curve against a
+     Rabi V. Worth a slide of its own in a seminar; here it answers a question
+     nobody in the room has asked yet. experiments.js draws the reason muonium
+     is worth measuring at all: the paper's own opening, that mu+ and e- are
+     both pointlike so "the contribution of the strong interaction is
+     relatively small and well understood compared to hydrogen". -->
+<section class="slide fill theme-navy research" id="muonium" data-label="Muonium" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="mu.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="mu.title"></h2></div>
+    </header>
+    <div class="rstage">
+      <figure class="rfig rv">
+        <span class="rart" data-t-alt="mu.fig.alt"></span>
+        <figcaption data-t="mu.fig.cap"></figcaption>
+      </figure>
+      <aside class="rside">
+        <figure class="rphoto rv">
+          <img src="../assets/img/bio-jparc-muonium.jpg" data-t-alt="mu.photo.alt" data-zoom alt="">
+        </figure>
+        <ol class="rbeats">
+          <li data-step="1" data-t="mu.b1"></li>
+          <li data-step="2" data-t="mu.b2"></li>
+          <li data-step="3" data-t="mu.b3"></li>
+          <li class="key" data-step="4" data-t="mu.b4"></li>
+        </ol>
+      </aside>
+    </div>
+    <p class="rref rv" data-t="mu.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 5 · FRANCIUM ══════════════
+     K. S. Tanaka et al., Nucl. Instrum. Methods A 1017 (2021) 165803 — the one
+     paper on this deck he wrote first. That paper is the beam monitor; the
+     experiment it serves is the electron EDM search, which is what this slide
+     is about. The picture is the T operator from #timerev applied to a charge
+     offset — deliberately the SAME drawing #neutron uses two slides later. -->
+<section class="slide fill theme-navy research" id="francium" data-label="Francium" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="fr.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="fr.title"></h2></div>
+    </header>
+    <div class="rstage">
+      <figure class="rfig rv">
+        <span class="rart" data-t-alt="fr.fig.alt"></span>
+        <figcaption data-t="fr.fig.cap"></figcaption>
+      </figure>
+      <aside class="rside">
+        <figure class="rphoto rv">
+          <img src="../assets/img/bio-cyric-francium.jpg" data-t-alt="fr.photo.alt" data-zoom alt="">
+        </figure>
+        <ol class="rbeats">
+          <li data-step="1" data-t="fr.b1"></li>
+          <li data-step="2" data-t="fr.b2"></li>
+          <li data-step="3" data-t="fr.b3"></li>
+          <li class="key" data-step="4" data-t="fr.b4"></li>
+        </ol>
+      </aside>
+    </div>
+    <p class="rref rv" data-t="fr.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 6 · NEUTRON ══════════════
+     The PSI UCN source; the measurement series ran in 2021, which is exactly
+     the PSI fellowship.
+
+     REFRAMED. This slide used to argue the mirror-neutron search (Ayres et al.,
+     arXiv:2602.23487) — a real result from the same apparatus, but a side
+     question. What that apparatus is FOR is the neutron electric dipole
+     moment, and an nEDM is a direct violation of time reversal. That is the
+     thread #timerev started, so the slide now follows it, and cites the
+     collaboration's own limit. The mirror-neutron paper is still on the deck's
+     source list; it is simply not what this slide argues. -->
+<section class="slide fill theme-navy research" id="neutron" data-label="Neutron" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="nt.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="nt.title"></h2></div>
+    </header>
+    <div class="rstage">
+      <figure class="rfig rv">
+        <span class="rart" data-t-alt="nt.fig.alt"></span>
+        <figcaption data-t="nt.fig.cap"></figcaption>
+      </figure>
+      <aside class="rside">
+        <figure class="rphoto rv">
+          <img src="../assets/img/bio-psi-neutron.jpg" data-t-alt="nt.photo.alt" data-zoom alt="">
+        </figure>
+        <ol class="rbeats">
+          <li data-step="1" data-t="nt.b1"></li>
+          <li data-step="2" data-t="nt.b2"></li>
+          <li data-step="3" data-t="nt.b3"></li>
+          <li class="key" data-step="4" data-t="nt.b4"></li>
+        </ol>
+      </aside>
+    </div>
+    <p class="rref rv" data-t="nt.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 7 · BRANCHES — three directions (chapter opener) ══════════════
+     Also carried over from argentina/index.html, also promoted to a chapter
+     opener. The illustration does the arguing: one continuous cross-section,
+     sky over street over soil, so "three fields" reads as three DIRECTIONS
+     from one place. The words are reduced to labels — and now each label is
+     also the way in to its slide.
+
+     Full-bleed and aspect-locked to the artwork's 16:9: the cards have to stay
+     in their layer of the drawing at every screen size, so they are positioned
+     in % of the frame and sized in cqw, never in viewport units.
+
+     Background: ../assets/img/bio-three-directions.webp — a Lovart-generated
+     illustration, not a photograph (README.md). The real photograph behind each
+     disc is one click away via data-zoom-alt. -->
+<section class="slide bleed" id="branches" data-label="Three directions">
+  <div class="bscene">
+    <img class="bscene-bg" src="../assets/img/bio-three-directions.webp" data-t-alt="br.alt.bg" alt="">
+
+    <header class="bscene-head rv">
+      <p class="kicker" data-t="br.kicker"></p>
+      <h2 data-t="br.title"></h2>
+    </header>
+
+    <!-- --x/--y are set against the background's MEASURED brightness, not by
+         eye. In the column the labels occupy, white type is only safe over
+         4–64% and 86–98%; between those the road and the cream/yellow soil
+         bands reach luminance 224. Hence the bottom disc sits at 71% rather
+         than level with the pipe it refers to, and its label is aligned to the
+         foot of the disc rather than its middle. -->
+    <figure class="bstop rv" data-dir="up" style="--x:49%; --y:6%">
+      <span class="bshot"><img src="../assets/img/bio-dir-up.webp" data-t-alt="br.up.alt" data-zoom
+                               data-zoom-alt="../assets/img/bio-satellite.jpg" alt=""></span>
+      <figcaption><i class="barrow" aria-hidden="true">↑</i><a href="#satellite" data-t="br.up.head"></a></figcaption>
+    </figure>
+
+    <figure class="bstop rv" data-dir="in" style="--x:49%; --y:36%">
+      <span class="bshot"><img src="../assets/img/bio-dir-in.webp" data-t-alt="br.in.alt" data-zoom
+                               data-zoom-alt="../assets/img/proton-therapy.jpg" alt=""></span>
+      <figcaption><i class="barrow" aria-hidden="true">→</i><a href="#therapy" data-t="br.in.head"></a></figcaption>
+    </figure>
+
+    <figure class="bstop rv" data-dir="down" style="--x:49%; --y:71%">
+      <span class="bshot"><img src="../assets/img/bio-dir-down.webp" data-t-alt="br.down.alt" data-zoom
+                               data-zoom-alt="../assets/img/bio-underground.jpg" alt=""></span>
+      <figcaption><i class="barrow" aria-hidden="true">↓</i><a href="#muography" data-t="br.down.head"></a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ══════════════ 8 · SATELLITE ══════════════
+     Sato, Tanaka, … Kataoka, ApJ 999:231 (2026) — the INSPIRE microsatellite's
+     Compton camera. The method beat borrows Fig. 1(b) of the companion paper
+     (APL 124, 253702), where the "event selection" box simply disappears. -->
+<section class="slide fill theme-navy research" id="satellite" data-label="Gamma-ray survey" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="sat.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="sat.title"></h2></div>
+    </header>
+    <!-- Split layout, not the fig/side pair: a TRUE 16:9 apparatus photo at
+         full half-stage width cannot share a column with four beats — the
+         arithmetic only closes with the photo beside the animation and the
+         beats in two columns underneath. -->
+    <div class="rstage rsplit">
+      <div class="rtop">
+        <figure class="rfig rv">
+          <span class="rart" data-t-alt="sat.fig.alt"></span>
+          <div class="rbtns">
+            <button class="opbtn" type="button" data-sat-act="more" data-t="sat.btn"></button>
+          </div>
+          <figcaption data-t="sat.fig.cap"></figcaption>
+        </figure>
+        <figure class="rphoto16 rv">
+          <img src="assets/img/idsc-satellite-cad-wide.webp" data-t-alt="sat.photo.alt" data-zoom
+               data-zoom-alt="../assets/img/bio-satellite.jpg" alt="">
+        </figure>
+      </div>
+      <ol class="rbeats rb2">
+        <li data-step="1" data-t="sat.b1"></li>
+        <li data-step="2" data-t="sat.b2"></li>
+        <li data-step="3" data-t="sat.b3"></li>
+        <li class="key" data-step="4" data-t="sat.b4"></li>
+      </ol>
+    </div>
+    <p class="rref rv" data-t="sat.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 9 · THERAPY ══════════════
+     Sato et al., APL 124, 213701 (2024), with Kobe Proton Center. Fig. 1(b) is
+     the most tangible image in the whole set: a particle-physics detector
+     strapped round a patient. The second medical example — gold nanoparticles
+     made radioactive so the drug reports its own position, APL 126, 103702
+     (2025), Featured + Scilight — arrives as the last beat. -->
+<section class="slide fill theme-navy research" id="therapy" data-label="Radiation therapy" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="th.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="th.title"></h2></div>
+    </header>
+    <!-- Match the mouse and satellite slides: the apparatus photograph gets a
+         real 16:9 half-stage frame, while the argument moves underneath in two
+         columns. The portrait source is centre-cropped around the detector
+         corset; opening it still reveals the complete original photograph. -->
+    <div class="rstage rsplit">
+      <div class="rtop">
+        <figure class="rfig rv">
+          <span class="rart" data-t-alt="th.fig.alt"></span>
+          <div class="rbtns">
+            <button class="opbtn" type="button" data-th-act="depth" data-t="th.btn"></button>
+          </div>
+          <!-- the REAL reconstruction, right under the concept it realises:
+               the CT slice with the measured beam stopping inside the body.
+               It remains untrimmed; only the apparatus photograph is cropped. -->
+          <img class="rreal" src="assets/img/idsc-therapy-result.webp"
+               data-t-alt="th.real.alt" data-zoom alt="">
+          <figcaption data-t="th.fig.cap"></figcaption>
+        </figure>
+        <figure class="rphoto16 rv">
+          <img src="assets/img/idsc-therapy-photo.webp" data-t-alt="th.photo.alt" data-zoom alt="">
+        </figure>
+      </div>
+      <ol class="rbeats rb2">
+        <li data-step="1" data-t="th.b1"></li>
+        <li data-step="2" data-t="th.b2"></li>
+        <li class="key" data-step="3" data-t="th.b3"></li>
+        <li data-step="4" data-t="th.b4"></li>
+      </ol>
+    </div>
+    <p class="rref rv" data-t="th.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+
+<!-- ══════════════ 9b · MOUSE — two radioactive clocks, one camera ══════════════
+     Koshikawa et al., Appl. Phys. Lett. 126, 103702 (2025) — K. S. Tanaka is a
+     co-author. At-211 (79 keV x rays, half-life 7.2 h — the therapy) is bonded
+     to neutron-activated gold nanoparticles (Au-198, 412 keV, 2.7 days — the
+     label), and ONE hybrid Compton camera images both windows at once. Two
+     days later the At has decayed away and the gold still reports where the
+     drug went: short half-life to treat, long one to follow. All numbers are
+     from the paper's own body and Fig. 1(b). -->
+<section class="slide fill theme-navy research" id="mouse" data-label="Drug imaging" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="ms.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="ms.title"></h2></div>
+    </header>
+    <div class="rstage rsplit">
+      <div class="rtop">
+      <figure class="rfig rv">
+        <span class="rart" data-t-alt="ms.fig.alt"></span>
+        <div class="rbtns">
+          <button class="opbtn" type="button" data-ms-act="time" data-t="ms.btn"></button>
+        </div>
+        <!-- the real dual images, same mouse, same moment, right under the
+             concept: Compton window (412 keV, the gold) and pinhole window
+             (79 keV, the At). Contained, not cropped. -->
+        <div class="rpair">
+          <figure>
+            <img src="assets/img/idsc-mouse-au.webp" data-t-alt="ms.au.alt" data-zoom alt="">
+            <figcaption data-t="ms.au.cap"></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/idsc-mouse-at.webp" data-t-alt="ms.at.alt" data-zoom alt="">
+            <figcaption data-t="ms.at.cap"></figcaption>
+          </figure>
+        </div>
+        <figcaption data-t="ms.fig.cap"></figcaption>
+      </figure>
+      <figure class="rphoto16 rv">
+          <img src="assets/img/idsc-mouse-photo-wide.webp" data-t-alt="ms.photo.alt" data-zoom
+               data-zoom-alt="assets/img/idsc-mouse-photo.webp" alt="">
+        </figure>
+      </div>
+      <ol class="rbeats rb2">
+        <li data-step="1" data-t="ms.b1"></li>
+        <li data-step="2" data-t="ms.b2"></li>
+        <li data-step="3" data-t="ms.b3"></li>
+        <li class="key" data-step="4" data-t="ms.b4"></li>
+      </ol>
+    </div>
+    <p class="rref rv" data-t="ms.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ 10 · MUOGRAPHY ══════════════
+     JST FOREST 2026–32, sole PI. This is the slide that answers the question
+     the hosts have already asked in writing: the Thursday session with the
+     architecture and engineering researchers is about using cosmic rays to
+     look for cracks, structural discontinuities and building condition
+     (argentina/private/tour-2026-notes.md §5).
+
+     The figures come from the grant application and are labelled in Japanese —
+     see README.md for what still has to be relabelled before the talk. -->
+<section class="slide fill theme-navy research" id="muography" data-label="Reading the ground" data-steps="4">
+  <div class="inner">
+    <header class="slide-head">
+      <p class="kicker rv" data-t="mg.kicker"></p>
+      <div class="head-row"><h2 class="rv" data-t="mg.title"></h2></div>
+    </header>
+    <div class="rstage">
+      <figure class="rfig rv">
+        <!-- the keyvisual IS the concept drawing; experiments.js appends an
+             SVG whose viewBox matches the image's aspect, so its animated
+             muons ride the lanes the artwork itself draws (endpoints measured
+             from the cyan track pixels — see README) -->
+        <span class="rart">
+          <img class="rart-img" src="assets/img/idsc-muography-city.webp"
+               data-t-alt="mg.fig.alt" alt="">
+        </span>
+        <figcaption data-t="mg.fig.cap"></figcaption>
+      </figure>
+      <aside class="rside">
+        <ol class="rbeats">
+          <li data-step="1" data-t="mg.b1"></li>
+          <li data-step="2" data-t="mg.b2"></li>
+          <li data-step="3" data-t="mg.b3"></li>
+          <li class="key" data-step="4" data-t="mg.b4"></li>
+        </ol>
+      </aside>
+    </div>
+    <p class="rref rv" data-t="mg.ref"></p>
+    <p class="more" data-t="ui.more"></p>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="slide-footer theme-navy" id="end" data-label="Thanks">
+  <div class="inner">
+    <svg class="footer-logo" role="img" aria-label="Accel Kitchen"><use href="#ak-logo"/></svg>
+    <p class="footer-ack" data-t="footer.ack"></p>
+    <p class="footer-credit"><span data-t="footer.credit"></span> · <span data-t="footer.help"></span></p>
+  </div>
+</footer>
+
+<!-- classic scripts (no modules) so the page also works when opened directly
+     via file://
+
+     Copy is layered, so this deck never restates the shared wording:
+       1. ../assets/js/content-en.js   the shared dictionary (ui.*, footer.*)
+       2. assets/js/content-en.js      + every key this deck adds, + overrides
+       3. assets/js/content-es.js      the Spanish of all of it, parked in
+                                       window.CONTENT.ES (not applied yet)
+       4. assets/js/lang.js            picks the language and, for Spanish,
+                                       merges ES over T — before main.js runs
+                                       injectContent(), so there is no flash
+                                       and no half-translated frame.
+     A key missing from ES simply stays English, which is the failure mode you
+     want on a projector.
+
+     charts.js, exploded.js, sigchain.js and discvideo.js are NOT loaded: this
+     deck has none of the slides they drive, and main.js guards every one of
+     them with `if (window.X)`. -->
+<script src="../assets/js/content-en.js"></script>
+<script src="assets/js/content-en.js"></script>
+<script src="assets/js/content-es.js"></script>
+<script src="assets/js/content-ja.js"></script>
+<script src="assets/js/lang.js"></script>
+<!-- ../assets/js/particles.js is deliberately NOT loaded: it draws the
+     outreach deck's cosmic-ray shower and hardcodes that artwork's
+     dimensions. main.js guards its call, so omitting it is safe. This deck
+     opens on pair production instead — assets/js/herofx.js. -->
+<script src="../assets/js/interactive.js"></script>
+<script src="../assets/js/presentation.js"></script>
+<!-- deck-local. Each owns its IntersectionObserver and self-inits, so
+     ../assets/js/main.js needs no edit — its shared observer unobserves after
+     the first hit, and these have to replay when a presenter steps back a
+     slide and returns.
+     chars.js first: exotic.js and universe.js both draw with it.
+     steps.js registers a CAPTURE-phase key listener, so it runs ahead of
+     presentation.js's bubble-phase one — that is how beats consume the arrow
+     key without the shared engine being modified. -->
+<script src="assets/js/chars.js"></script>
+<script src="assets/js/ticker.js"></script>
+<script src="assets/js/herofx.js"></script>
+<script src="assets/js/steps.js"></script>
+<script src="assets/js/universe.js"></script>
+<!-- The theory section. steps.js must be above these: it sets data-at during
+     its own DOMContentLoaded handler, and under ?static it fills every section
+     to its last beat there — before any of these have subscribed. They all read
+     dataset.at at init rather than waiting for the event. -->
+<script src="assets/js/laws.js"></script>
+<script src="assets/js/pairprod.js"></script>
+<script src="assets/js/symmetry.js"></script>
+<script src="assets/js/experiments.js"></script>
+<script src="assets/js/cpviol.js"></script>
+<script src="assets/js/entropy.js"></script>
+<script src="assets/js/exotic.js"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

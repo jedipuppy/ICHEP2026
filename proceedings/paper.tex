@@ -1,0 +1,309 @@
+% ICHEP 2026 proceedings — PoS (Proceedings of Science)
+% 43rd International Conference on High Energy Physics, Natal, Brazil
+% Education & Outreach / Contribution 56 / parallel talk (15 min) / 6 pages max
+%
+% 編集するのはこのファイルだけ。`python proceedings/build_pdf.py` で paper.pdf を焼く。
+% 書式は pos.sty (SISSA Medialab v2.2) が持っているので、余白・フォント・
+% セクション体裁には触れないこと。PoS は提出後に本文右の余白へ
+% PoS(ICHEP2026)NNN の透かしを自動で刷り込む(PoS author manual §1.1)。
+%
+% 本文の内容は proceedings.txt（講演内容の日本語書き起こし）に基づく。
+% proceedings.txt に無い話題は載せない。日本語版 paper-ja.tex と
+% 節・図・参考文献の番号を 1:1 で対応させてあるので、直すときは両方直すこと。
+%
+% ┌──────────────────────────────────────────────────────────────────────┐
+% │ 差し替え待ち: 下の \FullConference{} は公式スキルトンから取ること。   │
+% │ PoS author manual §2.1 いわく「すでに埋まっているはずなので、通常は  │
+% │ 変更する必要はない」。ICHEP2026 事務局のテンプレート配布メールが     │
+% │ 届いたら、そのスキルトンの \FullConference{} で丸ごと置き換える。    │
+% │ 下の値は公開情報(ichep2026.org / indico)から起こした暫定版。        │
+% └──────────────────────────────────────────────────────────────────────┘
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{pos}
+\usepackage{graphicx}
+
+\title{Global expansion of a student-built cosmic-ray detector and an international observation network for schools}
+\ShortTitle{A student-built cosmic-ray detector and a school network}
+
+\author*[a,b]{Kazuo S. Tanaka}
+
+\affiliation[a]{Waseda Research Institute for Science and Engineering, Waseda University,\\
+  3-4-1 Okubo, Shinjuku-ku, Tokyo 169-8555, Japan}
+\affiliation[b]{Accel Kitchen LLC,\\
+  Sendai, Miyagi, Japan}
+
+\emailAdd{info@accel-kitchen.com}
+
+\abstract{%
+Cosmic rays are one of the few opportunities a secondary-school student has to come into direct
+contact with particle physics, and outreach programmes built around observing them have appeared
+in many countries. What distinguishes the programme reported here is where the observation
+happens. Most outreach reaches students through their school, or gathers them at a laboratory for
+a one-day event; we instead support individual students directly, in their own homes, over more
+than a year. Students assemble a palm-sized scintillator-and-SiPM detector themselves and take it
+home in a form that is deliberately not a black box, with university and graduate-student mentors
+accompanying them online. More than 300 detectors have been lent free of charge, about 100
+students continue measuring for over a year, and they have proposed close to 100 research
+projects of their own. In 2026 two peer-reviewed papers appeared with high-school students as
+first authors. Through IPPOG's Global Cosmics group we also meet twice a year with the
+cosmic-ray outreach groups of 19 countries, and exchange between the students themselves has
+grown out of those meetings. To create more opportunities of that kind, we visit countries new
+to the activity --- Senegal, Argentina, and the Dominican Republic among them --- running
+hands-on cosmic-ray measurement workshops and installing detectors there.}
+
+\FullConference{%
+  43rd International Conference on High Energy Physics (ICHEP2026)\\
+  30 July -- 5 August 2026\\
+  Natal, Brazil
+}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Among the subjects taught in secondary school, particle physics is one of the most difficult to
+convey by doing rather than by watching. Cosmic rays are the exception: they rain down
+everywhere, and they put a high-energy particle measurement within a student's reach with no
+beamline and no radiation permit required. They are one of the few chances a student has to put
+their own hands on a particle, and outreach activities built on that fact have grown up
+worldwide.
+
+What we do with it is the following~\cite{tanaka2025}. Students assemble a simple detector
+themselves and take it home in a form that is deliberately not a black box, and we then support
+more than a year of investigation carried out there, with university and graduate-student mentors
+accompanying them online. The distinguishing feature is not the hardware but the address: most
+outreach programmes reach students through their school, or gather them at a research institute
+for an event, whereas here the measurement happens at home as part of ordinary life, and the
+support goes directly to the individual student rather than through a school. More than 100
+students now have a detector on that basis.
+
+This contribution describes the detector and how it is built (section~\ref{sec:detector}), the
+structure that turns a single workshop into a year of observation (section~\ref{sec:home}), the
+research the students have proposed (section~\ref{sec:results}), the international network we
+coordinate as IPPOG's Global Cosmics group (section~\ref{sec:global}), and how the programme is
+organised and paid for (section~\ref{sec:org}).
+
+\section{A detector the students build themselves}
+\label{sec:detector}
+
+The detector we distribute, developed from the CosmicWatch concept~\cite{axani2018}, pairs a
+plastic scintillator with a silicon photomultiplier (SiPM) (figure~\ref{fig:detector}, left). The
+scintillator is usually a $5 \times 5 \times 1$\,cm plastic block, but caesium iodide (CsI) and
+GAGG scintillators are also supplied, so that a student can choose the one that suits the
+measurement they have in mind. The signal is amplified and then read by an ESP32 microcontroller.
+Gain is switched with a variable resistor, which means it has to be re-optimised whenever the
+scintillator is exchanged --- a small piece of friction we keep deliberately.
+
+Four features matter for what the students go on to do with it. First, up to four units can be
+connected together over ordinary audio cable to form a four-fold coincidence, with the four ADC
+values read out simultaneously. Second, data can be written to an SD card, and the unit can be
+driven wirelessly over Bluetooth from a phone or tablet. Third, an on-board speaker and LED let
+the unit respond audibly and visibly to what it is measuring. Fourth, a dedicated web application
+controls all of it from a browser: which coincidence condition to take data under, the threshold,
+the sound and the LED, with upload to the cloud; and a waveform mode records the shape of
+individual pulses rather than only their height.
+
+The design choice with the largest effect is that we do not hand these out. Students build them.
+They optically couple the SiPM to the scintillator, shield the assembly from light with black
+aluminium tape, and solder the microcontroller and the other main components themselves, so that
+they use the detector already knowing which part does what and why. More than ten assembly
+workshops are held each year --- at science museums, research institutes, universities, and
+junior and senior high schools --- and around 300 students a year solder their own unit
+(figure~\ref{fig:detector}, right). More than 300 detectors have been lent out to date, free of
+charge: the student pays nothing, and the unit goes home with them.
+
+\begin{figure}[t]
+  \centering
+  % 2 枚組なので \hfill だと左右の端まで開いて間が抜ける。固定の間隔で中央に寄せる。
+  % 左は tools/make_detector_figure.py が焼く注記つき CG。height は SVG 側の
+  % ART_H_MM と対で字の大きさを決めているので、変えるなら両方変えること。
+  \includegraphics[height=35mm]{fig/detector-labelled.pdf}\hspace{6mm}
+  \includegraphics[height=35mm]{fig/assembling.jpg}
+  \caption{Left: CAD view of the distributed cosmic-ray detector, a plastic scintillator read out
+  by a SiPM, with the scintillator drawn transparent. The ESP32 and its microSD logger are
+  mounted on the underside of the main board and are hidden at this angle. Right: a student
+  soldering their own unit at an assembly workshop.}
+  \label{fig:detector}
+\end{figure}
+
+Alongside the assembly, four measurements short enough to finish in a day introduce the craft:
+how the arrival rate varies with zenith angle; how the thickness of a ceiling can be inferred
+from the attenuation of that rate; how far a metal plate shields the radiation from monazite, a
+natural mineral source; and how the rate falls with distance from a source.
+
+\section{Observation at home, with a mentor online}
+\label{sec:home}
+
+More than 100 students are now carrying out long-term investigations at home that run beyond a
+year. Not a single afternoon's workshop, and not something that happens at school: cosmic-ray
+measurement pursued at home, as one more thing in the student's own surroundings. This personal
+character is the central feature of the programme, and the continuation --- rather than the
+workshop itself --- is what everything in section~\ref{sec:results} rests on.
+
+The students are supported over Discord by university and graduate-student mentors. Each student
+files a short weekly activity report, and a video meeting every second week gives them feedback
+and puts them in contact with one another. A great deal of student-to-student exchange arises in
+the Discord server on its own, and joint measurements between students are common. Twice a year
+we hold a progress meeting to encourage that further: one online, one in person.
+
+A student who has just taken a detector home spends roughly the first month on a set of initial
+assignments. Having cleared those, they work out an original topic of their own, sharpen it in a
+one-to-one discussion with a mentor, and then pursue it with that mentor alongside them.
+
+\section{Research the students propose themselves}
+\label{sec:results}
+
+The research topics are not assigned. They are proposed by the students, and close to 100
+projects across a wide range of fields have been carried out so far. A student who loves climbing
+logged the count rate through two days on Mount Fuji and measured roughly a factor of four
+increase at the 3776\,m summit. Another measured the rate floor by floor through a school
+building and used the attenuation to infer the thickness of each ceiling. A third rebuilt the
+detector around a CsI scintillator to make a gamma-ray tracker of their own, and took it to the
+mountain observing station of Langmuir Laboratory in New Mexico to watch for the gamma-ray glows
+produced by thunderclouds. A fourth carried the detector onto a test beamline for proton therapy,
+to study how scattered protons are produced when a proton beam is delivered into the body, and
+how the dose distribution inside the body can be reconstructed from them.
+
+Work like this is not only an encounter with particle physics. Connecting one's own interest ---
+mountaineering, medicine --- to radiation measurement is how students find how far the subject
+reaches across disciplines.
+
+Pursuing these questions often means rebuilding the instrument (figure~\ref{fig:built}). One
+student arranged CsI scintillators in a triangle, so that which arms fire together constrains the
+direction an incident gamma ray came from. Another replaced the scintillator with an acrylic
+block to make a Cherenkov detector. A third stacked five scintillators and sandwiched them
+between SiPMs above and below, so the detector reports which layer the particle crossed. A fourth
+extended that idea to a $5 \times 5$ grid of scintillators read out by four SiPMs on its four
+sides, turning it into a two-dimensional imager that shows where the radiation passed.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[height=23mm]{fig/det-triangle.jpg}\hfill
+  \includegraphics[height=23mm]{fig/det-cherenkov.jpg}\hfill
+  \includegraphics[height=23mm]{fig/det-segmented.jpg}\hfill
+  \includegraphics[height=23mm]{fig/det-sakura.jpg}
+  \caption{Detectors designed and built by secondary-school students when the distributed kit was
+  no longer sufficient. From left: a gamma-ray direction finder with caesium iodide arms in a
+  triangle, a Cherenkov counter using an acrylic radiator, five stacked scintillators read out
+  from above and below, and a two-dimensional imager made from a $5 \times 5$ array of crystals.}
+  \label{fig:built}
+\end{figure}
+
+Building instruments makes students want to put them in front of an accelerator beam, so we have
+arranged beam time for them at facilities across Japan: heavy ions at CYRIC (2018--20), X-rays at
+UVSOR (2021), electrons at the KEK Photon Factory (2024), muons at CERN (2024), and beams at
+J-PARC (2025--26). In every case the students themselves write the proposal for the experiment
+they want to do; those that are accepted go ahead, with the students handling the preparation and
+running the experiment. Radiation protection sets one limit on that: work inside the controlled
+area is done by a mentor who goes in with a video call open and follows the students'
+instructions from inside. The CERN experiment was carried out through Beamline for Schools, for
+which their team was selected from 461 competing teams worldwide~\cite{matsushita2025}.
+
+The output is roughly 100 conference presentations a year, and in 2026 two peer-reviewed papers
+appeared with high-school students as first authors. The first describes SAKURA, a compact
+two-dimensional detector built from 25 caesium iodide crystals read out by four SiPMs for under
+1000 USD, whose position resolution --- 16.5\,mm in $x$ and 7.93\,mm in $y$ --- was measured on
+the 5\,GeV/$c$ muon beam in CERN's T10 beamline~\cite{matsushita2026}. The second photographs
+scintillation light directly with an ordinary consumer digital camera and an inexpensive cooled
+astronomy camera, with no SiPM and no photomultiplier at all, and relates the spatial spread of
+the recorded light to the energy of the source~\cite{sasaki2026}.
+
+\section{An international network}
+\label{sec:global}
+
+Nothing in the above is specific to Japan, and the flux certainly is not. Accel Kitchen
+coordinates the Global Cosmics group of the International Particle Physics Outreach Group
+(IPPOG), and has directly supported students in 19 countries with detectors, data, and
+cross-border collaboration~\cite{tanaka2023}. The surrounding community is larger still:
+International Cosmic Day 2025 drew 112 groups from 28 countries.
+
+The clearest demonstration of why a network matters came in May 2024, during the strongest
+geomagnetic storm since 2003. When a coronal mass ejection sweeps past the Earth, its magnetic
+field screens galactic cosmic rays and the muon rate at ground level falls for several days
+before recovering --- a Forbush decrease. Students in Japan and students in Chicago each recorded
+the decrease independently, on opposite sides of the Pacific, with recovery taking about four
+days; the rise in the GOES solar proton flux precedes the fall in the ground-level rate
+(figure~\ref{fig:forbush}). They then met online and compared their two datasets directly. A
+phenomenon that is global by definition was established as global by the students themselves,
+which no single detector could have done.
+
+That episode also settled a question about the educational value of the network. Japanese students
+are often hesitant to communicate with peers abroad; wanting the other side's data turned out to
+be a far stronger motivation than wanting the conversation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.60\linewidth]{fig/forbush-goes.pdf}
+  \caption{The May 2024 geomagnetic storm. Top: cosmic-ray count rate recorded by detectors
+  installed at schools, showing the Forbush decrease and its recovery over several days. Bottom:
+  the solar proton flux observed by the GOES satellites, which rises shortly before the
+  ground-level rate falls.}
+  \label{fig:forbush}
+\end{figure}
+
+To widen the opportunity for exchange of this kind, we actively visit countries where no
+cosmic-ray outreach yet exists, run setup workshops there, and install detectors. This has taken
+us to Thailand, Taiwan, Senegal, Argentina, and the Dominican Republic so far, and we intend to
+keep extending it.
+
+\section{Running the programme}
+\label{sec:org}
+
+Accel Kitchen began as an outreach activity inside a university. So that a budget with a fixed
+term could not decide how long the programme lasted, it was incorporated as a limited liability
+company in 2020, and now operates independently of the university.
+
+It is carried by close to 30 university-student mentors. The money comes from three sources:
+sales of handmade goods that the students themselves make, sales of detectors to the general
+public, and educational work such as commissions from schools and workshops held at universities
+and elsewhere. What that income pays for is the building and distribution of detectors for the
+students, and honoraria for the university mentors.
+
+\section{Summary}
+
+Two ingredients account for the results described here, and neither is the hardware: students
+assemble the instrument themselves, which makes it comprehensible enough to modify, and they are
+accompanied online for a year or more rather than for an afternoon, which is what carries a
+measurement as far as a peer-reviewed paper. Two conclusions follow. Student-built detectors are
+an unusually effective vehicle for particle-physics outreach, because a detector one has built is
+not a black box and invites innovation. And cosmic rays are an unusually effective vehicle for
+student exchange, because the same signal arrives in every country and comparing it requires
+talking to someone in another one.
+
+\acknowledgments
+
+This activity is supported by the Mitsubishi Mirai Ikusei Foundation and received a FY2025
+Commendation from the Minister of Education, Culture, Sports, Science and Technology (MEXT),
+Japan. We thank CYRIC, KEK, J-PARC, CERN, UVSOR, IPPOG, and QuarkNet for access, advice, and
+beam time, and every school in the network for its hospitality. Above all we thank the students,
+whose questions set the research programme described here.
+
+\begin{thebibliography}{9}
+
+\bibitem{axani2018}
+S.~Axani, K.~Frankiewicz and J.~Conrad, \emph{The CosmicWatch Desktop Muon Detector: a
+self-contained, pocket sized particle detector}, \emph{JINST} \textbf{13} (2018) P03019.
+
+\bibitem{matsushita2026}
+C.~Matsushita et al., \emph{A compact two-dimensional radiation detector for educational
+applications}, \emph{Nucl. Instrum. Meth. A} \textbf{1090} (2026) 171664.
+
+\bibitem{sasaki2026}
+Y.~Sasaki, Y.~Wada and K.~S.~Tanaka, \emph{Using consumer cameras to observe scintillation light
+from radiation}, \emph{Phys. Educ.} (2026), accepted for publication.
+
+\bibitem{tanaka2025}
+K.~S.~Tanaka, \emph{Oyo Buturi} \textbf{94} (2025) 249 [in Japanese].
+
+\bibitem{matsushita2025}
+C.~Matsushita et al., \emph{Oyo Buturi} \textbf{94} (2025) 232 [in Japanese].
+
+\bibitem{tanaka2023}
+K.~S.~Tanaka et al., in proceedings of \emph{38th International Cosmic Ray Conference
+(ICRC2023)}, PoS Vol.~\textbf{444} (2024).
+
+\end{thebibliography}
+
+\end{document}
