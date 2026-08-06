@@ -1,14 +1,15 @@
 /* ============================================================
- * i18n.js — 日本語 / English の切り替え
+ * i18n.js — 日本語 / English / Español の切り替え
  *
- *   ・辞書は ja / en の2本。キーは平坦なドット区切り。
+ *   ・辞書は ja / en / es の3本。キーは平坦なドット区切り。
  *     値は文字列か、引数を取る関数（数値を埋め込む文言）。
  *   ・静的な HTML は data-i18n（textContent）/ data-i18n-html（innerHTML）/
  *     data-i18n-attr（"属性:キー" をカンマ区切り）で印を付ける。
  *     I18N.apply() が文書全体を歩いて貼り替える。
  *   ・動的に作る文字列は T('キー', 引数…) をその都度呼ぶ。
  *     言語が変わったら I18N.onChange で登録した再描画が走る。
- *   ・初期言語: ?lang= → 保存値 → ブラウザの言語（日本語以外は英語）。
+ *   ・初期言語: ?lang= → 保存値 → ブラウザの言語
+ *     （ja → 日本語、es → スペイン語、それ以外は英語）。
  *
  * 他のスクリプトより先に読み込むこと（window.I18N / window.T を張る）。
  * ============================================================ */
@@ -16,11 +17,11 @@
   'use strict';
 
   var STORE = 'l2lang';
-  var LANGS = { ja: 1, en: 1 };
+  var LANGS = { ja: 1, en: 1, es: 1 };
 
   /* ---------- 辞書 ----------
-     ja と en でキーの集合は必ず一致させる。
-     欠けたキーは ja にフォールバックする（英語版が虫食いでも壊れない）。 */
+     ja / en / es でキーの集合は必ず一致させる。
+     欠けたキーは FALL の順にたどる（虫食いでも空欄にはしない）。 */
   var DICT = {
 
     /* ══════════════ 日本語 ══════════════ */
@@ -36,6 +37,7 @@
       'lang.group': '表示言語',
       'lang.ja': '日本語',
       'lang.en': 'English',
+      'lang.es': 'Español',
       'nav.aria': '課題を選ぶ',
 
       'tab.cover.em': 'とびら', 'tab.cover.name': '課題一覧',
@@ -356,6 +358,7 @@
       'lang.group': 'Language',
       'lang.ja': '日本語',
       'lang.en': 'English',
+      'lang.es': 'Español',
       'nav.aria': 'Choose a task',
 
       'tab.cover.em': 'Start', 'tab.cover.name': 'All tasks',
@@ -666,6 +669,354 @@
       'd.chip.iso': 'The same amount in every direction',
       'd.chip.det': 'Detector (stays put)',
       'd.chip.bg': 'The background stays, however far you go'
+    },
+
+    /* ══════════════ Español ══════════════
+       Registro: español latinoamericano neutro, con voseo argentino
+       ("arrastrá", "probá") cuando la página le habla al lector — igual que
+       argentina/assets/js/content-es.js, para que las dos piezas del mismo
+       viaje suenen a la misma voz.
+
+       ⚠ Escrito por el autor del curso, no por un hablante nativo. Conviene
+         que lo lean los anfitriones antes de usarlo en clase; ?lang=en y
+         ?lang=ja siempre están completos.
+
+       Dos límites que el español rompe fácil (corre ~20 % más largo):
+         · 'tab.*.name' entra en una pestaña angosta — 2 palabras como mucho.
+         · '*.ro.*' vive en el riel de 230–300 px: .ro-v es de una línea con
+           ellipsis y .ro-s se corta a dos. 'sim.hint' termina en ~90 signos.
+       El marcado en línea (<b>, <small>) tiene que sobrevivir la traducción:
+       el estilo cuelga de él. */
+    es: {
+      'doc.title': 'Curso inicial · Vista 3D — Dónde ponerlo y qué medir | Accel Kitchen',
+      'doc.desc': 'Versión visual de las cuatro tareas de rayos cósmicos: una pantalla para cada una, sobre el modelo 3D del detector.',
+
+      /* ── Encabezado / navegación ── */
+      'hdr.brand': 'Curso inicial',
+      'hdr.brandSub': 'VISTA 3D',
+      'hdr.manual': 'Guía completa',
+      'hdr.manualTitle': 'Abrir la versión de lectura, con los pasos detallados',
+      'lang.group': 'Idioma',
+      'lang.ja': '日本語',
+      'lang.en': 'English',
+      'lang.es': 'Español',
+      'nav.aria': 'Elegí una tarea',
+
+      'tab.cover.em': 'Inicio', 'tab.cover.name': 'Las tareas',
+      'tab.cosmic.em': 'Paso 1', 'tab.cosmic.name': 'Rayos cósmicos',
+      'tab.det.em': 'Paso 2', 'tab.det.name': 'El detector',
+      'tab.sig.em': 'Paso 3', 'tab.sig.name': 'La señal',
+      'tab.intro.em': 'Paso 4', 'tab.intro.name': 'Lo básico',
+      'tab.floors.em': 'Tarea A', 'tab.floors.name': 'Pisos',
+      'tab.zenith.em': 'Tarea B', 'tab.zenith.name': 'Ángulo cenital',
+      'tab.shield.em': 'Tarea C', 'tab.shield.name': 'Blindaje',
+      'tab.distance.em': 'Tarea D', 'tab.distance.name': 'Distancia',
+
+      /* ── Portada ── */
+      'cover.premise': '<b>¿Dónde ponés el detector y qué medís?</b> Primero mirá <b>qué es lo que estás midiendo</b> y <b>cómo funciona</b>; recién después medí las <b>cuatro tareas</b>.',
+      'cover.stepsLead': 'Empezá por acá',
+      'cover.stepRay': 'Qué son los rayos cósmicos',
+      'cover.stepDet': 'Cómo funciona el detector',
+      'cover.stepSig': 'Procesamiento de la señal',
+      'cover.stepHist': 'Histograma ADC',
+      'cover.a.sub': 'El mismo detector, cambiando solo el piso. ¿Cómo cambia la cantidad de muones?',
+      'cover.b.sub': 'Apilá dos y inclinalos. ¿Cuánto caen los muones que vienen de costado?',
+      'cover.c.sub': 'Aluminio entre la fuente y el detector. ¿Qué tan distinto pasan β y γ?',
+      'cover.d.sub': 'Alejá la fuente. ¿Qué tan rápido cae lo que llega al detector?',
+
+      /* ── Frase de encuadre de cada pantalla ── */
+      'premise.cosmic': 'Los rayos cósmicos son <b>partículas que caen desde el espacio profundo</b>. Chocan contra la atmósfera, se abren en una <b>cascada</b> y lo que llega al suelo es el <b>muón</b>. Eso es lo que vas a medir.',
+      'premise.det': 'Una partícula <b>hace destellar el plástico</b>, el <b>SiPM convierte esa luz en electricidad</b> y la placa la cuenta. Ese camino de ida es todo el detector.',
+      'premise.sig': 'El pulso eléctrico recién se vuelve un <b>valor ADC</b> después de <b>amplificar → retener el pico → umbral</b>. Apilás esos valores y tenés un histograma.',
+      'premise.intro': 'Cuando entra una partícula, el plástico de adentro destella. Contar qué tan grandes son esos destellos da el <b>histograma ADC</b>.',
+      'premise.floors': '<b>El mismo detector, cambiando solo el piso.</b> Cuanto más hormigón haya encima, menos muones pasan.',
+      'premise.zenith': '<b>Apilá dos y inclinalos.</b> Solo los muones de esa dirección cruzan los dos, y cuanto más inclinados, más aire atravesaron.',
+      'premise.shield': '<b>Poné placas de aluminio entre la fuente y el detector.</b> Los rayos β se frenan en las placas; los γ pasan de largo.',
+      'premise.distance': '<b>Alejá la fuente.</b> Emite lo mismo, pero lo que le llega al detector cae con el cuadrado de la distancia.',
+
+      /* ── Pantalla demasiado chica ── */
+      'toosmall.h': 'La pantalla es demasiado chica',
+      'toosmall.p': 'Girá el dispositivo, o abrí esta página en una pantalla más grande.',
+      'toosmall.link': 'Abrir la versión de lectura →',
+
+      /* ── Simulador de medición ── */
+      'sim.label': 'Tiempo',
+      'sim.dur.10': '10 min',
+      'sim.dur.60': '60 min',
+      'sim.dur.night': 'Toda la noche',
+      'sim.go': 'Medir',
+      'sim.clear': 'Borrar',
+      /* el riel es angosto y .simlog llega a dos líneas: ~90 signos como tope */
+      'sim.hint': 'Tocá “Medir” y se suma un punto al gráfico. La misma condición cambia un poco cada vez.',
+      'sim.cleared': 'Puntos medidos borrados.',
+      'sim.result': function (label, dur, n, rate, err) {
+        return '<b>' + label + '</b> durante ' + dur + ' → <b>' + n + '</b> cuentas &nbsp; ' +
+          rate + ' ± ' + err + ' /min';
+      },
+
+      /* ── Pistas de la primera visita ── */
+      'hint.cosmic': 'Con el deslizador vas a cualquier punto del viaje',
+      'hint.intro': 'Arrastrá para girar',
+      'hint.floors': 'Tocá un piso y el detector se muda',
+      'hint.zenith': 'Arrastrá el detector para inclinarlo',
+      'hint.shield': 'Probá cambiar la cantidad de placas',
+      'hint.distance': 'Arrastrá la fuente para moverla',
+
+      /* ── Sin WebGL ── */
+      'fb.note': 'Este dispositivo no puede mostrar 3D, así que se muestra una versión simplificada.',
+      'fb.link': 'Verlo en la versión de lectura →',
+
+      /* ── Común ── */
+      'card.exp': 'Tasa esperada',
+      'unit.perMin': '/min',
+      'chart.bg': 'Fondo',
+
+      /* ══ Paso 1: qué son los rayos cósmicos ══
+         Una sola partícula, seguida sin cortes desde la supernova hasta tu
+         palma. Seis capítulos: el título (.t) y la nota que se ve mientras
+         estás en él (.d). */
+      /* .cos-now は3行で切れる。日本語は78字、ラテン文字は135字あたりが上限
+         （英語版は4〜5行あふれていて、長い章は文の途中で切れている）。 */
+      'cr.ch0.t': 'Nace en una supernova',
+      'cr.ch0.d': 'Una estrella pesada explota. La <b>onda de choque</b> acelera protones casi a la velocidad de la luz: ahí nacen los rayos cósmicos.',
+      'cr.ch1.t': 'Cruza la galaxia',
+      'cr.ch1.d': 'El campo galáctico los desvía: <b>nunca vienen derecho</b>. Tras millones de años de vueltas llegan por igual desde cualquier dirección.',
+      'cr.ch2.t': 'Entra al sistema solar',
+      'cr.ch2.d': 'El Sol también sopla partículas, pero con <b>muchísima menos energía</b>. Los muones que llegan al suelo vienen de las galácticas, no del Sol.',
+      'cr.ch3.t': 'Entra en la magnetosfera',
+      'cr.ch3.d': 'La Tierra es un imán: <b>rebota a las débiles</b> y las que van a los polos arman la <b>aurora</b>. Nuestro protón la atraviesa de largo.',
+      'cr.ch4.t': 'Se rompe en el aire',
+      'cr.ch4.d': 'A 20 km de altura choca contra un núcleo del aire y se abre una <b>cascada</b>: el π⁰ da luz, el π± da muones. Abajo quedan los muones.',
+      'cr.ch5.t': 'Atraviesa tu mano',
+      'cr.ch5.d': 'Los muones que sobreviven caen al suelo: <b>uno o dos por segundo por palma de la mano</b>. Ahora mismo hay varios pasando por la tuya.',
+      'cr.note': '<b>Lo que vas a medir es el muón que queda al final de todo.</b> Una partícula que pasó millones de años cruzando la galaxia y se rompió en el aire está atravesando tu palma en este momento. Las tareas A–D miden cómo cambia esa lluvia cuando cambiás las condiciones.',
+
+      /* El punto de partida. La cámara se queda quieta mientras se ve cómo acelera. */
+      'cr.sn.c1': 'Explotó una estrella pesada',
+      'cr.sn.c2': 'La onda de choque se abre',
+      'cr.sn.c3': 'Un protón cruza el frente de choque, de ida y de vuelta',
+      'cr.sn.c4': 'Cada ida y vuelta lo deja un poco más rápido (en realidad, decenas de miles)',
+      'cr.sn.c5': 'Ya no hay con qué sujetarlo y se escapa: eso es un rayo cósmico',
+      'cr.sn.energy': 'Energía',
+
+      /* Rótulos sobre el escenario (solo en su tramo del viaje) */
+      'cr.cap.mag': 'Desviado por el campo galáctico — millones de años',
+      'cr.cap.sun': 'Sale de la superficie sin parar: el viento solar',
+      'cr.cap.sunFlare': 'Cuando hay una fulguración salen de golpe partículas más rápidas',
+      'cr.cap.sunE': 'Pero apenas unos 10⁶ eV — más de 1000 veces más débil que los galácticos, y no llega al suelo',
+      'cr.cap.geo': 'El campo magnético de la Tierra rebota a las débiles',
+      'cr.cap.aurora': 'Las que caen hacia los polos arman la aurora',
+      'cr.cap.atm': 'Entra al aire (100 km de altura)',
+      'cr.cap.hit': 'Choca contra un núcleo del aire',
+      'cr.cap.em': 'π⁰ → γγ → cascada electromagnética',
+      'cr.cap.mu': 'π± → μ± + ν',
+      'cr.cap.live': 'El muón vive 2,2 µs — llega gracias a la dilatación del tiempo',
+      'cr.cap.palm': 'Una palma ≒ 10 cm de lado',
+      'cr.cap.det': 'Esto es lo que cuenta el detector',
+
+      /* Gráfico de composición */
+      'cr.ch.primary': 'Antes de entrar al aire',
+      'cr.ch.depth': 'Altura y composición',
+      'cr.n.p': 'Protones',
+      'cr.n.he': 'Núcleos de helio',
+      'cr.n.z': 'Núcleos pesados',
+      'cr.n.had': 'Hadrones',
+      'cr.n.em': 'e・γ',
+      'cr.n.mu': 'Muones',
+
+      /* Unidades de distancia, en el orden en que las va usando el riel */
+      'cr.u.ly': 'años luz',
+      'cr.u.au': 'ua',
+      'cr.u.km': 'km',
+      'cr.u.m': 'm',
+      'cr.u.cm': 'cm',
+
+      /* Controles y lectura */
+      'cr.ctl.journey': 'Falta',
+      'cr.ctl.play': 'Reproducir',
+      'cr.ctl.pause': 'Pausa',
+      'cr.a11y.journey': 'Punto del viaje',
+      'cr.replay': 'Desde el principio',
+      'cr.ro.dist': function (v, unit) {
+        return '<b>' + v + '</b> ' + unit;
+      },
+      'cr.ro.count': function (n, rate) {
+        return '<b>' + n + '</b> contados &nbsp; <b>' + rate + '</b> por segundo';
+      },
+
+      /* ══ Paso 2: cómo funciona el detector ══ */
+      'det.g.scint': 'Centellador plástico',
+      'det.g.sensor': 'Placa del fotosensor',
+      'det.g.sipm': 'SiPM (fotosensor)',
+      'det.g.pcb': 'Placa principal',
+      'det.g.oled': 'Contador OLED',
+      'det.g.jacks': 'Puertos de coincidencia',
+      'det.g.nano': 'Arduino y registro SD',
+      'det.alt': 'Vista despiezada del detector de rayos cósmicos',
+      'det.fx.muon': 'Llega un muón',
+      'det.fx.light': 'Luz de centelleo',
+      'det.fx.pulse': 'Pulso eléctrico',
+      'det.fx.count': 'Una cuenta más',
+      'det.s1.h': '1 · Llega',
+      'det.s1.t': 'Un muón lo atraviesa',
+      'det.s1.d': 'Un muón que cae desde arriba pasa derecho por el plástico que hay dentro de la caja.',
+      'det.s2.h': '2 · Se vuelve luz',
+      'det.s2.t': 'El centellador destella',
+      'det.s2.d': 'Parte de la energía que dejó en el camino se convierte en luz azulada. Cuanta más energía deja, más luz.',
+      'det.s3.h': '3 · Se vuelve electricidad',
+      'det.s3.t': 'El SiPM cuenta la luz',
+      /* 3行で切れる。1280 幅で試すこと（100字あたりが上限） */
+      'det.s3.d': 'Con pocos fotones adentro se arma una avalancha y sale un pulso de corriente: ya es señal, no luz.',
+      'det.s4.h': '4 · Se vuelve número',
+      'det.s4.t': 'La placa lo registra',
+      'det.s4.d': 'El Arduino lee qué tan grande fue el pulso, lo escribe en la SD y suma uno a la cuenta de la pantalla.',
+      /* .railnote は6行で切れる。1024 幅だと 240 字あたりが上限 */
+      'det.note': 'Adentro hay solo tres trabajos: <b>hacer luz</b> (centellador), <b>contar la luz</b> (SiPM) y <b>anotarlo</b> (la placa). Si unís dos equipos por los puertos de coincidencia del costado, cuenta <b>solo cuando destellan los dos</b> — ese es el truco de la tarea B.',
+      'det.replay': 'Verlo otra vez',
+      'det.hint': 'Arrastrá para girar',
+
+      /* ══ Paso 3: procesamiento de la señal ══ */
+      'sig.raw': 'Señal cruda',
+      'sig.amp': 'Amplificada',
+      'sig.hold': 'Retención de pico',
+      'sig.detect': 'Umbral',
+      'sig.full': 'escala completa — ADC 1023',
+      'sig.hist': 'Histograma ADC',
+      'sig.gamma': 'γ / β',
+      'sig.cosmic': 'μ cósmico',
+      'sig.s1.h': '1 · Señal cruda',
+      'sig.s1.t': 'Chiquita y muy rápida',
+      'sig.s1.d': 'Lo que sale del SiPM es un pulso de microsegundos: sube de golpe y cae de forma exponencial.',
+      'sig.s2.h': '2 · Amplificar',
+      'sig.s2.t': 'Crece solo la altura',
+      'sig.s2.d': 'Misma forma, mismo ancho: solo más alto. Cuántas veces más alto lo elegís vos (la perilla de abajo).',
+      'sig.s3.h': '3 · Retención de pico',
+      'sig.s3.t': 'La misma onda, estirada',
+      'sig.s3.d': 'En µs el Arduino no llega a leerla. Se le sostiene la altura del pico y se la estira hasta los ms.',
+      'sig.s4.h': '4 · Umbral',
+      'sig.s4.t': 'Solo se cuenta lo que lo pasa',
+      'sig.s4.d': 'Si cruza la línea roja, la altura del pico queda guardada como valor ADC. Si no llega, se descarta.',
+      'sig.note': 'Probá las perillas. Si subís la <b>ganancia</b>, los picos se corren a la derecha y, de más, se amontonan en el borde. Si subís el <b>umbral</b>, se recorta el pico de γ/β de la izquierda. Apilando estos valores ADC se arma el histograma que sigue.',
+      'sig.gainHint': 'si la subís de más, los picos se amontonan en el tope',
+      'sig.thr': 'Umbral',
+      'sig.counts': 'cuentas',
+      'sig.state.sat': 'saturando',
+      'sig.replay': 'Verlo otra vez',
+      'sig.a11y.gain': 'Ganancia del amplificador',
+      'sig.a11y.thr': 'Umbral de disparo',
+
+      /* ══ Paso 4: lo básico ══ */
+      'i.card.total': 'Partículas contadas',
+      'i.card.gb': 'Rayos γ y β  50–150 ch',
+      'i.card.mu': 'Rayos cósmicos  300–650 ch',
+      'i.card.err': 'Error estadístico',
+      'i.ctl.speed': 'Velocidad',
+      'i.ctl.reset': 'Reiniciar',
+      'i.axis': 'Valor ADC (energía depositada) →',
+      'i.band.gb': 'Rayos γ y β',
+      'i.band.mu': 'Rayos cósmicos',
+      'i.ro.count': function (n) { return n + ' <small>eventos</small>'; },
+      'i.ro.elapsed': function (m, s) { return 'Tiempo simulado ' + m + ' min ' + s + ' s'; },
+      'i.ro.gbSub': 'El pico angosto, del lado del ADC bajo',
+      'i.ro.muSub': 'La loma ancha, del lado del ADC alto',
+      'i.ro.errBig': '±1 % con 10.000 eventos',
+      'i.ro.errSub': 'Cuanto más contás, más chico el error (±√N)',
+      'i.chip.scint': 'Centellador (esto es lo que destella)',
+      'i.chip.sipm': 'SiPM (cuenta la luz)',
+      'i.chip.nano': 'La placa que lo registra',
+
+      /* ══ Tarea A: pisos ══ */
+      'f.card.pos': 'Piso donde se mide',
+      'f.card.hit': 'Coincidencias (muones)',
+      'f.card.single': 'Un solo detector',
+      'f.chart.x': 'Losas de hormigón encima',
+      'f.chart.aria': 'Gráfico: más muones en los pisos de arriba, menos a medida que se baja.',
+      'f.ctl.level': 'Piso',
+      'f.level.0': 'Terraza',
+      'f.level.1': '4.º',
+      'f.level.2': '3.º',
+      'f.level.3': '2.º',
+      'f.level.4': '1.º',
+      'f.ro.pos': function (name, n) {
+        return name + ' <small>· ' + n + (n === 1 ? ' losa' : ' losas') + ' encima</small>';
+      },
+      'f.ro.posSub': function (pct) { return pct + ' % del valor en la terraza'; },
+      'f.ro.expSub': 'Solo los muones que cruzan los dos detectores',
+      'f.ro.times': function (n) { return n + ' <small>' + (n === 1 ? 'vez' : 'veces') + '</small>'; },
+      'f.ro.hitSub': 'Estos son los muones',
+      'f.ro.singleSub': 'Con un detector solo no se cuenta',
+      'f.chip.same': 'El mismo detector — cambia solo el piso',
+      'f.chip.coin': 'Se cuenta solo si destellan los dos',
+      'f.chip.above': function (n) {
+        return n + (n === 1 ? ' losa' : ' losas') + ' de hormigón encima';
+      },
+      'f.chip.roof': 'No hay nada arriba (la terraza)',
+      'f.chip.scale': 'Tamaño real',
+      'f.chip.exagg': 'El detector está dibujado más grande para que se vea',
+
+      /* ══ Tarea B: ángulo cenital ══ */
+      'z.card.ang': 'Ángulo cenital',
+      'z.card.path': 'Camino a través del aire',
+      'z.card.hit': 'Cruzaron los dos detectores',
+      'z.chart.x': 'Ángulo cenital',
+      'z.chart.aria': 'Gráfico: la tasa baja a medida que crece el ángulo cenital, siguiendo cos²θ.',
+      'z.chart.hline': 'En el horizonte todavía queda algo',
+      'z.ctl.angle': 'Ángulo',
+      'z.ro.up': 'Apunta justo hacia arriba (al cenit)',
+      'z.ro.side': 'Casi horizontal',
+      'z.ro.path': function (v) { return '× ' + v; },
+      'z.ro.pathSub': 'Espesor de aire comparado con la vertical',
+      'z.ro.times': function (n) { return n + ' <small>' + (n === 1 ? 'vez' : 'veces') + '</small>'; },
+      'z.ro.hitSub': function (n) { return n + ' pasaron sin contarse'; },
+      'z.chip.axis': 'Solo cuentan las que vienen de esta dirección',
+      'z.chip.path': function (v) { return 'Camino en el aire × ' + v; },
+      'z.chip.pair': 'Dos detectores apilados, mirando al mismo lado',
+
+      /* ══ Tarea C: blindaje ══ */
+      's.card.n': 'Placas de aluminio',
+      's.card.mix': 'Desglose β / γ / fondo',
+      's.card.arr': 'Llegaron al detector',
+      's.chart.x': 'Cantidad de placas de aluminio',
+      's.chart.aria': 'Gráfico: al agregar placas la tasa cae de golpe al principio y después muy despacio.',
+      's.ctl.plates': 'Placas',
+      's.btn.plates': function (n) { return String(n); },
+      's.lab.plates': function (n) { return n + (n === 1 ? ' placa' : ' placas'); },
+      's.lab.noSrc': 'sin fuente',
+      's.ctl.srcOff': 'Sacar la fuente',
+      's.ctl.srcOn': 'Poner la fuente',
+      's.ro.n': function (n) { return n + ' <small>' + (n === 1 ? 'placa' : 'placas') + '</small>'; },
+      's.ro.nSub': '1 placa ≈ 1 mm',
+      's.ro.nSubOff': 'Fuente sacada (solo el fondo)',
+      's.ro.expSub': function (pct) { return pct + ' % del valor sin placas'; },
+      's.ro.expSubOff': 'De esto está hecho el piso de la curva',
+      's.ro.mixSub': function (pct) { return 'Una placa frena cerca del ' + pct + ' % de los rayos β'; },
+      's.ro.arr': function (b, g) { return 'β ' + b + ' <small>/</small> γ ' + g; },
+      's.ro.arrSub': function (b, g) { return 'Frenados por las placas: β ' + b + ' / γ ' + g; },
+      's.chip.beta': 'Las placas frenan los rayos β',
+      's.chip.gamma': 'Los rayos γ pasan de largo',
+      's.chip.src': 'Monacita (la fuente)',
+      's.chip.bg': 'Radiación natural — está incluso sin fuente',
+      's.chip.det': 'Detector',
+
+      /* ══ Tarea D: distancia ══ */
+      'd.card.r': 'Distancia',
+      'd.card.rr': 'Tasa × r²',
+      'd.card.hit': 'Llegaron al detector',
+      'd.chart.x': 'Distancia [cm]',
+      'd.chart.aria': 'Gráfico: la tasa cae rápido con la distancia y de lejos se acerca al fondo.',
+      /* グラフの右端に置く注記。ラテン文字は20字までしか入らない
+         （英語版はここではみ出している） */
+      'd.chart.anno': 'Tapado por el fondo',
+      'd.ctl.dist': 'Distancia',
+      'd.ro.r': function (n) { return n + ' <small>cm</small>'; },
+      'd.ro.rSub': function (ref, pct) { return pct + ' % del ángulo sólido a ' + ref + ' cm'; },
+      'd.ro.expSub': function (b) { return 'de eso, ' + b + ' /min es fondo'; },
+      'd.ro.rrSub': 'Casi igual a cualquier distancia: esa es la prueba de 1/r²',
+      'd.ro.times': function (n) { return n + ' <small>' + (n === 1 ? 'vez' : 'veces') + '</small>'; },
+      'd.ro.hitSub': function (n) { return 'Impactos en la cara del sensor (salieron ' + n + ')'; },
+      'd.chip.iso': 'Emite lo mismo en todas las direcciones',
+      'd.chip.det': 'Detector (no se mueve)',
+      'd.chip.bg': 'Por más que la alejes, el fondo queda'
     }
   };
 
@@ -676,28 +1027,35 @@
     try { return localStorage.getItem(STORE); } catch (e) { return null; }
   }
   function detect() {
-    var q = /[?&]lang=(ja|en)/.exec(location.search);
+    var q = /[?&]lang=(ja|en|es)/.exec(location.search);
     if (q) return q[1];
     var s = stored();
     if (s && LANGS[s]) return s;
     var n = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    return n.indexOf('ja') === 0 ? 'ja' : 'en';
+    return n.indexOf('ja') === 0 ? 'ja' : n.indexOf('es') === 0 ? 'es' : 'en';
   }
 
   var lang = detect();
   var listeners = [];
 
+  /* 欠けたキーを拾いに行く順。スペイン語は日本語より英語のほうが読める人が
+     多いので en を先に見る。 */
+  var FALL = { ja: [], en: ['ja'], es: ['en', 'ja'] };
+
   /* ---------- 引き当て ----------
-     関数なら引数を適用、無ければ ja、それも無ければキーをそのまま返す。 */
+     関数なら引数を適用、無ければ FALL の順、それも無ければキーをそのまま返す。 */
   function t(key) {
-    var v = DICT[lang][key];
-    if (v == null) v = DICT.ja[key];
+    var v = DICT[lang][key], chain = FALL[lang] || [], i;
+    for (i = 0; v == null && i < chain.length; i++) v = DICT[chain[i]][key];
     if (v == null) return key;
     if (typeof v !== 'function') return v;
     return v.apply(null, [].slice.call(arguments, 1));
   }
 
-  function locale() { return lang === 'ja' ? 'ja-JP' : 'en-US'; }
+  /* 数字の区切り。es-AR は千を「.」で切る（この講習を使うのはまず
+     アルゼンチンなので es-ES ではなくこちら）。 */
+  var LOCALE = { ja: 'ja-JP', en: 'en-US', es: 'es-AR' };
+  function locale() { return LOCALE[lang] || 'en-US'; }
   function num(n) { return Number(n).toLocaleString(locale()); }
 
   /* ---------- 印を付けた要素へ貼り替える ----------

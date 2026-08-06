@@ -137,7 +137,7 @@ python tools/build_slides_pdf.py --png                  # 可逆（重くなる�
 
 - `?static` … アニメーションを止めて 1 フレームだけ描く（配布・印刷・スクショ用）
 - `?only=<slideId>` … そのスライドだけ描く（`index.html`, `argentina/index.html`）
-- `?lang=ja|en` … 表示言語（`lecture/index.html`）
+- `?lang=ja|en|es` … 表示言語（`lecture/index.html`）。スペイン語訳は未ネイティブチェック
 - `?lang=en|es` … 表示言語（`argentina/index.html`）
 
 > `?only=` は地図スライドを `display:none` にしたまま `charts.js` を走らせるので、

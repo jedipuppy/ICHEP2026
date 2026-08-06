@@ -18,9 +18,9 @@
     準備1・2・3 は共有キャンバス（GL3）を使わず、cosmic2.js / exploded2.js /
     sigchain2.js が自前で描く（data-scene を持たないので main2.js が GL3 を手放す）。
   ・?static でアニメ停止、?perf で計測表示、?test で検査フックを生やす。
-  ・日本語／英語の2言語。文言は assets/js/i18n.js の辞書に集約し、
+  ・日本語／英語／スペイン語の3言語。文言は assets/js/i18n.js の辞書に集約し、
     静的な文字列は data-i18n（textContent）/ data-i18n-html（innerHTML）/
-    data-i18n-attr（"属性:キー"）で印を付ける。?lang=ja|en でも指定できる。
+    data-i18n-attr（"属性:キー"）で印を付ける。?lang=ja|en|es でも指定できる。
 -->
 </head>
 <body>
@@ -142,6 +142,17 @@
           <circle cx="2.5" cy="6.4" r=".42"/><circle cx="4.5" cy="6.4" r=".42"/>
           <circle cx="6.5" cy="6.4" r=".42"/><circle cx="8.5" cy="6.4" r=".42"/>
         </g>
+      </svg>
+    </button>
+    <!-- スペイン語はアルゼンチン国旗。argentina/ の2本のデッキと同じ扱いで、
+         この講習を受けるスペイン語話者もまずアルゼンチンの生徒。 -->
+    <button type="button" data-lang="es" aria-pressed="false"
+            title="Español" aria-label="Español" data-i18n-attr="title:lang.es,aria-label:lang.es">
+      <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+        <rect width="24" height="16" fill="#fff"/>
+        <rect width="24" height="5.33" fill="#74acdf"/>
+        <rect y="10.67" width="24" height="5.33" fill="#74acdf"/>
+        <circle cx="12" cy="8" r="2" fill="#f6b40e" stroke="#85340a" stroke-width=".3"/>
       </svg>
     </button>
   </div>
