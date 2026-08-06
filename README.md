@@ -14,6 +14,7 @@ Observation Network for Schools** の発表一式。
 | `index.html` | 本番のスライドデッキ（11 スライド＋クロージング）。矢印キーで送る |
 | `script.html` | 発表台本。タイマー付きで、いま話すべきカードが光る |
 | `argentina/index.html` | ネウケン公開講演のデッキ（13 スライド＋クロージング）。英西切替つき |
+| `proposal/index.html` | 共同研究提案（6 スライド＋クロージング、5分）。日英西の3言語 |
 | `lecture/index.html` | 初期講習（3Dビュー版）。しくみ → 信号処理 → 測定の 4 課題 |
 | `lecture/legacy/lecture.html` | 初期講習（読み物版）。旧版だが手順・考察の参照先として残す |
 | `practice/practice.txt` | 発表練習の書き起こし。**原本として書き換えない** |
@@ -105,6 +106,49 @@ Observation Network for Schools** の発表一式。
 する（チャート SVG に焼き込み済みのラベルまで確実に切り替えるため。詳細は `lang.js` 冒頭）。
 スペイン語訳は未ネイティブチェック — 上映前に現地の方に一読してもらうこと。
 
+### 共同研究提案（`proposal/`）
+
+**5分**のデッキ。3つの部屋で同じ話をする想定で、右上の国旗で日英西を切り替える。
+
+- **在ドミニカ共和国日本国大使館への表敬**（日程は調整中）
+- **UASD 理学部物理学科 物理教育部門 ＋ ASTRODOM** との意見交換
+- **コマウエ国立大学**（ネウケン）での意見交換
+
+> **このリポジトリは公開されている。** 先方の氏名・連絡先・宿泊先・日程表そのものは
+> `argentina/private/` と `assets/misc/`（どちらも `.gitignore` 済み）にしか置かない。
+> 「誰に校閲を頼むか」のような覚書を `proposal/` 側に書くときも、**役割で書いて
+> 個人名は書かない**こと。
+
+`#origin` 自己紹介 → `#network` 南北両半球の観測網 → `#why` 教育対象としての宇宙線 →
+`#detector` 検出器の3D分解図 → `#reach` 配布実績の地図 → `#exchange` 交流の実績と具体提案。
+
+> **既定は日本語で、ブラウザ言語を見ない。** 他のデッキは英語基底なので
+> `navigator.language` に合わせているが、こちらは既定を「大使館の部屋」に合わせて
+> 選んである。現地で借りた PC は `es-DO` なので、sniff すると日本語話者に
+> スペイン語で出てしまう。上書きするのは `?lang=` と国旗ボタンだけ。
+
+このデッキ固有の作り:
+
+- `#reach` は ICHEP 版の `#global`（国旗ピン）と `#tour`（配送ルート）を**1枚に重ねた**もの。
+  共有の `charts.js` は `#fuji`/`#storm`/`#global`/`#tour` を id で探すので**読み込まず**、
+  `proposal/assets/js/reachmap.js` が同じデータから自前で描く。ダカール・サントドミンゴ・
+  ネウケン・チェンマイ・ヤンゴンは**両方のデータに同じ座標で入っている**ので、重なる所は
+  国旗ピンを残して経路側のドットを描かない
+- `#network` の観測所座標は `proposal/assets/js/skymap.js`（表記であって文章ではないため）。
+  全天図の帯は「緯度 ± 天頂角55°」の幾何で、TA/Auger 合同解析の切り方に合わせてある
+- `#detector` は ICHEP 版の `.xv-wrap` から**信号処理レーンを外した**もの。5分に増幅と
+  ピークホールドは入らない
+- 数字の出どころは `proposal/assets/js/content-en.js` の冒頭にまとめてある。
+  **フォーブッシュ減少の下げ幅は書いていない**（`assets/js/content-en.js:304-308` のとおり
+  未確定のため）。日本の立ち位置も「TA 主導・CTAO の大口径望遠鏡を主導・Auger に参加」と
+  書き分けてあり、分野全体を主導しているとは書いていない
+- **`ex.ask.*` の校数・時期は仮置き。** 大使館に何を頼むかの表現も含め、出す前に確定させること
+
+> `.xv-cap` は `max-width: 12ch`。和文・西文で12字を超えると2行になり、右のレールが
+> 自分自身と重なる。部品名は1行に収めること（`content-ja.js` / `content-es.js` の
+> `det.g.*` にコメントあり）。`proposal/assets/js/` を触ったら
+> `?static` で3言語ぶん見て、吹き出しの重なりを確認する。
+
 ## 開きかた
 
 ```sh
@@ -123,6 +167,7 @@ pip install playwright pymupdf pillow && playwright install chromium
 python tools/build_slides_pdf.py                        # → dist/ichep2026-slides.pdf
 python tools/build_slides_pdf.py argentina/index.html   # ネウケン版（英）
 python tools/build_slides_pdf.py argentina/index.html --lang es
+python tools/build_slides_pdf.py proposal/index.html --lang ja   # 提案（各7ページ）
 python tools/build_slides_pdf.py --png                  # 可逆（重くなる）
 ```
 
@@ -136,13 +181,16 @@ python tools/build_slides_pdf.py --png                  # 可逆（重くなる�
 デッキと講習ページで使えるクエリ:
 
 - `?static` … アニメーションを止めて 1 フレームだけ描く（配布・印刷・スクショ用）
-- `?only=<slideId>` … そのスライドだけ描く（`index.html`, `argentina/index.html`）
-- `?lang=ja|en|es` … 表示言語（`lecture/index.html`）。スペイン語訳は未ネイティブチェック
+- `?only=<slideId>` … そのスライドだけ描く（`index.html`, `argentina/index.html`,
+  `proposal/index.html`）
+- `?lang=ja|en|es` … 表示言語（`lecture/index.html`, `proposal/index.html`）。
+  スペイン語訳は未ネイティブチェック
 - `?lang=en|es` … 表示言語（`argentina/index.html`）
 
-> `?only=` は地図スライドを `display:none` にしたまま `charts.js` を走らせるので、
-> ツアー地図の経路が NaN になりコンソールにエラーが 3 本出る。**以前からの挙動**で
-> （`index.html?only=hero` で再現）、このデバッグ用スイッチにしか影響しない。
+> `?only=` は残りのスライドを `display:none` にしたまま図を組み立てるので、大きさが
+> 0 の要素に描き込もうとしてコンソールに NaN のエラーが数本出る。**以前からの挙動**で
+> （`index.html?only=hero`、`proposal/index.html?only=reach` のどちらでも再現。後者は
+> 隠れた `#detector` の `exploded.js` が原因）、このデバッグ用スイッチにしか影響しない。
 
 ## 大きいファイルについて
 
