@@ -49,31 +49,7 @@ window.CONTENT.ES = {
 
   'ui.openLink': 'Abrir el sitio del proyecto →',
 
-  /* ══════════════ 1 · QUIÉN HABLA ══════════════ */
-  'me.kicker': 'DE DÓNDE VIENE ESTO',
-  /* dos líneas: la tercera se la come a las cuatro fotos */
-  'me.title': 'Átomos <span class="hl-yellow">fabricados antes de poder medirlos</span>',
-  'me.lead': 'Veinte años en aceleradores, con cuatro cosas que la naturaleza no entrega.',
-  'me.author': 'Kazuo S. Tanaka',
-  'me.affil': 'Universidad de Waseda · Accel Kitchen LLC · IPPOG Global Cosmics',
-
-  'me.a1.name': 'Antihidrógeno',
-  'me.a1.place': 'CERN · 2010–13',
-  'me.a1.alt': 'La línea de antiprotones del CERN vista desde arriba: un imán azul, electrodos dorados y cámaras de vacío envueltas en lámina',
-  'me.a2.name': 'Muonio',
-  'me.a2.place': 'J-PARC · 2012–16',
-  'me.a2.alt': 'Laboratorio blindado con cobre en J-PARC, con la cámara de vacío del muonio y un osciloscopio en lectura',
-  'me.a3.name': 'Francio',
-  'me.a3.place': 'CYRIC, Tohoku · 2016–21',
-  'me.a3.alt': 'Kazuo Tanaka con guardapolvo blanco junto a la línea de enfriamiento láser de francio, con la óptica y las cámaras de vacío detrás',
-  'me.a4.name': 'Neutrón',
-  'me.a4.place': 'PSI · 2021–22',
-  'me.a4.alt': 'El conjunto de bobinas de n2EDM dentro de la sala blindada magnéticamente del PSI',
-
-  'me.bridge': 'Para cada uno hubo que construir primero el detector. '
-    + '<b>Esa parte resultó ser la que pertenece a las escuelas.</b>',
-
-  /* ══════════════ 2 · UN CIELO, DOS HEMISFERIOS ══════════════ */
+  /* ══════════════ 1 · UN CIELO, DOS HEMISFERIOS ══════════════ */
   'net.kicker': 'UN CIELO, DOS HEMISFERIOS',
   'net.title': 'Ningún sitio en la Tierra ve <span class="hl-yellow">el cielo entero</span>',
   'net.body': 'Las partículas de máxima energía llegan desde alguna parte. Para '
@@ -91,22 +67,37 @@ window.CONTENT.ES = {
   'net.legend.uhecr': 'Rayos cósmicos de máxima energía',
   'net.legend.gamma': 'Rayos gamma',
 
-  'net.sky.title': 'Lo que se alcanza a ver',
+  'net.sky.title': 'El óvalo es todo el cielo',
   'net.mode.north': 'Solo norte',
   'net.mode.south': 'Solo sur',
   'net.mode.both': 'Los dos',
   'net.sky.blind': 'nunca observado',
   'net.sky.full': 'el cielo entero',
-  'net.sky.hint': 'se puede hacer clic para avanzar',
+  /* La figura nunca decía con palabras qué es. El aria-label de
+     index.html:246 es la frase más clara del proyecto y solo la recibe un
+     lector de pantalla. También aclara los ±60°/0° que dibuja skymap.js:275:
+     son DECLINACIÓN, y quedan a pocos centímetros de las latitudes terrestres
+     del mapa de al lado.
+     .net-hint va a propósito por debajo de --fs-floor (proposal.css:388-391),
+     así que entra en una línea y no le cobra nada al mapa. Si llegara a
+     partirse, el primero que se cae es «· clic»: los botones ya se ven. */
+  'net.sky.hint': 'latitud del cielo (declinación) · sombreado = visible · rayado = nunca',
 
   'net.closing': 'Japón está dentro de <b>todos</b>, al norte y al sur. '
     + 'El instrumento es la red.',
 
-  /* ══════════════ 3 · POR QUÉ RAYOS CÓSMICOS ══════════════ */
+  /* ══════════════ 2 · POR QUÉ RAYOS CÓSMICOS ══════════════ */
   'why.kicker': 'EL PROBLEMA DE ENSEÑARLO',
   'why.title': 'La radiación es difícil de enseñar. <span class="hl-red">Los rayos cósmicos no.</span>',
-  'why.body': 'Una escuela no puede guardar una fuente radiactiva. Pero la '
-    + 'radiación ya entra por el techo, gratis, en todas partes, todo el día.',
+  /* EL ÚNICO LUGAR DE TODA LA PRESENTACIÓN donde se definen «rayo cósmico» y
+     «muón». Son el tema de toda la presentación y no estaban definidos en ninguna
+     lámina ni en ningún idioma. Texto tomado de lecture/assets/js/i18n.js:874,
+     para que el curso y esta presentación digan la misma frase.
+     Se paga cortando «gratis, en todas partes, todo el día»: la tabla de
+     abajo repite cada una de esas palabras fila por fila (why.r2.b «Gratis»,
+     why.r4.b, why.r5.b «las 24 horas»). */
+  'why.body': 'Los rayos cósmicos vienen del espacio; al suelo llega el muón. '
+    + 'Y está entrando por el techo ahora mismo.',
 
   'why.col.source': 'Fuente sellada',
   'why.col.cosmic': 'Rayos cósmicos',
@@ -121,7 +112,11 @@ window.CONTENT.ES = {
   'why.r2.b': 'Gratis',
   'why.r3.k': 'Seguridad',
   'why.r3.a': 'Registro de dosis',
-  'why.r3.b': 'La dosis de cada día',
+  /* Antes «La dosis de cada día»: una afirmación sobre la dosis DEL PÚBLICO,
+     que sin formación se lee como «exponemos a los chicos a la radiación en
+     la que ya viven». Esta habla de la actividad, y responde directamente a
+     why.r3.a — una fuente necesita registro porque agrega dosis. */
+  'why.r3.b': 'No agrega dosis',
   'why.r4.k': 'Dónde',
   'why.r4.a': 'En zona controlada',
   'why.r4.b': 'Techo, bus, montaña',
@@ -130,15 +125,29 @@ window.CONTENT.ES = {
   'why.r5.b': 'Cayendo las 24 horas',
 
   'why.count.label': 'muones por una palma',
-  'why.count.sub': 'uno o dos por segundo',
+  /* El contador NO es una medición: whycosmic.js:36,67 corre un Poisson con
+     semilla a RATE = 1.6/s. Está al lado de la foto de un detector real y con
+     ?static el material impreso muestra un número fijo, así que sin etiqueta
+     se lee como dato en vivo. .why-ticker está posicionado en absoluto: esta
+     línea extra agranda el degradado y no mueve nada más. */
+  'why.count.sub': 'uno o dos por segundo — simulación a la tasa medida',
   'why.alt.photo': 'Estudiantes en la vereda leyendo ellos mismos las cuentas',
   'why.closing': 'El único experimento de física de partículas que una escuela puede hacer de verdad.',
 
-  /* ══════════════ 4 · EL DETECTOR ══════════════ */
-  'det.kicker': 'LO QUE ARMAN LOS ESTUDIANTES',
+  /* ══════════════ 3 · EL DETECTOR ══════════════ */
+  /* el gancho más reutilizado del repositorio; el kicker viejo repetía tal
+     cual lo que ya dice det.title, así que lo paga entero */
+  'det.kicker': 'QUÍMICA TIENE VASOS DE PRECIPITADO. ¿Y LA FÍSICA DE PARTÍCULAS?',
   'det.title': 'Del tamaño de una mano, y <span class="hl-yellow">armado por el estudiante</span>',
-  'det.body': 'Adentro hay tres tareas: hacer luz, contar la luz, anotarla. '
-    + 'El estudiante pega el sensor al centellador, lo hace estanco a la luz y suelda la placa.',
+  /* Los tres verbos ahora quedan ASOCIADOS a las tres piezas nombradas. Antes
+     iban en frases distintas, y «centellador», «SiPM» y «placa» flotaban en
+     el riel del 3D sin engancharse a nada. Así el riel de 12ch se lee sin
+     tocarlo. La asociación ya la hace lecture/assets/js/i18n.js:874.
+     Se paga con «pega el sensor al centellador» → «pega»: los objetos de esos
+     verbos quedan dichos una cláusula antes, entre paréntesis. */
+  'det.body': 'Adentro hay tres tareas: <b>hacer luz</b> (centellador), '
+    + '<b>contar la luz</b> (SiPM), <b>anotarla</b> (la placa). '
+    + 'El estudiante pega, sella la luz y suelda.',
 
   /* Las etiquetas viven en .xv-cap (max-width: 12ch). Pasando de ahí se parten
      en dos líneas, y con «Centellador plástico» y «Contador OLED» partidos a la
@@ -166,19 +175,24 @@ window.CONTENT.ES = {
   'det.spec.3': '4 unidades en coincidencia',
   'det.spec.4': 'SD · Bluetooth · web',
   'det.spec.5': 'Menos de 1.000 USD',
-  'det.origin': 'Desarrollado a partir de la idea de CosmicWatch, y ya bastante lejos de ella.',
+  /* sin saber qué es CosmicWatch, esta frase hablaba de algo sin nombre */
+  'det.origin': 'Desarrollado a partir del detector didáctico CosmicWatch, y ya bastante lejos de él.',
 
-  /* ══════════════ 5 · YA ESTÁ EN CAMINO ══════════════ */
+  /* ══════════════ 4 · YA ESTÁ EN CAMINO ══════════════ */
   'reach.kicker': 'YA ESTÁ EN CAMINO',
   'reach.title': 'El detector <span class="hl-red">ya está viajando</span>',
   /* dos líneas como tope: lo que ocupa este encabezado se le resta al mapa */
-  'reach.body': 'Accel Kitchen coordina el <b>grupo Global Cosmic de IPPOG</b>. '
-    + 'Cada viaje deja un detector, un equipo formado y una facultad anfitriona.',
+  /* IPPOG salía cuatro veces en la presentación, una en negrita, y no se abría
+     nunca. Se abre una sola vez, acá. Se paga con «formado» y «anfitriona». */
+  'reach.body': 'Accel Kitchen coordina Global Cosmics de <b>IPPOG</b>, la red '
+    + 'de divulgación de la física. Cada viaje deja un detector y una facultad.',
 
   /* etiquetas de la tira compacta de números: una sola línea cada una */
   'reach.stat.countries': 'países',
   'reach.stat.detectors': 'prestados',
   'reach.stat.students': 'estudiantes',
+  /* el nombre formal no entra en la píldora; va en src.award, abajo */
+  'reach.stat.award': 'Distinción del Ministro',
 
   'reach.legend.network': 'IPPOG Global Cosmics',
   'reach.legend.partner': 'Socio de Accel Kitchen',
@@ -224,8 +238,10 @@ window.CONTENT.ES = {
   'src.countries': 'Países donde Accel Kitchen ha apoyado a estudiantes, 2026',
   'src.detectors': 'Más de 300 detectores prestados sin costo (Tanaka et al., PoS ICHEP2026)',
   'src.students': 'Más de 200 estudiantes de secundaria operando un detector hoy en Japón',
+  'src.award': 'Distinción por Ciencia y Tecnología (divulgación) del Ministro de '
+    + 'Educación, Cultura, Deportes, Ciencia y Tecnología de Japón, abril de 2025',
 
-  /* ══════════════ 6 · LA PROPUESTA ══════════════ */
+  /* ══════════════ 5 · LA PROPUESTA ══════════════ */
   'ex.kicker': 'LO QUE PROPONEMOS',
   'ex.title': 'Dos países, <span class="hl-blue">una misma medición</span>',
   /* tres líneas como tope: lo que ocupa este encabezado se le resta a los tres
@@ -234,27 +250,56 @@ window.CONTENT.ES = {
     + 'Ya lo vimos pasar.',
 
   'ex.ev.title': 'Ya ocurrió una vez',
-  'ex.ev.body': 'Mayo de 2024, la tormenta solar más fuerte en veinte años. '
-    + 'Estudiantes de <b>Japón y Chicago</b> registraron la <b>disminución de '
-    + 'Forbush</b> en sus propios detectores y la compararon en una videollamada.',
+  /* La frase más difícil de la presentación. «Disminución de Forbush» usa el
+     apellido de un físico como nombre del fenómeno, y no se decía ni el
+     mecanismo ni la dirección — que además es contraintuitiva: cuanto más
+     fuerte la tormenta, MENOS cuenta el detector. Primero la frase llana, el
+     nombre detrás. SIN PORCENTAJE.
+     Se paga cortando «y la compararon en una videollamada»: la miniatura de
+     al lado (ex.ev.cap.zoom) y la foto de la videollamada ya lo dicen. */
+  'ex.ev.body': 'Mayo de 2024, la tormenta solar más fuerte en veinte años. Un '
+    + 'Sol agitado empuja los rayos cósmicos lejos de la Tierra y la cuenta en '
+    + 'el suelo baja unos días: la <b>disminución de Forbush</b>. Estudiantes '
+    + 'de <b>Japón y Chicago</b> la registraron con sus detectores.',
   'ex.ev.cap.zoom': 'Comparando resultados a través del Pacífico',
-  'ex.ev.cap.forbush': 'Tasa de muones frente al flujo de protones solares de GOES, mayo de 2024',
+  /* En ../assets/img/forbush-goes.svg todos los rótulos de ejes son TRAZADOS
+     VECTORIALES CONVERTIDOS A CURVAS — no hay ni un <text>. Salen en inglés
+     diga lo que diga ?lang, y no se pueden editar ni regenerar (no hay
+     generador en tools/). Así que el sentido de la figura lo carga este pie:
+     qué es GOES, la dirección contraintuitiva (BAJA), y las dos curvas en
+     orden causal. La fecha se cae: ex.ev.body abre con «Mayo de 2024» y el
+     gráfico va justo debajo. SIN PORCENTAJE — ver la nota de cabecera. */
+  'ex.ev.cap.forbush': 'El satélite GOES ve los protones solares; la tasa de muones en tierra baja unos días.',
   'ex.ev.alt.zoom': 'Videollamada entre estudiantes secundarios japoneses y estadounidenses',
   'ex.ev.alt.forbush': 'La tasa de muones en tierra cayendo tras la fulguración solar, '
     + 'junto al flujo de protones de GOES',
 
   /* cada .b entra en DOS líneas como tope: en tres, la lista se monta sobre el
-     título que tiene encima */
+     título que tiene encima
+
+     SIN NOMBRES DE LUGAR, A PROPÓSITO. Los mismos tres pedidos se presentan en
+     Santo Domingo y en Neuquén, así que aquí no se nombra ningún país, ciudad,
+     institución anfitriona ni latitud: «aquí» y «la universidad» los lee cada
+     sala. #reach y footer.ack sí nombran a los anfitriones; esta lámina no,
+     para no tener que bifurcarla por destino. */
   'ex.ask.title': 'Tres próximos pasos concretos',
-  'ex.ask.1.h': 'Detectores en aulas dominicanas',
-  'ex.ask.1.b': 'Un primer grupo de escuelas, con la sección de educación en '
-    + 'física de la UASD y con ASTRODOM.',
+  'ex.ask.1.h': 'Detectores en las aulas',
+  'ex.ask.1.b': 'Un primer grupo de escuelas, con la universidad y con la '
+    + 'sociedad astronómica local.',
   'ex.ask.2.h': 'Una medición, dos latitudes',
-  'ex.ask.2.b': 'Tokio a 36°N, Santo Domingo a 18°N: mismo detector, mismo '
-    + 'protocolo, datos comparables.',
+  /* POR QUÉ dos latitudes dan algo distinto no estaba dicho en ninguna parte,
+     siendo el pedido científico central. La forma llana del corte geomagnético
+     viene de lecture/assets/js/i18n.js:120-121; cambiar el término por la
+     latitud sigue lo decidido en practice/review.html:658.
+     Afirma solo una dependencia, nunca una magnitud, y no nombra lugar,
+     institución ni valor de latitud — esta lámina sigue siendo neutral.
+     Se paga con «mismo detector»: la lámina 4 es entera el detector y
+     ex.ask.1, una línea más arriba, pone detectores en las aulas. */
+  'ex.ask.2.b': 'La Tierra es un imán: lo que entra depende de la latitud. '
+    + 'Tokio y aquí, igual protocolo.',
   'ex.ask.3.h': 'Estudiantes que se conocen',
-  'ex.ask.3.b': 'Japoneses enseñando aquí, dominicanos viajando a Japón, con '
-    + 'apoyo de la Embajada.',
+  'ex.ask.3.b': 'Japoneses enseñando aquí, estudiantes locales viajando a '
+    + 'Japón, con apoyo de la Embajada.',
 
   /* dos líneas: ocupa todo el ancho, o sea unos 180 signos */
   'ex.lang': 'Los estudiantes japoneses son tímidos y el español es un muro alto. '
@@ -269,6 +314,8 @@ window.CONTENT.ES = {
   'footer.ack': 'Accel Kitchen LLC · grupo Global Cosmic de IPPOG · '
     + 'Universidad Autónoma de Santo Domingo · ASTRODOM · '
     + 'Universidad Nacional del Comahue',
+  /* sin esta clave el pie mostraba una línea suelta en inglés */
+  'footer.link.ippog': 'Portal de Rayos Cósmicos de IPPOG',
   'footer.credit': 'Presentación sin conexión — flechas para avanzar, F para pantalla '
     + 'completa, las banderas para cambiar de idioma.',
 };

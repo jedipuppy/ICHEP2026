@@ -20,8 +20,8 @@
  *    sequence is run forward to STATIC_T seconds and the result printed, so the
  *    number on a handout is exactly the number the animation would have shown.
  *
- * Owns its IntersectionObserver and self-initialises, like exploded.js and
- * exotic.js, so the shared ../assets/js/main.js needs no edit.
+ * Owns its IntersectionObserver and self-initialises, like exploded.js,
+ * so the shared ../assets/js/main.js needs no edit.
  * ============================================================ */
 (function () {
   'use strict';

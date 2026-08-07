@@ -15,7 +15,7 @@
  *     pin, and this deck's map is built by its own reachmap.js.
  *
  * WHY A RELOAD, NOT A LIVE SWAP
- * Three of the six slides draw their text INTO generated SVG (the all-sky
+ * Three of the five slides draw their text INTO generated SVG (the all-sky
  * figure on #network, the projected part labels on #detector, the pin and stop
  * labels on #reach). Swapping the dictionary reaches anything looked up later,
  * but text already baked into a graphic stays in the old language until that

@@ -50,42 +50,7 @@ window.CONTENT.T = {
   'ui.lang.es': 'Español',
   'ui.openLink': 'Open the project site →',
 
-  /* ══════════════ 1 · ME — the exotic atoms ══════════════
-     Fifteen years before the outreach work, in one frame. Four atoms that do
-     not occur in nature: each one has to be BUILT before it can be measured,
-     and building the detector is what that turned into. */
-  'me.kicker': 'WHERE THIS COMES FROM',
-  /* TWO lines. The heading gets 56 % of the slide, which is about 22 characters
-     per line at --fs-h2; a third line takes ~86 px straight off the height of
-     the four photographs, and they are what carries this slide. */
-  'me.title': 'Atoms <span class="hl-yellow">built before they could be measured</span>',
-  'me.lead': 'Twenty years at accelerators, on four things nature does not hand you.',
-  /* Name, affiliation, dates and the four alt texts are taken verbatim from
-     proceedings/paper.tex:29-33 and argentina/assets/js/content-en.js:45-59
-     rather than re-worded here — they describe the same person and the same
-     four photographs, and two decks disagreeing about either would be a real
-     mistake in front of this audience. */
-  'me.author': 'Kazuo S. Tanaka',
-  'me.affil': 'Waseda University · Accel Kitchen LLC · IPPOG Global Cosmics',
-
-  'me.a1.name': 'Antihydrogen',
-  'me.a1.place': 'CERN · 2010–13',
-  'me.a1.alt': 'The antiproton beamline at CERN seen from above: a blue bending magnet, gold electrodes and foil-wrapped vacuum vessels',
-  'me.a2.name': 'Muonium',
-  'me.a2.place': 'J-PARC · 2012–16',
-  'me.a2.alt': 'A copper-shielded laboratory at J-PARC with the muonium vacuum vessel and an oscilloscope being read out',
-  'me.a3.name': 'Francium',
-  'me.a3.place': 'CYRIC, Tohoku · 2016–21',
-  'me.a3.alt': 'Kazuo Tanaka in a white lab coat beside the francium laser-cooling beamline, optics and vacuum chambers behind',
-  'me.a4.name': 'Neutron',
-  'me.a4.place': 'PSI · 2021–22',
-  'me.a4.alt': 'The n2EDM coil assembly inside the magnetically shielded room at PSI',
-
-  /* the one line that makes the other five slides follow from this one */
-  'me.bridge': 'Every one of them needed a detector built from scratch first. '
-    + '<b>That is the part that turned out to belong in schools.</b>',
-
-  /* ══════════════ 2 · NETWORK — why it has to be global ══════════════ */
+  /* ══════════════ 1 · NETWORK — why it has to be global ══════════════ */
   'net.kicker': 'ONE SKY, TWO HEMISPHERES',
   'net.title': 'No single site can see the <span class="hl-yellow">whole sky</span>',
   /* "cannot see all of it", not "sees only half": a site does reach past its own
@@ -109,22 +74,41 @@ window.CONTENT.T = {
   'net.legend.gamma': 'Gamma rays',
 
   /* the all-sky figure beside the map */
-  'net.sky.title': 'What gets seen',
+  'net.sky.title': 'The oval is the whole sky',
   'net.mode.north': 'North only',
   'net.mode.south': 'South only',
   'net.mode.both': 'Both',
   'net.sky.blind': 'never observed',
   'net.sky.full': 'the whole sky',
-  'net.sky.hint': 'click to step through',
+  /* The figure never said in words what it is. index.html:246's aria-label is
+     the clearest sentence about it anywhere in the project and only a screen
+     reader ever gets it. Also disambiguates the ±60°/0° that skymap.js:275
+     draws: those are DECLINATION, and they sit a few inches from the 39°N
+     terrestrial latitudes on the map beside them.
+     .net-hint is deliberately below --fs-floor (proposal.css:388-391), so it
+     takes this at one line and charges the map nothing. */
+  /* `degrees =` and `· click` were both cut after this wrapped to two lines at
+     1440×900 (measured). The mode buttons directly above are self-evidently
+     clickable; the JA hint keeps its click cue because it has the room. */
+  'net.sky.hint': 'sky latitude (declination) · shaded = seen · hatched = never',
 
   'net.closing': 'Japan is inside <b>every</b> one of these — north and south. '
     + 'A network is the instrument.',
 
-  /* ══════════════ 3 · WHY — cosmic rays as the teaching subject ══════════════ */
+  /* ══════════════ 2 · WHY — cosmic rays as the teaching subject ══════════════ */
   'why.kicker': 'THE TEACHING PROBLEM',
   'why.title': 'Radiation is hard to teach. <span class="hl-red">Cosmic rays are not.</span>',
-  'why.body': 'A school cannot keep a radioactive source. But radiation is '
-    + 'already falling through the roof, free, everywhere, all day.',
+  /* THE ONLY PLACE ON THE DECK WHERE "cosmic ray" AND "muon" ARE DEFINED.
+     Both are the subject of every slide and neither was defined anywhere,
+     in any language, until this line. Wording is lifted from
+     lecture/assets/js/i18n.js:66 (premise.cosmic) so the student course and
+     this deck say the same sentence.
+     Paid for by cutting `free, everywhere, all day` — the table directly
+     beneath restates every one of those words a row at a time (why.r2.b
+     `Free`, why.r4.b, why.r5.b `24 hours a day`). The lead was previewing
+     its own table. */
+  'why.body': 'Cosmic rays are particles from space; what reaches the ground '
+    + 'is a muon. And it is coming through the roof right now.',
 
   'why.col.source': 'A sealed source',
   'why.col.cosmic': 'Cosmic rays',
@@ -140,7 +124,11 @@ window.CONTENT.T = {
   'why.r2.b': 'Free',
   'why.r3.k': 'Safety',
   'why.r3.a': 'Custody and dose logs',
-  'why.r3.b': 'The dose you live in',
+  /* Was `The dose you live in` — a statement about the AUDIENCE's dose, which
+     a lay listener parses as "we put children in the radiation they are
+     already in". This states a fact about the activity instead, and answers
+     why.r3.a head-on: a source needs a dose log because it adds dose. */
+  'why.r3.b': 'Adds no dose at all',
   'why.r4.k': 'Where',
   'why.r4.a': 'A controlled area',
   'why.r4.b': 'A roof, a bus, a hill',
@@ -149,17 +137,35 @@ window.CONTENT.T = {
   'why.r5.b': 'Falling 24 hours a day',
 
   'why.count.label': 'muons through a palm',
-  'why.count.sub': 'about one or two every second',
+  /* The ticker is NOT a measurement: whycosmic.js:36,67 runs a seeded Poisson
+     at RATE = 1.6/s. It sits beside a photograph of a real detector and under
+     ?static the handout prints a settled number, so unlabelled it reads as
+     live data. .why-ticker is an absolutely-positioned scrim, so this extra
+     line grows the gradient and moves nothing else on the slide. */
+  'why.count.sub': 'about one or two every second — a simulation at the measured rate',
   'why.alt.photo': 'Students on the pavement reading out the counts themselves',
   'why.closing': 'The one particle-physics experiment a school can actually run.',
 
-  /* ══════════════ 4 · DETECTOR — the 3D exploded view ══════════════
+  /* ══════════════ 3 · DETECTOR — the 3D exploded view ══════════════
      Same keys as the shared ICHEP deck for the seven part labels and the four
      detection stages, so ../assets/js/exploded.js finds what it expects. */
-  'det.kicker': 'WHAT THE STUDENTS BUILD',
+  /* The most-reused hook in the repo (script.html:363, content-en.js:350-351
+     on the ICHEP deck, PLIJ2026/fill_entrysheet.py:123) and it was absent
+     here. It is the one line that tells a non-scientist WHY a palm-sized
+     detector matters, before they see it. The old kicker was pure repetition
+     of det.title (`assembled by the student`), so it pays for this in full. */
+  'det.kicker': 'CHEMISTRY HAS BEAKERS. WHAT DOES PARTICLE PHYSICS HAVE?',
   'det.title': 'Palm-sized, and <span class="hl-yellow">assembled by the student</span>',
-  'det.body': 'Three jobs inside: make light, count light, write it down. '
-    + 'Students glue the sensor to the scintillator, light-tight it, and solder the board.',
+  /* The three verbs are now MAPPED onto the three named parts. Before, the
+     verbs and the part names were in separate sentences, so `scintillator`,
+     `SiPM` and `board` floated on the 3D rail attached to nothing. This makes
+     the 12ch rail legible without touching it. The mapping is the one
+     lecture/assets/js/i18n.js:206 (det.note) already makes.
+     Paid for by `glue the sensor to the scintillator` → `glue`: the objects
+     of those verbs are now stated one clause earlier, in the parentheses. */
+  'det.body': 'Three jobs inside: <b>make light</b> (scintillator), '
+    + '<b>count light</b> (SiPM), <b>write it down</b> (board). '
+    + 'Students glue, light-tight and solder it themselves.',
 
   'det.g.scint': 'Plastic <span class="hl-blue">scintillator</span>',
   'det.g.sensor': 'Photosensor board',
@@ -188,19 +194,32 @@ window.CONTENT.T = {
   'det.spec.3': '4 units in coincidence',
   'det.spec.4': 'SD · Bluetooth · web app',
   'det.spec.5': 'Under 1,000 USD',
-  'det.origin': 'Developed from the CosmicWatch concept, then taken a long way from it.',
+  /* Without knowing what CosmicWatch is, this was a sentence about an unnamed
+     thing. `.det-origin` is the one item in .det-specs allowed to wrap. */
+  'det.origin': 'From the CosmicWatch teaching detector, and a long way past it.',
 
-  /* ══════════════ 5 · REACH — already delivered ══════════════ */
+  /* ══════════════ 4 · REACH — already delivered ══════════════ */
   'reach.kicker': 'ALREADY ON THE MOVE',
   'reach.title': 'The detector is <span class="hl-red">already travelling</span>',
   /* Two lines, hard limit. Everything in this header is charged against the
      map's own height, and the map is the slide. */
-  'reach.body': 'Accel Kitchen coordinates <b>IPPOG’s Global Cosmic group</b>. '
-    + 'Every trip leaves a detector, a trained team and a host faculty behind.',
+  /* IPPOG appears four times across the deck, once in bold, and was expanded
+     nowhere. Opened once, here. Paid for by `coordinates`→`runs`, `trained`
+     and `behind`. If this goes to a fourth line, drop `a team and` — the
+     trained-team claim is restated by gcg.uasd and reach.closing. */
+  'reach.body': 'Accel Kitchen runs Global Cosmics for <b>IPPOG</b>, particle '
+    + 'physics’ outreach network. Every trip leaves a detector, a team and a '
+    + 'faculty.',
 
   'reach.stat.countries': 'countries',
   'reach.stat.detectors': 'detectors lent',
   'reach.stat.students': 'students in Japan',
+  /* Formal name is "Commendation for Science and Technology (Public
+     Understanding), Minister of Education, Culture, Sports, Science and
+     Technology" — far too long for the pill, so it rides src.award below.
+     Wording matches proceedings/paper.tex:278 and ../assets/js/content-en.js:414;
+     two decks naming the same award differently would be a real mistake. */
+  'reach.stat.award': 'MEXT Minister’s Commendation',
 
   'reach.legend.network': 'IPPOG Global Cosmics',
   'reach.legend.partner': 'Accel Kitchen partner',
@@ -251,8 +270,10 @@ window.CONTENT.T = {
   'src.countries': 'Countries where Accel Kitchen has supported students, 2026',
   'src.detectors': '300+ detectors lent free of charge (Tanaka et al., PoS ICHEP2026)',
   'src.students': '200+ secondary-school students currently running a detector in Japan',
+  'src.award': 'Commendation for Science and Technology (Public Understanding), '
+    + 'Minister of Education, Culture, Sports, Science and Technology, April 2025',
 
-  /* ══════════════ 6 · EXCHANGE — the proposal ══════════════ */
+  /* ══════════════ 5 · EXCHANGE — the proposal ══════════════ */
   'ex.kicker': 'WHAT WE PROPOSE',
   'ex.title': 'Two countries, <span class="hl-blue">one measurement</span>',
   /* Three lines at most. Everything this header, and the blue band at the foot,
@@ -261,28 +282,62 @@ window.CONTENT.T = {
     + 'We have watched it happen.',
 
   'ex.ev.title': 'It already happened once',
-  'ex.ev.body': 'May 2024, the strongest solar storm in twenty years. '
-    + 'Students in <b>Japan and Chicago</b> caught the <b>Forbush decrease</b> '
-    + 'on their own detectors, and compared it on a call.',
+  /* The hardest sentence on the deck. `Forbush decrease` is a physicist's
+     surname used as a phenomenon name, and neither the mechanism nor the
+     direction was stated — and the direction is counter-intuitive: a BIGGER
+     storm makes the counter go DOWN. Plain clause first, name behind the dash.
+     Mechanism sentence is script.html:633, unchanged in substance. NO
+     PERCENTAGE.
+     Paid for by cutting `and compared it on a call` — the thumbnail beside it
+     (ex.ev.cap.zoom) and the photograph of the call itself already say it
+     twice. It still costs one line, taken off .ex-shots. */
+  'ex.ev.body': 'May 2024, the strongest solar storm in twenty years. A stormy '
+    + 'Sun pushes cosmic rays away from us, so the ground count drops for days '
+    + '— a <b>Forbush decrease</b>. Students in <b>Japan and Chicago</b> caught '
+    + 'it on their own detectors.',
   'ex.ev.cap.zoom': 'Comparing results across the Pacific',
-  'ex.ev.cap.forbush': 'Muon rate against the GOES solar-proton flux, May 2024',
+  /* ../assets/img/forbush-goes.svg has every axis label, tick and legend entry
+     as an OUTLINED VECTOR PATH — no <text> elements at all. It renders in
+     English whatever ?lang says and cannot be edited or regenerated (there is
+     no generator in tools/). So this caption carries the figure's meaning:
+     what GOES is, the counter-intuitive direction (DOWN), and the two curves
+     in causal order — the order script.html:648 tells the speaker to point at
+     them. The date is cut: ex.ev.body opens with `May 2024` and the plot sits
+     directly beneath it. NO PERCENTAGE — see the header note. */
+  'ex.ev.cap.forbush': 'The GOES weather satellite sees solar protons; the ground muon rate then drops for days.',
   'ex.ev.alt.zoom': 'A video call between Japanese and American high-school students',
   'ex.ev.alt.forbush': 'Ground muon count rate dipping after the solar flare, '
     + 'plotted with the GOES proton flux',
 
   /* Each `.b` is capped at TWO lines. Three asks, a heading and a hedge have to
      share one column beside the evidence; at three lines the list climbs over
-     the heading above it. */
+     the heading above it.
+
+     DELIBERATELY VENUE-NEUTRAL. The same three asks are made in Santo Domingo
+     and in Neuquén, so no country, city, host institution or latitude is named
+     here — "here" and "the university" are read by whichever room it is shown
+     in. Everything upstream of this slide (#reach, footer.ack) still names the
+     hosts; this one must not, or it has to be forked per stop. If you are
+     tempted to put "UASD and ASTRODOM" or "18°N" back in, add it to the spoken
+     script instead. */
   'ex.ask.title': 'Three concrete next steps',
-  'ex.ask.1.h': 'Detectors in Dominican classrooms',
-  'ex.ask.1.b': 'A first group of secondary schools, with the UASD '
-    + 'physics-education section and ASTRODOM.',
+  'ex.ask.1.h': 'Detectors in classrooms',
+  'ex.ask.1.b': 'A first group of secondary schools, with the university and '
+    + 'the local astronomy society.',
   'ex.ask.2.h': 'One measurement, two latitudes',
-  'ex.ask.2.b': 'Tokyo at 36°N, Santo Domingo at 18°N — same detector, same '
-    + 'protocol, comparable data.',
+  /* WHY two latitudes differ was stated nowhere on the deck, though this is
+     the central scientific ask. The lay form of geomagnetic cutoff comes from
+     lecture/assets/js/i18n.js:120-121 (cr.ch3); replacing the term with the
+     latitude statement follows practice/review.html:658.
+     It claims a dependence only, never a magnitude, and names no place,
+     institution or latitude value — this slide stays venue-neutral.
+     Paid for by `same detector,`: slide 4 is entirely the detector and
+     ex.ask.1 one line above puts detectors in the classrooms. */
+  'ex.ask.2.b': 'Earth is a magnet; what gets in depends on latitude. '
+    + 'Tokyo and here, same protocol.',
   'ex.ask.3.h': 'Students who actually meet',
-  'ex.ask.3.b': 'Japanese students teaching on site, Dominican students in Japan '
-    + '— with the Embassy’s help.',
+  'ex.ask.3.b': 'Japanese students teaching on site, students from here in '
+    + 'Japan — with the Embassy’s help.',
 
   /* the language-barrier argument, which is the real reason this works */
   /* Two lines. It runs the full width of the slide, so that is about 180

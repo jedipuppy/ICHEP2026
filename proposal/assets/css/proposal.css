@@ -16,15 +16,14 @@
    Section order matches the slides:
      0  Japanese
      1  language switch
-     2  #origin   — the exotic atoms (ported from argentina/assets/css/intro.css)
-     3  #network  — the world map and the all-sky oval
-     4  #why      — the comparison and the ticker
-     5  #detector — the one-column exploded view
-     6  #reach    — the combined map
-     7  #exchange — evidence, the ask, the language line
-     8  footer
-     9  narrow screens
-    10  reduced motion
+     2  #network  — the world map and the all-sky oval
+     3  #why      — the comparison and the ticker
+     4  #detector — the one-column exploded view
+     5  #reach    — the combined map
+     6  #exchange — evidence, the ask, the language line
+     7  footer
+     8  narrow screens
+     9  reduced motion
    ============================================================ */
 
 
@@ -118,184 +117,7 @@ body[data-slide="reach"] #langsw button.active,
 body[data-slide="exchange"] #langsw button.active { border-color: #b37f00; }
 
 
-/* ══════════════ 2 · #origin — the exotic atoms ══════════════
-   Ported from argentina/assets/css/intro.css:24-158. Four equal columns in plain
-   flex: there is no fixed background illustration to keep labels glued to (the
-   atoms are generated), so ordinary flow is simpler and cannot push text
-   off-frame.
-
-   Column order, top to bottom: generated atom art → name → place. The art
-   carries the atom's own symbol and the names of its constituents, which is why
-   there is no separate "made of" line — seeing p̄ and e⁺ snap together IS the
-   explanation. */
-.xrow {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  /* stretch, not center: each column then gets the row's real height, which is
-     what lets the photograph below shrink instead of overflowing. With `center`
-     the column is content-sized, the 6:5 photo is whatever the column WIDTH
-     makes it, and a heading one line longer in English pushes the whole row off
-     the bottom of the slide (measured: 334 px over at 1600×900). */
-  align-items: stretch;
-  gap: clamp(8px, 1.2vw, 26px);
-}
-.xstop {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(3px, .55vh, 10px);
-  cursor: pointer;
-  border-radius: var(--radius);
-  outline-offset: 4px;
-}
-
-/* The photograph carries the slide. These are the actual places — a CERN
-   beamline, a shielded area at J-PARC, the francium laser table, the n2EDM coil
-   at PSI — and they say "this happened" in a way a diagram cannot. 6:5 rather
-   than square: all four are landscape, and a square crop throws away the half of
-   each frame that shows the apparatus. */
-.xshot {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 6 / 5;
-  /* `0 1 auto` + min-height:0, NOT `none`: the aspect ratio sets the preferred
-     height and the flex shrink factor lets it give that up when the slide is
-     short. The img is object-fit:cover, so what gives way is crop, never the
-     proportions of the photograph. */
-  flex: 0 1 auto;
-  min-height: 0;
-}
-/* Absolutely positioned, so the photograph contributes NOTHING to .xshot's
-   content height. In flow, a shrunk .xshot still reported its 6:5 image as
-   content and spilled 23 px over the name beneath it. Out of flow, the box is
-   purely what the flex row gives it and the image simply fills that. */
-.xshot img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--op, 50% 50%);
-  border-radius: clamp(10px, 1vw, 18px);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
-  transition: transform .3s ease;
-}
-.xstop:hover .xshot img { transform: translateY(-3px) scale(1.012); }
-
-/* The atom rides the photo's top-left corner as a small medallion — present,
-   identifying, deliberately quiet. Opaque, not a wash: half the disc sits over
-   the photograph and half over the navy slide, and a translucent fill read as a
-   bite taken out of the corner rather than a badge pinned to it. */
-.xart {
-  position: absolute;
-  left: -4%;
-  top: -6.5%;
-  width: 37%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #131a2e;
-  border: 2px solid rgba(157, 188, 251, .45);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .55);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.xart svg { width: 94%; height: 94%; display: block; }
-
-.xname {
-  font-family: var(--head);
-  font-weight: 600;
-  font-size: var(--fs-h3);
-  line-height: 1.15;
-  text-align: center;
-}
-.xwhere {
-  font-size: var(--fs-floor);
-  color: var(--muted-dark);
-  text-align: center;
-  line-height: 1.25;
-}
-
-/* ---- the generated atom art (classes are set by exotic.js) ---- */
-.xa-orbit { fill: none; stroke: rgba(157, 188, 251, .34); stroke-width: 1.6; }
-.xa-part-label {
-  font-family: var(--head);
-  font-weight: 600;
-  fill: #fff;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-.xa-sym {
-  font-family: var(--head);
-  font-weight: 700;
-  fill: var(--yellow);
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-/* the H of antihydrogen wants its bar; drawn as a real line by exotic.js so it
-   does not depend on the font carrying U+0304 */
-.xa-symbar { stroke: var(--yellow); stroke-width: 2.4; stroke-linecap: round; }
-.xa-laser { stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; opacity: .85; }
-.xa-spin  { stroke: var(--yellow); stroke-width: 2.6; stroke-linecap: round; fill: none; }
-.xa-flash { fill: #fff; }
-
-/* ---- who is speaking ----
-   On the kicker's line, hard right. An embassy courtesy call opens with a name,
-   and the kicker line is the one place on this slide with a whole empty half. */
-.me-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(12px, 2vw, 40px);
-}
-.me-top .kicker { flex: 0 1 auto; min-width: 0; }
-.me-by {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.2vw, 20px);
-  text-align: right;
-}
-.me-by > div { display: flex; flex-direction: column; }
-.me-author {
-  margin: 0;
-  font-family: var(--head);
-  font-weight: 600;
-  font-size: var(--fs-h3);
-  line-height: 1.1;
-}
-.me-affil {
-  margin: 0;
-  font-size: var(--fs-floor);
-  color: var(--muted-dark);
-  line-height: 1.25;
-}
-
-/* ---- the bridge ----
-   The one line that makes the other five slides follow from this one, so it is
-   given a rule above it and the deck's yellow: it is a hinge, not a caption. */
-.me-bridge {
-  flex: none;
-  margin: 0;
-  padding-top: clamp(6px, 1.1vh, 16px);
-  border-top: 2px solid rgba(157, 188, 251, .28);
-  font-family: var(--head);
-  font-weight: 500;
-  font-size: clamp(1.3rem, 2.5vw, 2.4rem);
-  line-height: 1.3;
-  text-align: center;
-  color: #e2e9f9;
-}
-.me-bridge b { color: var(--yellow); font-weight: 600; }
-
-
-/* ══════════════ 3 · #network — one sky, two hemispheres ══════════════ */
+/* ══════════════ 2 · #network — one sky, two hemispheres ══════════════ */
 .net-stage { align-items: stretch; }
 .net-map {
   flex: 1 1 58%;
@@ -403,7 +225,7 @@ body[data-slide="exchange"] #langsw button.active { border-color: #b37f00; }
 .net-closing { flex: none; max-width: 46ch; }
 
 
-/* ══════════════ 4 · #why — the teaching problem ══════════════ */
+/* ══════════════ 3 · #why — the teaching problem ══════════════ */
 .why-stage { align-items: stretch; }
 
 .why-table {
@@ -528,7 +350,7 @@ body[data-slide="exchange"] #langsw button.active { border-color: #b37f00; }
 }
 
 
-/* ══════════════ 5 · #detector — the exploded view, one column ══════════════
+/* ══════════════ 4 · #detector — the exploded view, one column ══════════════
    style.css:1417 lays .xv-wrap out as two columns because the ICHEP deck puts
    the signal chain beside the model. This deck drops the chain, so the wrap has
    a single child and needs three things undone: the model re-centred, its
@@ -584,7 +406,7 @@ body[data-slide="exchange"] #langsw button.active { border-color: #b37f00; }
 }
 
 
-/* ══════════════ 6 · #reach — the combined map ══════════════
+/* ══════════════ 5 · #reach — the combined map ══════════════
    Everything except the map is charged against the map's own height, and at
    --fs-floor one line of furniture costs ~48 px. Hence: numbers and legend
    share a single row, and neither is allowed near the heading. */
@@ -596,7 +418,7 @@ body[data-slide="exchange"] #langsw button.active { border-color: #b37f00; }
    heading 56% and the lead 34% with no wrap, so in a language that runs long
    the two just squeeze each other into towers instead of taking a second line.
    Scoped to this deck's own slides — the shared stylesheet is not ours. */
-#origin .head-row, #network .head-row, #why .head-row,
+#network .head-row, #why .head-row,
 #detector .head-row, #reach .head-row, #exchange .head-row { flex-wrap: wrap; }
 
 .reach-foot {
@@ -635,7 +457,7 @@ body[data-slide="exchange"] #langsw button.active { border-color: #b37f00; }
 #reach .map-legend .lg-partner { border-color: rgba(20, 27, 46, .45); }
 
 
-/* ══════════════ 7 · #exchange — the proposal ══════════════ */
+/* ══════════════ 6 · #exchange — the proposal ══════════════ */
 .ex-stage { align-items: stretch; }
 
 /* Do NOT widen the lead here to buy the asks a line. The shared basis is 56 %
@@ -790,7 +612,7 @@ html[lang="ja"] .ex-asks li { line-height: 1.38; }
 }
 
 
-/* ══════════════ 8 · footer ══════════════
+/* ══════════════ 7 · footer ══════════════
    The shared .slide-footer is a 46vh closing band that snaps to its own end,
    which is right for a conference talk that trails off. This deck ends on an
    ask, so its last frame is a real slide: full height, snapping to its start,
@@ -817,16 +639,12 @@ html[lang="ja"] .ex-asks li { line-height: 1.38; }
 .footer-ack { line-height: 1.4; }
 
 
-/* ══════════════ 9 · narrow screens ══════════════
+/* ══════════════ 8 · narrow screens ══════════════
    Below 1100px style.css lets .slide grow past the viewport, so the three
    two-column stages stack instead of squeezing. #detector is left alone: the 3D
    fits any box, and exploded.js has its own breakpoint for folding the caption
    rails away. */
 @media (max-width: 1100px) {
-  .xrow { flex-wrap: wrap; }
-  .xstop { flex: 1 1 44%; }
-  .me-by { display: none; }               /* the name is in the footer too */
-
   .net-stage,
   .why-stage,
   .ex-stage { flex-direction: column; }
@@ -837,19 +655,18 @@ html[lang="ja"] .ex-asks li { line-height: 1.38; }
   .reach-stats { width: 100%; }
 }
 @media (max-width: 700px) {
-  .xstop { flex: 1 1 100%; }
   .why-head, .why-row { grid-template-columns: 1fr; gap: 2px; }
   .why-col-a, .why-col-b { display: none; }   /* the columns no longer line up */
   .ex-shots { flex-direction: column; }
 }
 
 
-/* ══════════════ 10 · reduced motion ══════════════
+/* ══════════════ 9 · reduced motion ══════════════
    Every module already checks prefers-reduced-motion in JS and draws its final
    frame instead of animating; these rules kill the CSS-side motion too, so
    ?static and the PDF export get a genuinely still page. */
 @media (prefers-reduced-motion: reduce) {
-  .xstop, .xshot img, #langsw button, .net-modes button,
+  #langsw button, .net-modes button,
   .net-dim, .net-band, .net-blind, .net-site,
   .why-head, .why-row { transition: none; }
   #why-n.bump { animation: none; }

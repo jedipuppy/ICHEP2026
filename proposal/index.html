@@ -24,14 +24,21 @@
   同じ話を3つの部屋でするので、3言語を1ファイルに持たせて右上の国旗で切り替える。
   既定は日本語（大使館が主目的）。`?lang=ja|en|es` でも指定できる。
 
-  SIX SLIDES, NOT FIVE
-    依頼は5枚だが、5枚目に挙がった内容（配布実績・Forbush・相互訪問・言語バリア・
-    具体提案）は1枚に載らない。#reach（配って回っている）と #exchange（交流と提案）
-    に割ってある。地図スライドは10〜15秒で流せるので5分には収まる。
+  FIVE SLIDES
+    依頼どおりの5枚。もとは #origin（自己紹介＝4つのエキゾチック原子）を頭に置いた
+    6枚だったが、2026-08-07 に外した。話者の経歴ではなく装置と実績から入る構成。
+    5枚目に挙がった内容（配布実績・Forbush・相互訪問・言語バリア・具体提案）は
+    1枚に載らないので、#reach（配って回っている）と #exchange（交流と提案）に
+    割ってある。地図スライドは10〜15秒で流せるので5分には収まる。
+
+    #origin と一緒に外したもの：assets/js/exotic.js（原子アニメ・argentina からの
+    複製）、proposal.css の #origin 節、3つの content ファイルの me.* キー18本。
+    復活させるなら argentina/index.html の #origin が原型。
+
+    ⚠ 氏名と所属（田中香津生 / 早稲田大学・加速キッチン・IPPOG）は #origin の
+      ヘッダにしか無かったので、いま画面のどこにも出ない。必要なら footer へ。
 
   WHAT IS BORROWED, AND FROM WHERE
-    · #origin  … argentina/index.html の #origin をこのデッキ向けに詰めたもの。
-                 原子アニメは assets/js/exotic.js（argentina からの複製）
     · #detector… index.html の #demo にある .xv-wrap を、信号処理レーン抜きで。
                  描くのは共有の ../assets/js/exploded.js（実機 CAD メッシュ）
     · #reach   … #global の国旗ピンと #tour の配送ルートを1枚に重ねたもの。
@@ -49,7 +56,7 @@
 
   URL SWITCHES
     ?static      アニメを止めて最終フレームで描く（配布・印刷・PDF用）
-    ?only=<id>   そのスライドだけ描く（origin / network / why / detector /
+    ?only=<id>   そのスライドだけ描く（network / why / detector /
                  reach / exchange / end）
     ?lang=ja|en|es  表示言語
 
@@ -116,93 +123,7 @@
 <nav id="langsw" aria-label="Language"></nav>
 
 
-<!-- ══════════════ 1 · ME — the exotic atoms ══════════════
-     Twenty years before the outreach work, in one frame. Four atoms that do not
-     occur in nature; each one has to be assembled before it can be measured, and
-     that is the through-line: not the atom, the DETECTOR.
-
-     Trimmed from the Neuquén version. The two bracketed physics questions
-     (CPT / why any matter is left) are dropped here on purpose — in five minutes
-     the slide has one job, and it is the bridge line at the foot: the detector
-     is what all of this turned into. The brackets are still in
-     argentina/index.html:183-186 if this ever gets a longer slot.
-
-     Plain flex, not the aspect-locked frame #reach uses: there is no fixed
-     background artwork to keep labels aligned to, so ordinary flow is simpler
-     and safer against overflow. -->
-<section class="slide fill theme-navy" id="origin" data-label="Where this comes from">
-  <div class="inner">
-    <header class="slide-head">
-      <!-- The byline rides the kicker line, NOT the heading row. Three items in
-           a .head-row (heading + lead + anything) is what tips it over: the
-           shared rule gives the heading flex-basis 56% and the lead 34%, so a
-           third item squeezes both until the text wraps into towers and the
-           fixed-height header pushes the photographs off the bottom. Measured
-           at 1600×900: 862 px of header in English. Up here there is a whole
-           empty line to the right of the kicker. -->
-      <div class="me-top">
-        <p class="kicker rv" data-t="me.kicker"></p>
-        <div class="me-by rv">
-          <svg class="hero-logo" role="img" aria-label="Accel Kitchen"><use href="#ak-logo"/></svg>
-          <div>
-            <p class="me-author" data-t="me.author"></p>
-            <p class="me-affil" data-t="me.affil"></p>
-          </div>
-        </div>
-      </div>
-      <div class="head-row">
-        <h2 class="rv" data-t="me.title"></h2>
-        <p class="lead rv" data-t="me.lead"></p>
-      </div>
-    </header>
-
-    <div class="xrow" id="xrow">
-      <!-- data-atom selects the recipe in exotic.js; data-sym is the label it
-           reveals once the parts have bound. Both are notation, not prose, so
-           they stay in the markup rather than in the copy file. -->
-      <figure class="xstop rv" data-atom="antihydrogen" data-sym="H" data-anti="1"
-              tabindex="0" role="button">
-        <span class="xshot"><img src="../assets/img/bio-cern-antihydrogen.jpg" data-t-alt="me.a1.alt" data-zoom alt="">
-          <span class="xart" aria-hidden="true"></span>
-        </span>
-        <b class="xname" data-t="me.a1.name"></b>
-        <span class="xwhere" data-t="me.a1.place"></span>
-      </figure>
-
-      <figure class="xstop rv" data-atom="muonium" data-sym="Mu"
-              tabindex="0" role="button">
-        <span class="xshot"><img src="../assets/img/bio-jparc-muonium.jpg" data-t-alt="me.a2.alt" data-zoom alt="">
-          <span class="xart" aria-hidden="true"></span>
-        </span>
-        <b class="xname" data-t="me.a2.name"></b>
-        <span class="xwhere" data-t="me.a2.place"></span>
-      </figure>
-
-      <figure class="xstop rv" data-atom="francium" data-sym="Fr"
-              tabindex="0" role="button">
-        <span class="xshot"><img src="../assets/img/bio-cyric-francium.jpg" data-t-alt="me.a3.alt" data-zoom alt="">
-          <span class="xart" aria-hidden="true"></span>
-        </span>
-        <b class="xname" data-t="me.a3.name"></b>
-        <span class="xwhere" data-t="me.a3.place"></span>
-      </figure>
-
-      <figure class="xstop rv" data-atom="neutron" data-sym="n"
-              tabindex="0" role="button">
-        <span class="xshot"><img src="../assets/img/bio-psi-neutron.jpg" data-t-alt="me.a4.alt" data-zoom alt="">
-          <span class="xart" aria-hidden="true"></span>
-        </span>
-        <b class="xname" data-t="me.a4.name"></b>
-        <span class="xwhere" data-t="me.a4.place"></span>
-      </figure>
-    </div>
-
-    <p class="me-bridge rv" data-t="me.bridge"></p>
-  </div>
-</section>
-
-
-<!-- ══════════════ 2 · NETWORK — one sky, two hemispheres ══════════════
+<!-- ══════════════ 1 · NETWORK — one sky, two hemispheres ══════════════
      The argument is geometric, so it is made with geometry: a world map with the
      four observatories, and beside it the sky each one can actually reach. Step
      through north-only → south-only → both and the third one is the only state
@@ -259,7 +180,7 @@
 </section>
 
 
-<!-- ══════════════ 3 · WHY — cosmic rays as the teaching subject ══════════════
+<!-- ══════════════ 2 · WHY — cosmic rays as the teaching subject ══════════════
      Five rows, one comparison. whycosmic.js lights them one at a time so the
      argument accumulates instead of arriving as a wall of table, and runs the
      count ticker over the photograph.
@@ -320,7 +241,7 @@
 </section>
 
 
-<!-- ══════════════ 4 · DETECTOR — the exploded 3D view ══════════════
+<!-- ══════════════ 3 · DETECTOR — the exploded 3D view ══════════════
      The real CAD model of the shipping unit, in WebGL, from
      ../assets/data/detector-mesh.js (built by tools/build_detector.py out of the
      STL). ../assets/js/exploded.js explodes it, names the seven groups, then
@@ -390,7 +311,7 @@
 </section>
 
 
-<!-- ══════════════ 5 · REACH — already on the move ══════════════
+<!-- ══════════════ 4 · REACH — already on the move ══════════════
      One map carrying both stories at once: the standing network (flag pins from
      GCG_PROJECTS) and the fact that these are hand-delivered (the 2025 and 2026
      routes from TOURS). Merging them is the point — the pins alone read as a
@@ -426,6 +347,12 @@
         <div class="stat" data-src="src.countries" tabindex="0"><span class="stat-n" data-count="19">0</span><span class="stat-l" data-t="reach.stat.countries"></span></div>
         <div class="stat" data-src="src.detectors" tabindex="0"><span class="stat-n" data-count="300" data-suffix="+">0</span><span class="stat-l" data-t="reach.stat.detectors"></span></div>
         <div class="stat" data-src="src.students" tabindex="0"><span class="stat-n" data-count="200" data-suffix="+">0</span><span class="stat-l" data-t="reach.stat.students"></span></div>
+        <!-- Japan's own ministry, on the slide that carries the track record —
+             the point for an embassy room. NO data-count: main.js:36 animates
+             any [data-count] from zero, and a year ticking 0→2025 reads as a
+             counter rather than a date. The formal award name is too long for
+             the pill, so it rides the [data-src] tooltip like the other three. -->
+        <div class="stat" data-src="src.award" tabindex="0"><span class="stat-n">2025</span><span class="stat-l" data-t="reach.stat.award"></span></div>
       </div>
       <p class="map-legend">
         <span class="lg lg-network"></span><span data-t="reach.legend.network"></span>
@@ -440,7 +367,7 @@
 </section>
 
 
-<!-- ══════════════ 6 · EXCHANGE — the proposal ══════════════
+<!-- ══════════════ 5 · EXCHANGE — the proposal ══════════════
      Left: it already happened once, with evidence. Right: the three things we
      are actually asking for. Underneath, the reason it works at all — a student
      with a measurement to run stops being too shy to speak.
@@ -542,7 +469,6 @@
 
 <!-- this deck's own figures. Each owns its IntersectionObserver and
      self-initialises, so the shared main.js needs no edit. -->
-<script src="assets/js/exotic.js"></script>
 <script src="assets/js/skymap.js"></script>
 <script src="assets/js/whycosmic.js"></script>
 <script src="assets/js/reachmap.js"></script>

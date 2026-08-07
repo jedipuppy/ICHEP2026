@@ -23,8 +23,8 @@
  * Neither data file is modified; the two things this deck says differently are
  * applied to local copies in prepare().
  *
- * Owns its IntersectionObserver and self-initialises, like exploded.js and
- * exotic.js, so the shared ../assets/js/main.js needs no edit.
+ * Owns its IntersectionObserver and self-initialises, like exploded.js,
+ * so the shared ../assets/js/main.js needs no edit.
  * ============================================================ */
 (function () {
   'use strict';

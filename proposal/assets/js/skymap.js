@@ -34,8 +34,8 @@
  * not prose. The places and each country's role come through data-t so they
  * translate — see net.o.* in assets/js/content-en.js.
  *
- * Owns its IntersectionObserver and self-initialises, like exploded.js and
- * exotic.js, so the shared ../assets/js/main.js needs no edit.
+ * Owns its IntersectionObserver and self-initialises, like exploded.js,
+ * so the shared ../assets/js/main.js needs no edit.
  * ============================================================ */
 (function () {
   'use strict';
