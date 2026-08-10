@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宇宙線で測る、天井コンクリートの厚み — Garden Central Towers</title>
+<style>
+/* ==========================================================================
+   宇宙線ミューオン測定レポート （日本語 / English / Español）
+   テーマ: 深夜の観測。配色は dataviz のダーク配色を deep blue-black 面で検証済み
+   ========================================================================== */
+:root{
+  color-scheme: dark;
+  --bg:#0b0f19; --bg-2:#0f1524; --panel:#131a2b; --panel-2:#172033;
+  --line:#24304a; --line-soft:#1b2437;
+  --ink:#f2f4f8; --ink-2:#b6c0d4; --ink-3:#7f8aa3;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --gold:#e0b64f;
+  --grid:#1c2438; --axis:#2b3550;
+  --maxw:1000px;
+  --f-serif:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"MS PMincho","Noto Serif JP",Georgia,serif;
+  --f-sans:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,Meiryo,"Noto Sans JP","Segoe UI",sans-serif;
+  --f-mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-sans);
+  font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+  letter-spacing:.01em; overflow-x:hidden}
+html:lang(en) body, html:lang(es) body{line-height:1.72}
+html:lang(en) h1, html:lang(es) h1{letter-spacing:-.01em}
+
+.grain{position:fixed; inset:0; pointer-events:none; z-index:9; opacity:.15; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+
+/* --- 言語切替 --- */
+.langsw{position:fixed; top:16px; right:16px; z-index:60; display:flex; gap:1px;
+  background:rgba(11,15,25,.82); border:1px solid var(--line); border-radius:4px;
+  overflow:hidden; backdrop-filter:blur(8px)}
+.langsw button{border:0; border-radius:0; background:transparent; color:var(--ink-3);
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.1em; padding:7px 11px;
+  cursor:pointer; transition:all .18s}
+.langsw button:hover{color:var(--ink); background:rgba(57,135,229,.14)}
+.langsw button.on{background:var(--s1); color:#fff}
+
+/* --- 表題部（表紙ではなく、文書のヘッダ） --- */
+.masthead{padding:64px 0 44px; border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono); font-size:11px; letter-spacing:.24em; color:var(--s1);
+  text-transform:uppercase; margin:0 0 18px; display:flex; align-items:center; gap:14px}
+.eyebrow::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+h1{font-family:var(--f-serif); font-weight:400; margin:0 0 18px;
+  font-size:clamp(1.7rem,3.9vw,2.7rem); line-height:1.32; letter-spacing:.02em}
+h1 .small{display:block; font-size:.5em; color:var(--ink-2); margin-top:.6em; letter-spacing:.04em}
+.lede{max-width:62ch; color:var(--ink-2); font-size:.98rem; margin:0 0 28px}
+.meta{font-family:var(--f-mono); font-size:11.5px; color:var(--ink-3);
+  display:flex; flex-wrap:wrap; gap:6px 22px; margin-bottom:28px}
+.meta b{color:var(--ink-2); font-weight:400}
+.kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-soft);
+  border:1px solid var(--line-soft); border-radius:3px; overflow:hidden}
+.kpi{background:var(--panel); padding:18px}
+.kpi .l{font-size:10.5px; letter-spacing:.13em; color:var(--ink-3); font-family:var(--f-mono)}
+.kpi .v{font-family:var(--f-mono); font-size:clamp(1.3rem,3.4vw,1.75rem); line-height:1.25; margin-top:7px}
+.kpi .v small{font-size:.46em; color:var(--ink-3); margin-left:.35em; letter-spacing:0}
+.kpi:nth-child(1) .v{color:var(--s1)} .kpi:nth-child(2) .v{color:var(--s2)} .kpi:nth-child(3) .v{color:var(--gold)}
+
+/* --- 写真・図版プレート --- */
+.plate{background:#fff; border:1px solid var(--line-soft); border-radius:4px; padding:10px 14px}
+.figpair{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.photo{display:block; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:4px;
+  border:1px solid var(--line-soft); background:var(--panel)}
+.pcap{font-size:.8rem; color:var(--ink-3); margin-top:8px; line-height:1.6}
+
+/* --- セクション --- */
+section{padding:88px 0; border-bottom:1px solid var(--line-soft); position:relative}
+section:nth-child(even){background:var(--bg-2)}
+.shead{display:flex; gap:20px; align-items:baseline; margin-bottom:30px}
+.snum{font-family:var(--f-serif); font-size:clamp(1.9rem,4.4vw,2.8rem); color:#3c4c6e;
+  line-height:1; flex:none; letter-spacing:.02em}
+h2{font-family:var(--f-serif); font-weight:400; font-size:clamp(1.45rem,3.4vw,2.15rem);
+  margin:0; line-height:1.4; letter-spacing:.03em}
+h2 .eb{display:block; font-family:var(--f-mono); font-size:11px; letter-spacing:.18em;
+  color:var(--s1); margin-bottom:11px; text-transform:uppercase}
+h3{font-family:var(--f-sans); font-weight:600; font-size:1rem; margin:38px 0 13px;
+  color:var(--ink); letter-spacing:.03em}
+h3::before{content:"▚"; color:var(--s1); margin-right:9px; font-size:.78em; opacity:.7}
+p{margin:0 0 18px; color:var(--ink-2); max-width:70ch}
+p strong{color:var(--ink); font-weight:600}
+.mono{font-family:var(--f-mono)} .num{font-family:var(--f-mono); color:var(--gold)}
+.fine{font-size:.86rem; color:var(--ink-3)}
+.reveal{opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1; transform:none}
+
+.card{background:var(--panel); border:1px solid var(--line-soft); border-radius:4px; padding:24px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+.callout{border-left:2px solid var(--gold); background:linear-gradient(90deg,rgba(224,182,79,.07),transparent 70%);
+  padding:18px 22px; margin:26px 0; border-radius:0 4px 4px 0}
+.callout p:last-child{margin-bottom:0}
+.callout .t{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.18em; color:var(--gold); margin-bottom:8px}
+.note{border-left:2px solid var(--s3); background:linear-gradient(90deg,rgba(25,158,112,.06),transparent 70%);
+  padding:16px 20px; margin:24px 0; border-radius:0 4px 4px 0; font-size:.93rem}
+.note .t{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.18em; color:var(--s3); margin-bottom:7px}
+.warn{border-left:2px solid var(--s4); background:linear-gradient(90deg,rgba(201,133,0,.07),transparent 70%);
+  padding:16px 20px; margin:24px 0; border-radius:0 4px 4px 0; font-size:.93rem}
+.warn .t{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.18em; color:var(--s4); margin-bottom:7px}
+
+figure{margin:30px 0}
+.chart-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--panel);
+  border:1px solid var(--line-soft); border-radius:4px}
+.chart-scroll svg{display:block; width:100%; min-width:540px; height:auto}
+figcaption{font-size:.85rem; color:var(--ink-3); margin-top:11px; line-height:1.7; max-width:74ch}
+figcaption b{color:var(--ink-2); font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:9px 20px; margin:14px 0 0; font-size:.86rem; color:var(--ink-2)}
+.legend i{display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:7px; vertical-align:middle}
+
+.ctrls{display:flex; flex-wrap:wrap; gap:13px 24px; align-items:center; padding:15px 17px;
+  background:var(--panel-2); border:1px solid var(--line-soft); border-radius:4px; margin-bottom:16px}
+.ctrl{display:flex; align-items:center; gap:11px; font-size:.84rem; color:var(--ink-2)}
+.ctrl label{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.12em; color:var(--ink-3); white-space:nowrap}
+input[type=range]{-webkit-appearance:none; appearance:none; width:160px; height:22px; background:transparent; cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px; background:var(--line); border-radius:2px}
+input[type=range]::-moz-range-track{height:2px; background:var(--line); border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:15px; height:15px; border-radius:50%;
+  background:var(--gold); margin-top:-6.5px; border:2px solid var(--bg); box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-thumb{width:13px; height:13px; border-radius:50%; background:var(--gold); border:2px solid var(--bg)}
+.val{font-family:var(--f-mono); color:var(--gold); min-width:6em; font-size:.92rem}
+button{font-family:var(--f-mono); font-size:11px; letter-spacing:.1em; background:var(--panel);
+  color:var(--ink-2); border:1px solid var(--line); padding:8px 14px; border-radius:3px;
+  cursor:pointer; transition:all .18s}
+button:hover{border-color:var(--s1); color:var(--ink)}
+button.on{background:var(--s1); border-color:var(--s1); color:#fff}
+.tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px}
+.pane{display:none} .pane.on{display:block; animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+table{width:100%; border-collapse:collapse; font-size:.87rem; margin:20px 0}
+th,td{padding:10px 12px; text-align:right; border-bottom:1px solid var(--line-soft)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--f-mono); font-size:10px; letter-spacing:.11em; color:var(--ink-3);
+  font-weight:400; border-bottom:1px solid var(--line); text-transform:uppercase}
+tbody td{font-family:var(--f-mono); color:var(--ink-2)}
+tbody tr:hover td{background:rgba(57,135,229,.05)}
+tbody tr.hl td{color:var(--gold); background:rgba(224,182,79,.06)}
+.tbl-scroll{overflow-x:auto} .tbl-scroll table{min-width:520px}
+
+.verdict{background:linear-gradient(135deg,var(--panel) 0%,rgba(57,135,229,.10) 100%);
+  border:1px solid var(--line); border-radius:5px; padding:32px 30px; margin:6px 0 0}
+.verdict .lbl{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.18em; color:var(--ink-3)}
+.verdict .big{font-family:var(--f-mono); font-size:clamp(2.2rem,7vw,3.5rem); color:var(--gold); line-height:1.1; margin:12px 0}
+.verdict .big small{font-size:.3em; color:var(--ink-3); letter-spacing:.06em}
+.verdict .rng{font-family:var(--f-mono); font-size:.85rem; color:var(--ink-3)}
+.sum{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0 0}
+.sum .b{background:var(--panel); border:1px solid var(--line-soft); border-radius:4px;
+  padding:22px; border-top:2px solid var(--s1)}
+.sum .b:nth-child(2){border-top-color:var(--s2)} .sum .b:nth-child(3){border-top-color:var(--gold)}
+.sum .b .n{font-family:var(--f-mono); font-size:10px; letter-spacing:.18em; color:var(--ink-3); margin-bottom:11px}
+.sum .b p{font-size:.92rem; margin:0}
+
+.tower-wrap{display:grid; grid-template-columns:minmax(240px,1fr) 280px; gap:24px; align-items:start}
+#tower{display:block; height:min(64vh,620px); width:auto; max-width:100%; margin:0 auto;
+  background:var(--panel); border:1px solid var(--line-soft); border-radius:4px}
+.tower-side .rd{background:var(--panel); border:1px solid var(--line-soft); border-radius:4px;
+  padding:16px 18px; margin-bottom:12px}
+.tower-side .rd .l{font-family:var(--f-mono); font-size:10px; letter-spacing:.14em; color:var(--ink-3)}
+.tower-side .rd .v{font-family:var(--f-mono); font-size:1.65rem; margin-top:5px}
+.tower-side .rd.a .v{color:var(--s1)} .tower-side .rd.b .v{color:var(--s2)}
+.tower-side .rd .s{font-size:.78rem; color:var(--ink-3); font-family:var(--f-mono); margin-top:3px}
+
+.tl-lane{display:grid; grid-template-columns:66px 1fr 68px; gap:11px; align-items:center; margin-bottom:11px}
+.tl-lane .nm{font-family:var(--f-mono); font-size:11px; letter-spacing:.08em; text-align:right}
+.tl-lane .ct{font-family:var(--f-mono); font-size:1rem; text-align:right}
+.tl-track{position:relative; height:48px; background:var(--panel-2); border:1px solid var(--line-soft);
+  border-radius:3px; overflow:hidden}
+.tl-track .pl{position:absolute; top:0; bottom:0; width:1px; background:var(--gold); opacity:.85}
+.tl-dot{position:absolute; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%;
+  opacity:0; transform:scale(.2)}
+.tl-dot.on{opacity:1; transform:scale(1); transition:opacity .3s, transform .3s}
+
+footer{padding:54px 0 72px; color:var(--ink-3); font-size:.83rem}
+footer .wrap{display:flex; flex-wrap:wrap; gap:16px 40px; justify-content:space-between}
+
+/* --- 生データのダウンロード（結果表の「測定ファイル」行と脚注） --- */
+a.dl{color:inherit; text-decoration:none; white-space:nowrap;
+  border-bottom:1px solid var(--line); transition:color .15s, border-color .15s}
+a.dl:hover, a.dl:focus-visible{color:var(--s1); border-bottom-color:var(--s1)}
+a.dl::after{content:"\2193"; margin-left:.4em; font-size:.9em; opacity:.65}
+.tt{position:fixed; z-index:70; pointer-events:none; opacity:0; transition:opacity .12s;
+  background:#060910; border:1px solid var(--line); border-radius:4px; padding:8px 11px;
+  font-family:var(--f-mono); font-size:11px; line-height:1.6; color:var(--ink);
+  box-shadow:0 10px 30px rgba(0,0,0,.6); white-space:nowrap}
+.tt.on{opacity:1}
+
+@media (max-width:860px){
+  .grid2,.sum,.kpis,.figpair{grid-template-columns:1fr}
+  .tower-wrap{grid-template-columns:1fr}
+  section{padding:68px 0} .shead{gap:13px} body{font-size:15.5px}
+  .langsw{top:auto; bottom:12px; right:12px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .ctrls{padding:13px; gap:11px 14px}
+  .ctrl{flex-wrap:wrap; gap:8px 10px; width:100%}
+  input[type=range]{width:min(160px,44vw)}
+  .val{min-width:4.5em; font-size:.9rem}
+  .tl-lane{grid-template-columns:38px 1fr 44px; gap:8px}
+  .tl-lane .nm{font-size:10px; letter-spacing:0} .tl-lane .ct{font-size:.9rem}
+  .verdict{padding:24px 18px} .card{padding:18px}
+  .langsw button{padding:6px 9px; font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  html{scroll-behavior:auto} .reveal{opacity:1; transform:none}
+}
+@media print{
+  :root{--bg:#fff;--bg-2:#fff;--panel:#fff;--panel-2:#fafafa;--ink:#111;--ink-2:#333;
+        --ink-3:#666;--line:#ccc;--line-soft:#ddd;--grid:#e5e5e5;--axis:#bbb;--gold:#8a6b00}
+  body{background:#fff;color:#111}
+  .grain,#rain,.scroll-cue,.ctrls,.tabs button,.langsw{display:none}
+  section{page-break-inside:avoid; border-bottom:1px solid #ddd; padding:26px 0}
+  .hero{min-height:auto} .pane{display:block !important}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div class="langsw" role="group">
+  <button data-lang="ja">日本語</button>
+  <button data-lang="en">ENGLISH</button>
+  <button data-lang="es">ESPAÑOL</button>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+    <h1><span data-i18n="hero.h1"></span><span class="small" data-i18n="hero.h1sub"></span></h1>
+    <p class="lede" data-i18n="hero.lede"></p>
+    <div class="meta" data-i18n="hero.meta"></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l" data-i18n="kpi.top"></div><div class="v" id="k-top">–</div></div>
+      <div class="kpi"><div class="l" data-i18n="kpi.g1"></div><div class="v" id="k-1f">–</div></div>
+      <div class="kpi"><div class="l" data-i18n="kpi.slab"></div><div class="v" id="k-slab">–</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 測定のしくみ -->
+<section id="s2">
+ <div class="wrap">
+  <div class="shead reveal"><div class="snum" data-i18n="s2.num"></div>
+    <h2><span class="eb" data-i18n="s2.eyebrow"></span><span data-i18n="s2.h2"></span></h2></div>
+  <div class="reveal"><p data-i18n="s2.p1"></p></div>
+  <figure class="reveal">
+    <div class="chart-scroll"><svg id="fig-shower" viewBox="0 0 720 330" role="img"></svg></div>
+    <figcaption data-fig data-i18n="fig1.cap"></figcaption>
+  </figure>
+  <h3 class="reveal" data-i18n="s2.h3"></h3>
+  <div class="reveal"><p data-i18n="s2.p2"></p></div>
+  <figure class="reveal">
+    <div class="plate" id="det-plate"></div>
+    <figcaption data-fig data-i18n="figdet.cap"></figcaption>
+  </figure>
+  <figure class="reveal">
+    <div class="figpair">
+      <div><img class="photo" id="ph-setup" alt=""><div class="pcap" data-i18n="ph.setup"></div></div>
+      <div><img class="photo" id="ph-1f" alt=""><div class="pcap" data-i18n="ph.1f"></div></div>
+    </div>
+    <figcaption data-fig data-i18n="figph.cap"></figcaption>
+  </figure>
+  <figure class="reveal">
+    <div class="ctrls">
+      <div class="ctrl"><button id="coin-toggle" class="on"></button></div>
+      <div class="ctrl"><label data-i18n="coin.a"></label><span class="val" id="coin-a">0</span></div>
+      <div class="ctrl"><label data-i18n="coin.b"></label><span class="val" id="coin-b" style="color:var(--s3)">0</span></div>
+    </div>
+    <div class="chart-scroll"><canvas id="coin" width="1440" height="430"
+      style="width:100%;min-width:540px;height:auto;display:block"></canvas></div>
+    <figcaption data-fig data-i18n="fig2.cap"></figcaption>
+  </figure>
+  <div class="reveal"><p class="fine" data-i18n="s2.p3"></p></div>
+ </div>
+</section>
+
+<!-- 02 測定結果 -->
+<section id="s3">
+ <div class="wrap">
+  <div class="shead reveal"><div class="snum" data-i18n="s3.num"></div>
+    <h2><span class="eb" data-i18n="s3.eyebrow"></span><span data-i18n="s3.h2"></span></h2></div>
+  <div class="reveal"><p data-i18n="s3.p1"></p></div>
+  <figure class="reveal">
+    <div class="chart-scroll"><svg id="fig-rate" viewBox="0 0 720 240" role="img"></svg></div>
+    <figcaption data-fig data-i18n="fig3.cap"></figcaption>
+  </figure>
+  <div class="tbl-scroll reveal"><table><thead id="th-rates"></thead><tbody id="tb-rates"></tbody></table></div>
+  <figure class="reveal">
+    <div class="ctrls">
+      <div class="ctrl"><button id="tl-play"></button><button id="tl-reset"></button></div>
+      <div class="ctrl"><label data-i18n="tl.speed"></label>
+        <button class="spd" data-s="10">×10</button>
+        <button class="spd on" data-s="30">×30</button>
+        <button class="spd" data-s="90">×90</button></div>
+      <div class="ctrl"><label data-i18n="tl.elapsed"></label><span class="val" id="tl-clock">0:00</span></div>
+    </div>
+    <div class="card" style="padding:18px">
+      <div class="tl-lane"><div class="nm" style="color:var(--s1)">28F</div>
+        <div class="tl-track" id="tl-top"><div class="pl" style="left:0"></div></div>
+        <div class="ct" id="tl-ct-top" style="color:var(--s1)">0</div></div>
+      <div class="tl-lane"><div class="nm" style="color:var(--s2)">1F</div>
+        <div class="tl-track" id="tl-1f"><div class="pl" style="left:0"></div></div>
+        <div class="ct" id="tl-ct-1f" style="color:var(--s2)">0</div></div>
+    </div>
+    <figcaption data-fig data-i18n="fig4.cap"></figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- 03 減衰と厚みの関係 -->
+<section id="s4">
+ <div class="wrap">
+  <div class="shead reveal"><div class="snum" data-i18n="s4.num"></div>
+    <h2><span class="eb" data-i18n="s4.eyebrow"></span><span data-i18n="s4.h2"></span></h2></div>
+  <div class="reveal"><p data-i18n="s4.p1"></p></div>
+  <div class="tbl-scroll reveal"><table><thead id="th-range"></thead><tbody id="tb-range"></tbody></table></div>
+  <div class="reveal"><p class="fine" data-i18n="s4.p2"></p></div>
+  <figure class="reveal">
+    <div class="ctrls">
+      <div class="ctrl"><label data-i18n="ctl.thick"></label>
+        <input type="range" id="sl-d" min="0" max="1000" step="1" value="383">
+        <span class="val" id="sl-d-v">–</span></div>
+      <div class="ctrl"><label data-i18n="ctl.trans"></label>
+        <span class="val" id="sl-t-v" style="color:var(--s3)">–</span></div>
+    </div>
+    <div class="chart-scroll"><svg id="fig-trans" viewBox="0 0 720 320" role="img"></svg></div>
+    <figcaption data-fig data-i18n="fig5.cap"></figcaption>
+  </figure>
+  <div class="note reveal"><div class="t" data-i18n="s4.note.t"></div><p data-i18n="s4.note.p"></p></div>
+ </div>
+</section>
+
+<!-- 04 厚みの推定 -->
+<section id="s5">
+ <div class="wrap">
+  <div class="shead reveal"><div class="snum" data-i18n="s5.num"></div>
+    <h2><span class="eb" data-i18n="s5.eyebrow"></span><span data-i18n="s5.h2"></span></h2></div>
+  <div class="reveal"><p data-i18n="s5.p1"></p></div>
+  <div class="reveal">
+    <div class="verdict">
+      <div class="lbl" data-i18n="s5.v1lbl"></div>
+      <div class="big" id="t-total">–</div>
+      <div class="rng" id="t-total-rng">–</div>
+      <div style="height:22px"></div>
+      <div class="lbl" data-i18n="s5.v2lbl"></div>
+      <div class="big" id="t-slab">–</div>
+      <div class="rng" id="t-slab-rng">–</div>
+    </div>
+  </div>
+  <figure class="reveal">
+    <div class="tower-wrap">
+      <canvas id="tower" width="580" height="820"></canvas>
+      <div class="tower-side">
+        <div class="rd a"><div class="l" data-i18n="tw.top"></div><div class="v" id="tw-top">0</div>
+          <div class="s" data-i18n="tw.passed"></div></div>
+        <div class="rd b"><div class="l" data-i18n="tw.g1"></div><div class="v" id="tw-1f">0</div>
+          <div class="s" data-i18n="tw.passed"></div></div>
+        <div class="rd"><div class="l" data-i18n="tw.ratio"></div>
+          <div class="v" style="color:var(--gold)" id="tw-ratio">–</div>
+          <div class="s" id="tw-ratio-s">–</div></div>
+        <div class="ctrls" style="margin:0">
+          <div class="ctrl"><button id="tw-toggle" class="on"></button><button id="tw-reset"></button></div>
+        </div>
+      </div>
+    </div>
+    <figcaption data-fig data-i18n="fig6.cap"></figcaption>
+  </figure>
+  <div class="reveal"><p data-i18n="s5.p2"></p></div>
+  <figure class="reveal">
+    <div class="ctrls">
+      <div class="ctrl"><label data-i18n="ctl.floors"></label>
+        <input type="range" id="sl-fl" min="2" max="40" step="1" value="28">
+        <span class="val" id="sl-fl-v">–</span></div>
+      <div class="ctrl"><label data-i18n="ctl.perslab"></label>
+        <span class="val" id="sl-fl-t" style="color:var(--gold)">–</span></div>
+    </div>
+    <div class="chart-scroll"><svg id="fig-slab" viewBox="0 0 720 250" role="img"></svg></div>
+    <figcaption data-fig data-i18n="fig7.cap"></figcaption>
+  </figure>
+  <div class="callout reveal"><div class="t" data-i18n="s5.call.t"></div><p data-i18n="s5.call.p"></p></div>
+ </div>
+</section>
+
+<!-- 05 データの他の側面 -->
+<section id="s6">
+ <div class="wrap">
+  <div class="shead reveal"><div class="snum" data-i18n="s6.num"></div>
+    <h2><span class="eb" data-i18n="s6.eyebrow"></span><span data-i18n="s6.h2"></span></h2></div>
+  <div class="reveal"><p data-i18n="s6.p1"></p></div>
+  <div class="tabs reveal">
+    <button class="tab on" data-p="p1" data-i18n="tab.1"></button>
+    <button class="tab" data-p="p2" data-i18n="tab.2"></button>
+    <button class="tab" data-p="p3" data-i18n="tab.3"></button>
+    <button class="tab" data-p="p4" data-i18n="tab.4"></button>
+    <button class="tab" data-p="p5" data-i18n="tab.5"></button>
+  </div>
+  <div class="pane on" id="p1">
+    <div class="ctrls"><div class="ctrl"><label data-i18n="ctl.bins"></label>
+      <input type="range" id="sl-bin" min="8" max="40" step="1" value="18">
+      <span class="val" id="sl-bin-v">18</span></div></div>
+    <div class="chart-scroll"><svg id="fig-adc" viewBox="0 0 720 310"></svg></div>
+    <figcaption data-fig data-i18n="fig8.cap"></figcaption>
+  </div>
+  <div class="pane" id="p2">
+    <div class="chart-scroll"><svg id="fig-gap" viewBox="0 0 720 310"></svg></div>
+    <figcaption data-fig data-i18n="fig9.cap"></figcaption>
+  </div>
+  <div class="pane" id="p3">
+    <div class="chart-scroll"><svg id="fig-cum" viewBox="0 0 720 310"></svg></div>
+    <figcaption data-fig data-i18n="fig10.cap"></figcaption>
+  </div>
+  <div class="pane" id="p4">
+    <div class="chart-scroll"><svg id="fig-win" viewBox="0 0 720 310"></svg></div>
+    <figcaption data-fig data-i18n="fig11.cap"></figcaption>
+  </div>
+  <div class="pane" id="p5">
+    <div class="chart-scroll"><svg id="fig-temp" viewBox="0 0 720 310"></svg></div>
+    <figcaption data-fig data-i18n="fig12.cap"></figcaption>
+  </div>
+ </div>
+</section>
+
+
+</main>
+
+<footer><div class="wrap">
+  <div id="foot-a"></div>
+  <div class="mono" style="font-size:11px;line-height:1.9" id="foot-b"></div>
+</div></footer>
+
+<div class="tt" id="tt"></div>
+
+<script>
+"use strict";
+const DATA = __DATA_JSON__;
+const ASSETS = __ASSETS_JSON__;
+
+/* ==========================================================================
+   翻訳辞書 — 日本語 / English / Español
+   ========================================================================== */
+const I18N = {
+ja:{
+"meta.title":"宇宙線で測る、天井コンクリートの厚み — Garden Central Towers",
+"hero.eyebrow":"Cosmic-Ray Muon Radiography",
+"hero.h1":"宇宙線で測る、天井コンクリートの厚み",
+"hero.h1sub":"建物に手を加えずに行う、構造の推定",
+"hero.lede":"宇宙から降りそそぐミューオンは、コンクリートを通過する際に一部が失われます。最上階と1階で到来数を比べることで、その間にあるコンクリートの量を推定できます。",
+"hero.meta":"建物 : <b>Garden Central Towers</b><span>所在 : <b>アルゼンチン・ネウケン</b></span><span>規模 : <b>28階建て</b></span><span>測定 : <b>2026年8月8日 未明</b></span>",
+"kpi.top":"最上階 28F","kpi.g1":"1階","kpi.slab":"推定 床スラブ厚",
+"u.permin":"回/分","u.cm":"cm","u.m":"m","u.slab":"cm/層",
+
+"figlabel":"図",
+"s5.v1lbl":"28F と 1F の間にあるコンクリートの総厚（換算値）",
+"s5.v2lbl":"間にある床スラブ 27 層で割ると、1層あたり",
+"figdet.cap":"今回使用した検出器の構成。プラスチックシンチレータをミューオンが通過するとわずかに発光し、直下の SiPM がこれを電気信号に変換します。側面のポートで2台を接続し、同時計数を行います。（図：ICHEP2026 発表資料より）",
+"figph.cap":"測定のようす。検出器を床に直接置き、ノートPCで記録しました。特別な設備や電源工事は必要ありません。",
+"ph.setup":"検出器の設置作業",
+"ph.1f":"1階での測定（現地時間 16:06）",
+"det.labels":["SiPM","同時計数","ポート（×4）","ESP32 + microSD","（裏面）","プラスチック","シンチレータ","光センサ","基板","OLED カウンタ"],
+"s2.num":"一","s2.eyebrow":"Cosmic rays and the detector","s2.h2":"測定のしくみ",
+"s2.p1":"宇宙から飛来した粒子は、上空10〜20kmの大気中の原子核と衝突して多数の粒子に分かれます。このうち地上まで届く主成分が<strong>ミューオン（μ粒子）</strong>です。電子の仲間ですが約200倍重く、物質を通り抜ける性質が強いため、コンクリートを数メートル通過します。この性質を利用した手法は<strong>ミューオンラジオグラフィ</strong>と呼ばれ、考古学・火山学・原子力施設の調査などで用いられています。",
+"fig1.cap":"一次宇宙線が大気でシャワーを起こし、ミューオンが地表に届くまでの模式図。地上でのミューオンの強度はおよそ手のひら大（100 cm²）あたり毎分100個程度です。人体も通過しますが、健康への影響はありません。",
+"s2.h3":"検出のしくみ",
+"s2.p2":"測定器は<strong>プラスチックシンチレータ</strong>（5×5×1 cm）と光センサ（SiPM）で構成されます。ミューオンが通過するとわずかな発光が生じ、これを電気信号として数えます。ただし板が1枚だけでは、自然放射線やセンサのノイズも同時に数えてしまいます。そこで<strong>2枚重ね、両方が同時に光ったときだけ数える</strong>方式（同時計数）を用います。測定器の <span class=\"mono\">Slave</span> 設定がこれにあたります。",
+"coin.a":"1枚のみ","coin.b":"2枚同時","coin.stop":"■ 停止","coin.play":"▶ 再生",
+"fig2.cap":"同時計数の模式アニメーション。<span style=\"color:var(--s3)\">緑</span>は2枚を貫いた粒子、<span style=\"color:var(--s2)\">橙</span>は片方のみで生じたノイズ（棄却されます）。実際の測定では、単独計数の毎秒 <b id=\"f-master\">–</b> 回に対し、同時計数は毎秒 <b id=\"f-slave\">–</b> 回でした（約 <b id=\"f-supp\">–</b> 分の1）。",
+"s2.p3":"※ 測定器は信号処理中に次の信号を受け付けられません（デッドタイム）。今回は全体の <span class=\"num\" id=\"f-dead\">–</span> がこれにあたるため、実際に測定できていた時間（生存時間）で割って頻度を算出しています。",
+
+"s3.num":"二","s3.eyebrow":"Measured arrival rates","s3.h2":"測定結果",
+"s3.p1":"同じ測定器を最上階（28F）と1階に順に設置し、それぞれ約10〜12分測定しました。移動をはさんで16分差の連続測定であるため、機器差や環境条件の違いによる影響は小さいと考えられます。",
+"fig3.cap":"宇宙線の到来頻度（1分あたり）。誤差棒は統計誤差（±1σ）です。1階の頻度は最上階の <b id=\"f-ratio\">–</b> でした。両者の差の統計的有意度は <b id=\"f-sigma\">–</b> です。",
+"tl.play":"▶ 再生","tl.pause":"❚❚ 一時停止","tl.reset":"↺ 最初から","tl.speed":"速さ","tl.elapsed":"経過",
+"fig4.cap":"記録された到来時刻どおりに点が灯ります（横軸＝生存時間、右端は積算個数）。平均の到来間隔は 28F が約 <b id=\"f-gap-top\">–</b> 秒、1F が約 <b id=\"f-gap-1f\">–</b> 秒です。",
+
+"s4.num":"三","s4.eyebrow":"From attenuation to thickness","s4.h2":"なぜ下の階では減るのか",
+"s4.p1":"ミューオンは物質中を進むとき、周囲の原子を電離しながらエネルギーを失います。コンクリートでは<strong>1cmあたり約4.6 MeV</strong>です。飛来するミューオンのエネルギーには幅があり、高エネルギーのものは建物を貫通しますが、<strong>エネルギーの低いものは途中で停止します</strong>。このため下の階ほど到来数が減ります。",
+"s4.p2":"※ Bethe-Bloch の式（荷電粒子の電離損失を表す式）をコンクリート（密度 2.3 g/cm³）に適用して計算した飛程です。",
+"ctl.thick":"コンクリート厚","ctl.trans":"通過する割合",
+"fig5.cap":"最上階の検出器に届く数を100%としたとき、その下にコンクリートを加えた場合の残存割合。1mを超えるあたりから減衰が顕著になります。横軸下段は今回の建物での階数の目安、橙の破線が実測値です。",
+"s4.note.t":"斜めから来るミューオンの扱い",
+"s4.note.p":"ミューオンは斜めからも飛来します（強度はおよそ cos²θ に比例）。斜め入射では通過するコンクリートが <span class=\"mono\">1/cosθ</span> 倍になるため、計算ではこの角度分布を積分しています。なお検出器の見込み角の仮定を変えても、推定される厚みの変化は0.5%程度にとどまります。",
+
+"s5.num":"四","s5.eyebrow":"The estimate","s5.h2":"厚みを逆算する",
+"s5.p1":"1階に届く割合が <span class=\"num\" id=\"f-ratio3\">–</span> であることから、図5の曲線を逆にたどると、それだけ減衰させるのに必要なコンクリートの厚みが求まります。",
+"tw.top":"28F 検出器","tw.g1":"1F 検出器","tw.ratio":"シミュレーションの比","tw.passed":"通過したミューオン",
+"tw.play":"▶ 再生","tw.stop":"■ 停止","tw.reset":"↺ リセット",
+"fig6.cap":"28階建ての断面を降りるミューオンのシミュレーション。各粒子が停止する深さは本レポートと同じ物理モデルから抽出しており、途中で停止した粒子は <span style=\"color:var(--s4)\">黄色</span>の点で消えます。右の比が実測値 <b id=\"f-ratio4\">–</b> に近づけば、モデルと測定が整合していることを示します。",
+"s5.p2":"求まるのは2点間のコンクリートの<strong>合計</strong>です。28階建てのため28Fと1Fの間には床スラブが <strong>27層</strong>あり、これで割ると1層あたりの厚みになります。",
+"ctl.floors":"階数","ctl.perslab":"1層あたり",
+"fig7.cap":"階数を変えた場合の1層あたりの厚み。帯は統計誤差の95%信頼区間、灰色の帯は一般的な鉄筋コンクリート床スラブの厚み（12〜25 cm）の目安です。",
+"s5.call.t":"数値の解釈について",
+"s5.call.p":"ここで得られた値は、<strong>コンクリートに換算した質量の総量</strong>です。実際には床スラブに加えて、梁・壁・仕上げ材・設備・什器なども上部に存在します。したがって<strong>床スラブ単体の厚みは、この値よりいくらか薄い可能性があります</strong>。",
+
+"s6.num":"五","s6.eyebrow":"Other views of the data","s6.h2":"データの他の側面",
+"s6.p1":"データには到来時刻のほか、信号の大きさ（ADC値）と温度も記録されています。これらから測定の健全性を確認できます。",
+"tab.1":"ADCスペクトル","tab.2":"到来間隔","tab.3":"積算イベント数","tab.4":"レートの安定性","tab.5":"温度",
+"ctl.bins":"ビン数",
+"fig8.cap":"信号の大きさ（ADC値）の分布。荷電粒子がシンチレータに落とすエネルギーは右に裾を引く分布（ランダウ分布）になることが知られており、観測された形はこれと整合します。両者の形がほぼ同じなのは、通過する粒子が落とすエネルギーがそのエネルギーにあまり依存しないためです（ADC中央値：28F <b id=\"f-adc-top\">–</b>、1F <b id=\"f-adc-1f\">–</b>）。",
+"fig9.cap":"次の到来までの待ち時間の分布。実線は指数分布の理論曲線です。到来がランダム（ポアソン過程）であれば待ち時間はこの形になります。コルモゴロフ–スミルノフ検定の p 値は 28F が <b id=\"f-ks-top\">–</b>、1F が <b id=\"f-ks-1f\">–</b> で、理論と矛盾しません。",
+"fig10.cap":"時間に対する積算イベント数。直線に乗っていればレートが一定であることを示し、2本の傾きの差が減衰に対応します。",
+"fig11.cap":"120秒ごとのレートの推移。28F は一定レートの検定に適合しています（χ²/自由度 = <b id=\"f-chi-top\">–</b>）。1F は最初の2分がやや多く（χ²/自由度 = <b id=\"f-chi-1f\">–</b>）、統計的なゆらぎか設置直後の不安定さの可能性があります。この2分間を除いて計算した場合、1層あたりの推定値は <b id=\"f-syst-slab\">–</b> となります。",
+"fig12.cap":"測定中の基板温度。SiPM は温度により増幅率がわずかに変化するため記録しています。変動幅は <b id=\"f-temprange\">–</b> で、結論に影響する大きさではありません。1F で温度が下がっているのは、運搬した測定器が室温になじむ過程です。",
+
+"foot.a":"<div class=\"mono\" style=\"letter-spacing:.14em;font-size:10.5px\">MEASUREMENT REPORT</div><div style=\"margin-top:7px\">Garden Central Towers ／ アルゼンチン・ネウケン ／ 28階建て</div><div style=\"margin-top:3px\">測定日：2026年8月8日 未明（現地時間）</div>",
+"foot.b":"検出器：Accel Kitchen 宇宙線検出器（CosmicWatch 派生機／ESP32-S3）<br>解析：Bethe-Bloch 電離損失＋Reyna (2006) 海面ミューオンスペクトル＋天頂角積分<br>データ：",
+
+"ax.rate.y":"到来頻度 [回/分]","ax.trans.x":"最上階の下に置いたコンクリートの厚み [cm]",
+"ax.trans.y":"最上階を100%としたときの割合","ax.slab.x":"建物の階数","ax.slab.y":"1層あたりの厚み [cm]",
+"ax.adc.x":"ADC 値（信号の大きさ）","ax.adc.y":"全体に占める割合",
+"ax.gap.x":"次の到来までの待ち時間 [秒]","ax.gap.y":"全体に占める割合",
+"ax.cum.x":"生存時間","ax.cum.y":"積算イベント数",
+"ax.win.x":"測定開始からの経過（120秒ごと）","ax.win.y":"レート [回/分]",
+"ax.temp.x":"測定開始からの経過","ax.temp.y":"基板温度",
+"lg.top":"最上階 28F","lg.g1":"1階","lg.avg":"破線＝各階の平均レート","lg.const":"破線＝一定レートの直線",
+"lg.mean":"平均","lg.n":"個",
+"sh.primary":"一次宇宙線（陽子・原子核）","sh.atmo":"大気（高度 10〜20 km）","sh.shower":"大気シャワー",
+"sh.muon":"ミューオン（μ粒子）","sh.muon2":"地上まで到達し、建物も通過する","sh.bldg":"建物",
+"co.top":"シンチレータ 上","co.bot":"シンチレータ 下",
+"tw.slabs":"床スラブ","tw.layers":"層","tw.roof":"屋根",
+"tt.ev":"個","tt.sec":"秒","tt.min":"回/分","tt.measured":"実測",
+"th.rates":["項目","最上階 28F","1階"],
+"tr.rates":["測定ファイル","同時計数イベント数","生存時間","デッドタイム比率","到来頻度","平均の待ち時間","ADC 中央値","基板温度"],
+"th.range":["ミューオンのエネルギー","停止までの質量厚","コンクリート換算"],
+},
+
+en:{
+"meta.title":"Measuring ceiling concrete with cosmic rays — Garden Central Towers",
+"hero.eyebrow":"Cosmic-Ray Muon Radiography",
+"hero.h1":"Measuring ceiling concrete with cosmic rays",
+"hero.h1sub":"A non-destructive estimate of a building's structure",
+"hero.lede":"Muons raining down from space are partly absorbed as they pass through concrete. By comparing how many arrive on the top floor and on the ground floor, we can estimate how much concrete lies between them.",
+"hero.meta":"Building : <b>Garden Central Towers</b><span>Location : <b>Neuquén, Argentina</b></span><span>Size : <b>28 storeys</b></span><span>Measured : <b>8 Aug 2026, early morning</b></span>",
+"kpi.top":"Top floor (28F)","kpi.g1":"Ground floor","kpi.slab":"Estimated slab thickness",
+"u.permin":"/min","u.cm":"cm","u.m":"m","u.slab":"cm/slab",
+
+"figlabel":"Fig.",
+"s5.v1lbl":"Total concrete between 28F and 1F (equivalent thickness)",
+"s5.v2lbl":"Divided by the 27 floor slabs in between, per slab",
+"figdet.cap":"The detector used for this measurement. A muon crossing the plastic scintillator produces a faint flash, which the SiPM just beneath converts into an electrical pulse. The ports on the side connect two units together for coincidence counting. (Drawing from the ICHEP2026 presentation material.)",
+"figph.cap":"The measurement in progress. The detector was placed directly on the floor and logged to a laptop. No special installation or wiring is required.",
+"ph.setup":"Setting up the detector",
+"ph.1f":"Measuring on the ground floor (16:06 local time)",
+"det.labels":["SiPM","Coincidence","ports (×4)","ESP32 + microSD","(underside)","Plastic","scintillator","Photosensor","board","OLED counter"],
+"s2.num":"01","s2.eyebrow":"Cosmic rays and the detector","s2.h2":"How the measurement works",
+"s2.p1":"Particles arriving from space collide with atomic nuclei in the atmosphere 10–20 km up and break into many secondary particles. The main component reaching ground level is the <strong>muon</strong>. It is a relative of the electron but about 200 times heavier, and it penetrates matter well enough to pass through several metres of concrete. The technique built on this property is called <strong>muon radiography</strong>, and it is used in archaeology, volcanology and the inspection of nuclear facilities.",
+"fig1.cap":"A primary cosmic ray produces an air shower, and muons reach the ground. At sea level roughly 100 muons per minute pass through an area the size of a palm (100 cm²). They pass through the human body as well, with no effect on health.",
+"s2.h3":"How they are detected",
+"s2.p2":"The detector consists of a <strong>plastic scintillator</strong> (5×5×1 cm) and a light sensor (SiPM). A passing muon produces a faint flash, which is converted to an electrical pulse and counted. With a single plate, however, natural background radiation and sensor noise are counted too. So <strong>two plates are stacked and only simultaneous flashes are counted</strong> — this is coincidence counting, and it corresponds to the detector's <span class=\"mono\">Slave</span> setting.",
+"coin.a":"Single plate","coin.b":"Coincidence","coin.stop":"■ Pause","coin.play":"▶ Play",
+"fig2.cap":"A schematic animation of coincidence counting. <span style=\"color:var(--s3)\">Green</span> marks a particle crossing both plates; <span style=\"color:var(--s2)\">orange</span> marks noise in only one plate, which is rejected. In the actual measurement, single counting gave <b id=\"f-master\">–</b> counts per second while coincidence counting gave <b id=\"f-slave\">–</b> — about a factor of <b id=\"f-supp\">–</b> lower.",
+"s2.p3":"Note: while processing a pulse the detector cannot accept the next one (dead time). Here <span class=\"num\" id=\"f-dead\">–</span> of the total was dead time, so rates are computed by dividing by the time actually spent measuring (the live time).",
+
+"s3.num":"02","s3.eyebrow":"Measured arrival rates","s3.h2":"Measured results",
+"s3.p1":"The same detector was set up first on the top floor (28F) and then on the ground floor, measuring for about 10–12 minutes each. The two runs were 16 minutes apart with only the move in between, so differences in equipment or ambient conditions should have little influence.",
+"fig3.cap":"Muon arrival rate (per minute). Error bars show the statistical uncertainty (±1σ). The ground-floor rate was <b id=\"f-ratio\">–</b> of the top floor, and the statistical significance of the difference is <b id=\"f-sigma\">–</b>.",
+"tl.play":"▶ Play","tl.pause":"❚❚ Pause","tl.reset":"↺ Restart","tl.speed":"Speed","tl.elapsed":"Elapsed",
+"fig4.cap":"Dots light up at the recorded arrival times (horizontal axis: live time; the figure at right is the running total). The mean interval between arrivals is about <b id=\"f-gap-top\">–</b> s on 28F and about <b id=\"f-gap-1f\">–</b> s on 1F.",
+
+"s4.num":"03","s4.eyebrow":"From attenuation to thickness","s4.h2":"Why the rate falls lower down",
+"s4.p1":"As a muon travels through matter it ionises the surrounding atoms and loses energy — about <strong>4.6 MeV per centimetre</strong> in concrete. Arriving muons span a wide range of energies: the energetic ones pass right through the building, while <strong>lower-energy muons come to a stop on the way</strong>. That is why fewer arrive on the lower floors.",
+"s4.p2":"Ranges calculated by applying the Bethe-Bloch formula for ionisation loss to concrete (density 2.3 g/cm³).",
+"ctl.thick":"Concrete","ctl.trans":"Fraction passing",
+"fig5.cap":"Taking the number reaching the top-floor detector as 100%, the fraction remaining once concrete is added beneath it. Attenuation becomes appreciable beyond about 1 m. The lower axis labels indicate the equivalent number of storeys in this building; the orange dashed line is the measured value.",
+"s4.note.t":"Muons arriving at an angle",
+"s4.note.p":"Muons also arrive at an angle, with an intensity roughly proportional to cos²θ. At an angle they traverse <span class=\"mono\">1/cosθ</span> times more concrete, so the calculation integrates over this angular distribution. Changing the assumed angular acceptance of the detector shifts the estimated thickness by only about 0.5%.",
+
+"s5.num":"04","s5.eyebrow":"The estimate","s5.h2":"Working back to the thickness",
+"s5.p1":"Given that <span class=\"num\" id=\"f-ratio3\">–</span> of the muons reach the ground floor, following the curve in Fig. 5 backwards gives the thickness of concrete needed to produce that much attenuation.",
+"tw.top":"28F detector","tw.g1":"1F detector","tw.ratio":"Simulated ratio","tw.passed":"Muons passing through",
+"tw.play":"▶ Play","tw.stop":"■ Pause","tw.reset":"↺ Reset",
+"fig6.cap":"A simulation of muons descending through a cross-section of the 28-storey building. The stopping depth of each particle is drawn from the same physical model used throughout this report; particles that stop on the way vanish as <span style=\"color:var(--s4)\">yellow</span> dots. As the ratio at right approaches the measured <b id=\"f-ratio4\">–</b>, model and measurement agree.",
+"s5.p2":"What this gives is the <strong>total</strong> concrete between the two points. In a 28-storey building there are <strong>27 floor slabs</strong> between 28F and 1F, so dividing by that gives the thickness per slab.",
+"ctl.floors":"Storeys","ctl.perslab":"Per slab",
+"fig7.cap":"Thickness per slab for different building heights. The band is the 95% confidence interval from statistical uncertainty; the grey band marks the typical range for reinforced-concrete floor slabs (12–25 cm).",
+"s5.call.t":"How to read this figure",
+"s5.call.p":"The value obtained is the <strong>total mass expressed as an equivalent thickness of concrete</strong>. In practice, beams, walls, finishes, services and furnishings all sit above the detector as well. The <strong>floor slabs themselves may therefore be somewhat thinner than this figure</strong>.",
+
+"s6.num":"05","s6.eyebrow":"Other views of the data","s6.h2":"Other views of the data",
+"s6.p1":"Besides arrival times, the data record pulse height (ADC value) and temperature. These let us check that the measurement behaved as expected.",
+"tab.1":"ADC spectrum","tab.2":"Arrival intervals","tab.3":"Cumulative counts","tab.4":"Rate stability","tab.5":"Temperature",
+"ctl.bins":"Bins",
+"fig8.cap":"Distribution of pulse height (ADC value). The energy a charged particle deposits in a scintillator is known to follow a distribution with a long tail to the right (a Landau distribution), and the observed shape is consistent with this. The two shapes are nearly identical because the energy deposited by a passing particle depends only weakly on its own energy (median ADC: 28F <b id=\"f-adc-top\">–</b>, 1F <b id=\"f-adc-1f\">–</b>).",
+"fig9.cap":"Distribution of waiting times until the next arrival. The solid lines are the theoretical exponential curves. If arrivals are random (a Poisson process), waiting times take this form. Kolmogorov–Smirnov p-values are <b id=\"f-ks-top\">–</b> for 28F and <b id=\"f-ks-1f\">–</b> for 1F, consistent with theory.",
+"fig10.cap":"Cumulative event count against time. Falling on a straight line indicates a constant rate, and the difference in the two slopes corresponds to the attenuation.",
+"fig11.cap":"Rate in successive 120-second windows. 28F is consistent with a constant rate (χ²/dof = <b id=\"f-chi-top\">–</b>). 1F shows a slight excess in the first two minutes (χ²/dof = <b id=\"f-chi-1f\">–</b>), which may be a statistical fluctuation or early instability after setup. Excluding those two minutes, the estimate becomes <b id=\"f-syst-slab\">–</b> per slab.",
+"fig12.cap":"Board temperature during the runs. SiPM gain varies slightly with temperature, so it is recorded. The variation here spans <b id=\"f-temprange\">–</b>, too small to affect the conclusion. The fall on 1F reflects the detector settling to room temperature after being carried down.",
+
+"foot.a":"<div class=\"mono\" style=\"letter-spacing:.14em;font-size:10.5px\">MEASUREMENT REPORT</div><div style=\"margin-top:7px\">Garden Central Towers / Neuquén, Argentina / 28 storeys</div><div style=\"margin-top:3px\">Measured 8 August 2026, early morning (local time)</div>",
+"foot.b":"Detector: Accel Kitchen cosmic-ray detector (CosmicWatch derivative / ESP32-S3)<br>Analysis: Bethe-Bloch ionisation loss + Reyna (2006) sea-level muon spectrum + zenith-angle integration<br>Data: ",
+
+"ax.rate.y":"Arrival rate [/min]","ax.trans.x":"Concrete added below the top floor [cm]",
+"ax.trans.y":"Fraction, top floor = 100%","ax.slab.x":"Number of storeys","ax.slab.y":"Thickness per slab [cm]",
+"ax.adc.x":"ADC value (pulse height)","ax.adc.y":"Share of all events",
+"ax.gap.x":"Waiting time to next arrival [s]","ax.gap.y":"Share of all events",
+"ax.cum.x":"Live time","ax.cum.y":"Cumulative events",
+"ax.win.x":"Time since start (120 s windows)","ax.win.y":"Rate [/min]",
+"ax.temp.x":"Time since start","ax.temp.y":"Board temperature",
+"lg.top":"Top floor 28F","lg.g1":"Ground floor","lg.avg":"dashed = mean rate per floor","lg.const":"dashed = constant-rate line",
+"lg.mean":"mean","lg.n":"events",
+"sh.primary":"Primary cosmic ray (proton, nucleus)","sh.atmo":"Atmosphere (10–20 km)","sh.shower":"Air shower",
+"sh.muon":"Muons","sh.muon2":"reach the ground and pass through buildings","sh.bldg":"Building",
+"co.top":"Scintillator (upper)","co.bot":"Scintillator (lower)",
+"tw.slabs":"Floor slabs","tw.layers":"layers","tw.roof":"Roof",
+"tt.ev":"events","tt.sec":"s","tt.min":"/min","tt.measured":"measured",
+"th.rates":["Quantity","Top floor 28F","Ground floor"],
+"tr.rates":["Data file","Coincidence events","Live time","Dead-time fraction","Arrival rate","Mean waiting time","Median ADC","Board temperature"],
+"th.range":["Muon energy","Mass thickness to stop","Equivalent concrete"],
+},
+
+es:{
+"meta.title":"Midiendo el hormigón del techo con rayos cósmicos — Garden Central Towers",
+"hero.eyebrow":"Radiografía con Muones Cósmicos",
+"hero.h1":"Midiendo el hormigón del techo con rayos cósmicos",
+"hero.h1sub":"Una estimación no destructiva de la estructura del edificio",
+"hero.lede":"Los muones que llegan desde el espacio se absorben parcialmente al atravesar el hormigón. Comparando cuántos llegan en el último piso y en la planta baja, podemos estimar cuánto hormigón hay entre ambos puntos.",
+"hero.meta":"Edificio : <b>Garden Central Towers</b><span>Ubicación : <b>Neuquén, Argentina</b></span><span>Altura : <b>28 pisos</b></span><span>Medición : <b>8 ago 2026, madrugada</b></span>",
+"kpi.top":"Último piso (28F)","kpi.g1":"Planta baja","kpi.slab":"Espesor estimado de losa",
+"u.permin":"/min","u.cm":"cm","u.m":"m","u.slab":"cm/losa",
+
+"figlabel":"Fig.",
+"s5.v1lbl":"Hormigón total entre el piso 28 y la planta baja (espesor equivalente)",
+"s5.v2lbl":"Dividido entre las 27 losas intermedias, por losa",
+"figdet.cap":"El detector utilizado en esta medición. Un muón que atraviesa el centellador plástico produce un destello muy débil, que el SiPM situado justo debajo convierte en un pulso eléctrico. Los puertos laterales permiten conectar dos unidades para el conteo por coincidencia. (Esquema del material de la presentación ICHEP2026.)",
+"figph.cap":"La medición en curso. El detector se apoyó directamente en el piso y se registró en una notebook. No requiere instalación ni cableado especial.",
+"ph.setup":"Preparación del detector",
+"ph.1f":"Medición en planta baja (16:06, hora local)",
+"det.labels":["SiPM","Puertos de","coincidencia (×4)","ESP32 + microSD","(cara inferior)","Centellador","plástico","Placa del","fotosensor","Contador OLED"],
+"s2.num":"01","s2.eyebrow":"Rayos cósmicos y el detector","s2.h2":"Cómo funciona la medición",
+"s2.p1":"Las partículas que llegan del espacio chocan con núcleos atómicos de la atmósfera a 10–20 km de altura y se fragmentan en muchas partículas secundarias. El componente principal que alcanza la superficie es el <strong>muón</strong>. Es pariente del electrón pero unas 200 veces más pesado, y atraviesa la materia lo suficiente como para pasar por varios metros de hormigón. La técnica basada en esta propiedad se llama <strong>radiografía muónica</strong> y se emplea en arqueología, vulcanología y en la inspección de instalaciones nucleares.",
+"fig1.cap":"Un rayo cósmico primario genera una cascada atmosférica y los muones llegan al suelo. A nivel del mar pasan unos 100 muones por minuto por una superficie del tamaño de una palma (100 cm²). También atraviesan el cuerpo humano, sin efecto alguno sobre la salud.",
+"s2.h3":"Cómo se detectan",
+"s2.p2":"El detector consta de un <strong>centellador plástico</strong> (5×5×1 cm) y un sensor de luz (SiPM). Al pasar un muón se produce un destello muy débil que se convierte en un pulso eléctrico y se cuenta. Sin embargo, con una sola placa también se cuentan la radiación natural de fondo y el ruido del sensor. Por eso <strong>se apilan dos placas y solo se cuentan los destellos simultáneos</strong>: es el conteo por coincidencia, que corresponde al modo <span class=\"mono\">Slave</span> del detector.",
+"coin.a":"Una placa","coin.b":"Coincidencia","coin.stop":"■ Pausar","coin.play":"▶ Reproducir",
+"fig2.cap":"Animación esquemática del conteo por coincidencia. En <span style=\"color:var(--s3)\">verde</span>, una partícula que atraviesa ambas placas; en <span style=\"color:var(--s2)\">naranja</span>, ruido en una sola placa, que se descarta. En la medición real, el conteo simple dio <b id=\"f-master\">–</b> cuentas por segundo y el de coincidencia <b id=\"f-slave\">–</b>: un factor de aproximadamente <b id=\"f-supp\">–</b> menos.",
+"s2.p3":"Nota: mientras procesa un pulso, el detector no puede aceptar el siguiente (tiempo muerto). Aquí el <span class=\"num\" id=\"f-dead\">–</span> del total fue tiempo muerto, por lo que las tasas se calculan dividiendo por el tiempo efectivamente medido (tiempo vivo).",
+
+"s3.num":"02","s3.eyebrow":"Tasas de llegada medidas","s3.h2":"Resultados de la medición",
+"s3.p1":"El mismo detector se instaló primero en el último piso (28F) y luego en la planta baja, midiendo unos 10–12 minutos en cada caso. Entre ambas tomas mediaron 16 minutos, solo el tiempo del traslado, de modo que las diferencias de equipo o de condiciones ambientales tienen poca influencia.",
+"fig3.cap":"Tasa de llegada de muones (por minuto). Las barras de error indican la incertidumbre estadística (±1σ). La tasa en planta baja fue el <b id=\"f-ratio\">–</b> de la del último piso, con una significancia estadística de <b id=\"f-sigma\">–</b>.",
+"tl.play":"▶ Reproducir","tl.pause":"❚❚ Pausar","tl.reset":"↺ Reiniciar","tl.speed":"Velocidad","tl.elapsed":"Transcurrido",
+"fig4.cap":"Los puntos se encienden en los tiempos de llegada registrados (eje horizontal: tiempo vivo; la cifra de la derecha es el acumulado). El intervalo medio entre llegadas es de unos <b id=\"f-gap-top\">–</b> s en 28F y unos <b id=\"f-gap-1f\">–</b> s en planta baja.",
+
+"s4.num":"03","s4.eyebrow":"De la atenuación al espesor","s4.h2":"Por qué disminuye en los pisos bajos",
+"s4.p1":"Al atravesar la materia, el muón ioniza los átomos que encuentra y pierde energía: unos <strong>4,6 MeV por centímetro</strong> en hormigón. Los muones que llegan tienen energías muy diversas: los más energéticos atraviesan el edificio entero, mientras que <strong>los de menor energía se detienen en el camino</strong>. Por eso llegan menos a los pisos inferiores.",
+"s4.p2":"Alcances calculados aplicando la fórmula de Bethe-Bloch para la pérdida por ionización al hormigón (densidad 2,3 g/cm³).",
+"ctl.thick":"Hormigón","ctl.trans":"Fracción que pasa",
+"fig5.cap":"Tomando como 100% los muones que llegan al detector del último piso, la fracción que queda al agregar hormigón por debajo. La atenuación se vuelve apreciable más allá de aproximadamente 1 m. Las etiquetas inferiores indican el número equivalente de pisos en este edificio; la línea naranja punteada es el valor medido.",
+"s4.note.t":"Muones que llegan en ángulo",
+"s4.note.p":"Los muones también llegan en ángulo, con una intensidad aproximadamente proporcional a cos²θ. En diagonal atraviesan <span class=\"mono\">1/cosθ</span> veces más hormigón, por lo que el cálculo integra esta distribución angular. Cambiar la aceptancia angular supuesta del detector modifica el espesor estimado en apenas un 0,5%.",
+
+"s5.num":"04","s5.eyebrow":"La estimación","s5.h2":"Calculando el espesor",
+"s5.p1":"Dado que llega a la planta baja el <span class=\"num\" id=\"f-ratio3\">–</span> de los muones, recorriendo hacia atrás la curva de la Fig. 5 se obtiene el espesor de hormigón necesario para producir esa atenuación.",
+"tw.top":"Detector 28F","tw.g1":"Detector planta baja","tw.ratio":"Relación simulada","tw.passed":"Muones que pasan",
+"tw.play":"▶ Reproducir","tw.stop":"■ Pausar","tw.reset":"↺ Reiniciar",
+"fig6.cap":"Simulación de muones descendiendo por una sección del edificio de 28 pisos. La profundidad a la que se detiene cada partícula se extrae del mismo modelo físico usado en todo este informe; las que se detienen en el camino desaparecen como puntos <span style=\"color:var(--s4)\">amarillos</span>. A medida que la relación de la derecha se acerca al valor medido <b id=\"f-ratio4\">–</b>, modelo y medición coinciden.",
+"s5.p2":"Lo que se obtiene es el <strong>total</strong> de hormigón entre ambos puntos. En un edificio de 28 pisos hay <strong>27 losas de entrepiso</strong> entre el piso 28 y la planta baja, de modo que dividiendo por esa cantidad se obtiene el espesor por losa.",
+"ctl.floors":"Pisos","ctl.perslab":"Por losa",
+"fig7.cap":"Espesor por losa según la altura del edificio. La franja es el intervalo de confianza del 95% por incertidumbre estadística; la franja gris marca el rango habitual de losas de hormigón armado (12–25 cm).",
+"s5.call.t":"Cómo interpretar esta cifra",
+"s5.call.p":"El valor obtenido es la <strong>masa total expresada como espesor equivalente de hormigón</strong>. En la práctica, por encima del detector también hay vigas, muros, terminaciones, instalaciones y mobiliario. Por lo tanto, <strong>las losas en sí pueden ser algo más delgadas que esta cifra</strong>.",
+
+"s6.num":"05","s6.eyebrow":"Otras vistas de los datos","s6.h2":"Otras vistas de los datos",
+"s6.p1":"Además de los tiempos de llegada, los datos registran la amplitud del pulso (valor ADC) y la temperatura. Con ellos se puede verificar que la medición se comportó como se esperaba.",
+"tab.1":"Espectro ADC","tab.2":"Intervalos de llegada","tab.3":"Cuentas acumuladas","tab.4":"Estabilidad de la tasa","tab.5":"Temperatura",
+"ctl.bins":"Bins",
+"fig8.cap":"Distribución de la amplitud del pulso (valor ADC). Se sabe que la energía que deposita una partícula cargada en un centellador sigue una distribución con una cola larga hacia la derecha (distribución de Landau), y la forma observada es compatible con ello. Ambas formas son casi idénticas porque la energía depositada depende poco de la energía de la propia partícula (ADC mediano: 28F <b id=\"f-adc-top\">–</b>, planta baja <b id=\"f-adc-1f\">–</b>).",
+"fig9.cap":"Distribución de los tiempos de espera hasta la siguiente llegada. Las líneas continuas son las curvas exponenciales teóricas. Si las llegadas son aleatorias (proceso de Poisson), los tiempos de espera adoptan esta forma. Los valores p de Kolmogórov–Smirnov son <b id=\"f-ks-top\">–</b> para 28F y <b id=\"f-ks-1f\">–</b> para planta baja, compatibles con la teoría.",
+"fig10.cap":"Cuentas acumuladas en función del tiempo. Que se alineen en una recta indica una tasa constante, y la diferencia entre ambas pendientes corresponde a la atenuación.",
+"fig11.cap":"Tasa en ventanas sucesivas de 120 segundos. 28F es compatible con una tasa constante (χ²/gdl = <b id=\"f-chi-top\">–</b>). La planta baja muestra un leve exceso en los primeros dos minutos (χ²/gdl = <b id=\"f-chi-1f\">–</b>), que puede ser una fluctuación estadística o inestabilidad inicial tras la instalación. Excluyendo esos dos minutos, la estimación pasa a <b id=\"f-syst-slab\">–</b> por losa.",
+"fig12.cap":"Temperatura de la placa durante las tomas. La ganancia del SiPM varía levemente con la temperatura, por eso se registra. La variación abarca <b id=\"f-temprange\">–</b>, demasiado pequeña para afectar la conclusión. El descenso en planta baja refleja que el detector se equilibra con la temperatura ambiente tras el traslado.",
+
+"foot.a":"<div class=\"mono\" style=\"letter-spacing:.14em;font-size:10.5px\">INFORME DE MEDICIÓN</div><div style=\"margin-top:7px\">Garden Central Towers / Neuquén, Argentina / 28 pisos</div><div style=\"margin-top:3px\">Medición: 8 de agosto de 2026, madrugada (hora local)</div>",
+"foot.b":"Detector: detector de rayos cósmicos Accel Kitchen (derivado de CosmicWatch / ESP32-S3)<br>Análisis: pérdida por ionización de Bethe-Bloch + espectro de muones a nivel del mar de Reyna (2006) + integración en ángulo cenital<br>Datos: ",
+
+"ax.rate.y":"Tasa de llegada [/min]","ax.trans.x":"Hormigón agregado bajo el último piso [cm]",
+"ax.trans.y":"Fracción, último piso = 100%","ax.slab.x":"Cantidad de pisos","ax.slab.y":"Espesor por losa [cm]",
+"ax.adc.x":"Valor ADC (amplitud del pulso)","ax.adc.y":"Proporción del total",
+"ax.gap.x":"Tiempo de espera hasta la siguiente llegada [s]","ax.gap.y":"Proporción del total",
+"ax.cum.x":"Tiempo vivo","ax.cum.y":"Eventos acumulados",
+"ax.win.x":"Tiempo desde el inicio (ventanas de 120 s)","ax.win.y":"Tasa [/min]",
+"ax.temp.x":"Tiempo desde el inicio","ax.temp.y":"Temperatura de la placa",
+"lg.top":"Último piso 28F","lg.g1":"Planta baja","lg.avg":"punteado = tasa media por piso","lg.const":"punteado = recta de tasa constante",
+"lg.mean":"media","lg.n":"eventos",
+"sh.primary":"Rayo cósmico primario (protón, núcleo)","sh.atmo":"Atmósfera (10–20 km)","sh.shower":"Cascada atmosférica",
+"sh.muon":"Muones","sh.muon2":"llegan al suelo y atraviesan edificios","sh.bldg":"Edificio",
+"co.top":"Centellador (superior)","co.bot":"Centellador (inferior)",
+"tw.slabs":"Losas","tw.layers":"capas","tw.roof":"Techo",
+"tt.ev":"eventos","tt.sec":"s","tt.min":"/min","tt.measured":"medido",
+"th.rates":["Magnitud","Último piso 28F","Planta baja"],
+"tr.rates":["Archivo de datos","Eventos en coincidencia","Tiempo vivo","Fracción de tiempo muerto","Tasa de llegada","Tiempo medio de espera","ADC mediano","Temperatura de placa"],
+"th.range":["Energía del muón","Espesor másico para detenerse","Hormigón equivalente"],
+}};
+
+const LOC = {ja:'ja-JP', en:'en-US', es:'es-AR'};
+let LANG = 'ja';
+function t(k){ const d = I18N[LANG]; return (d && d[k] !== undefined) ? d[k] : (I18N.ja[k] !== undefined ? I18N.ja[k] : k); }
+function fmt(k, a){ return String(t(k)).replace('{0}', a); }
+
+/* ==========================================================================
+   ユーティリティ
+   ========================================================================== */
+const SITE = {}; DATA.sites.forEach(s => SITE[s.key] = s);
+const TOP = SITE.top, G1 = SITE.g1;
+const C1='#3987e5', C2='#d95926', C3='#199e70', C4='#c98500', GOLD='#e0b64f';
+const INK3='#7f8aa3', GRID='#1c2438', AXIS='#2b3550', SURF='#131a2b';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const nf = (v, d) => Number(v).toLocaleString(LOC[LANG],
+  {minimumFractionDigits: d === undefined ? 1 : d, maximumFractionDigits: d === undefined ? 1 : d});
+const pct = (v, d) => new Intl.NumberFormat(LOC[LANG], {style:'percent',
+  minimumFractionDigits: d === undefined ? 1 : d, maximumFractionDigits: d === undefined ? 1 : d}).format(v);
+const $ = id => document.getElementById(id);
+const setTxt = (id, s) => { const e = $(id); if (e) e.textContent = s; };
+const setHTML = (id, s) => { const e = $(id); if (e) e.innerHTML = s; };
+// 生の .dat はこの HTML と同じディレクトリに置いてある。相対リンクなので file:// でも落とせる。
+const dlink = f => `<a class="dl" href="${f}" download>${f}</a>`;
+
+function niceAxis(lo, hi, n) {
+  n = n || 4;
+  const raw = (hi - lo) / n;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+  const q = raw / mag;
+  const step = (q <= 1 ? 1 : q <= 2 ? 2 : q <= 2.5 ? 2.5 : q <= 5 ? 5 : 10) * mag;
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step;
+  const ticks = [];
+  for (let v = a; v <= b + step * 1e-6; v += step) ticks.push(+v.toFixed(6));
+  return {ticks, lo: a, hi: b};
+}
+function interpT(d) {
+  const X = DATA.curve.d_cm, Y = DATA.curve.t_rel;
+  if (d <= X[0]) return Y[0];
+  if (d >= X[X.length - 1]) return Y[Y.length - 1];
+  let i = Math.min(Math.floor(d / (X[1] - X[0])), X.length - 2);
+  return Y[i] + (d - X[i]) / (X[i+1] - X[i]) * (Y[i+1] - Y[i]);
+}
+/** u（一様乱数）→ そのミューオンが止まる深さ [cm]。素通し曲線の逆関数 */
+function stopDepth(u) {
+  const X = DATA.curve.d_cm, Y = DATA.curve.t_bare;
+  if (u >= Y[0]) return 0;
+  if (u <= Y[Y.length - 1]) return Infinity;
+  for (let i = 0; i < Y.length - 1; i++)
+    if (Y[i] >= u && u >= Y[i+1])
+      return X[i] + (Y[i] - u) / (Y[i] - Y[i+1]) * (X[i+1] - X[i]);
+  return Infinity;
+}
+
+/* --- SVG ヘルパ --- */
+const NS = 'http://www.w3.org/2000/svg';
+function E(tag, at, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in at) e.setAttribute(k, at[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(p, x, y, s, o) {
+  o = o || {};
+  const e = E('text', {x, y, fill: o.fill || INK3, 'font-size': o.size || 13,
+    'font-family': 'SFMono-Regular,Consolas,Menlo,monospace',
+    'text-anchor': o.anchor || 'start'}, p);
+  e.textContent = s; return e;
+}
+function frame(svgId, o) {
+  const svg = $(svgId); if (!svg) return null;
+  svg.innerHTML = '';
+  const vb = svg.viewBox.baseVal, W = vb.width, H = vb.height;
+  const m = Object.assign({t:20, r:24, b:46, l:62}, o.margin || {});
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const g = E('g', {transform: `translate(${m.l},${m.t})`}, svg);
+  const xs = v => (v - o.x0) / (o.x1 - o.x0) * iw;
+  const ys = v => ih - (v - o.y0) / (o.y1 - o.y0) * ih;
+  (o.yticks || []).forEach(v => {
+    E('line', {x1:0, x2:iw, y1:ys(v), y2:ys(v), stroke:GRID, 'stroke-width':1}, g);
+    txt(g, -12, ys(v) + 4, o.yfmt ? o.yfmt(v) : String(v), {anchor:'end', size:12.5});
+  });
+  (o.xticks || []).forEach(v => {
+    txt(g, xs(v), ih + 22, o.xfmt ? o.xfmt(v) : String(v), {anchor:'middle', size:12.5});
+    E('line', {x1:xs(v), x2:xs(v), y1:ih, y2:ih+5, stroke:AXIS, 'stroke-width':1}, g);
+  });
+  E('line', {x1:0, x2:iw, y1:ih, y2:ih, stroke:AXIS, 'stroke-width':1}, g);
+  if (o.xlab) txt(g, iw/2, ih + 42, o.xlab, {anchor:'middle', size:12});
+  if (o.ylab) {
+    const e = txt(g, 0, 0, o.ylab, {anchor:'middle', size:12});
+    e.setAttribute('transform', `translate(${-m.l + 15},${ih/2}) rotate(-90)`);
+  }
+  return {svg, g, xs, ys, iw, ih};
+}
+const TT = $('tt');
+function hoverable(el, html) {
+  el.style.cursor = 'crosshair';
+  el.addEventListener('mousemove', ev => {
+    TT.innerHTML = html; TT.classList.add('on');
+    const r = TT.getBoundingClientRect();
+    let x = ev.clientX + 14, y = ev.clientY - r.height - 12;
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+    if (y < 8) y = ev.clientY + 18;
+    TT.style.left = x + 'px'; TT.style.top = y + 'px';
+  });
+  el.addEventListener('mouseleave', () => TT.classList.remove('on'));
+}
+function legend(svgId, items) {
+  const host = $(svgId).parentElement;
+  let l = host.parentElement.querySelector('.legend');
+  if (!l) { l = document.createElement('div'); l.className = 'legend'; host.after(l); }
+  l.innerHTML = items.map(x => `<span><i style="background:${x[0]}"></i>${x[1]}</span>`).join('');
+}
+
+/* ==========================================================================
+   数値の流し込み（すべて DATA 由来。転記ミスを防ぐ）
+   ========================================================================== */
+function fillNumbers() {
+  const R = DATA.ratio, T = DATA.thickness;
+  setHTML('k-top',  nf(TOP.slave.rate_min, 2) + `<small>${t('u.permin')}</small>`);
+  setHTML('k-1f',   nf(G1.slave.rate_min, 2)  + `<small>${t('u.permin')}</small>`);
+  setHTML('k-slab', nf(T.per_slab_cm, 1)      + `<small>${t('u.slab')}</small>`);
+
+  setTxt('t-ratio-pct', pct(R.value, 0));
+  setHTML('t-total', nf(T.total_cm / 100, 2) + `<small> ${t('u.m')}</small>`);
+  setTxt('t-total-rng', `95% CI ${nf(T.total_lo_cm/100,2)} – ${nf(T.total_hi_cm/100,2)} m`
+    + `　/　${nf(T.gcm2,0)} g/cm² (${nf(T.mwe,1)} m.w.e.)`);
+  setHTML('t-slab', nf(T.per_slab_cm, 1) + `<small> ${t('u.cm')}</small>`);
+  setTxt('t-slab-rng', `95% CI ${nf(T.per_slab_lo_cm,1)} – ${nf(T.per_slab_hi_cm,1)} cm`);
+
+  setTxt('f-master', nf(TOP.master.rate_hz, 2));
+  setTxt('f-slave', nf(TOP.slave.rate_hz, 3));
+  setTxt('f-supp', nf(TOP.master.rate_hz / TOP.slave.rate_hz, 0));
+  setTxt('f-dead', pct(TOP.slave.dead_frac, 1));
+  setTxt('f-ratio', pct(R.value, 1));
+  ['f-ratio3','f-ratio4'].forEach(i => setTxt(i, nf(R.value, 3)));
+  setTxt('f-sigma', nf(R.sigma, 1) + 'σ');
+  setTxt('f-gap-top', nf(TOP.gap_mean, 1));
+  setTxt('f-gap-1f', nf(G1.gap_mean, 1));
+  setTxt('f-adc-top', nf(TOP.adc.median, 0));
+  setTxt('f-adc-1f', nf(G1.adc.median, 0));
+  setTxt('f-ks-top', TOP.ks_p == null ? 'n/a' : nf(TOP.ks_p, 2));
+  setTxt('f-ks-1f', G1.ks_p == null ? 'n/a' : nf(G1.ks_p, 2));
+  setTxt('f-chi-top', `${nf(TOP.chi2,2)}/${TOP.chi2_ndf}`);
+  setTxt('f-chi-1f', `${nf(G1.chi2,2)}/${G1.chi2_ndf}`);
+  setTxt('f-temprange', `${nf(Math.min(TOP.temp.min,G1.temp.min),1)}–${nf(Math.max(TOP.temp.max,G1.temp.max),1)} ℃`);
+  const cut60 = T.syst_cut.find(r => r[0] === 60);
+  setTxt('f-syst-slab', cut60 ? nf(cut60[5], 1) + ' cm' : '–');
+  setHTML('foot-a', t('foot.a'));
+  setHTML('foot-b', t('foot.b') + DATA.sites.map(s => dlink(s.file)).join(' / '));
+}
+
+function head(id, arr) { $(id).innerHTML = '<tr>' + arr.map(h => `<th>${h}</th>`).join('') + '</tr>'; }
+
+function buildTables() {
+  const T = DATA.thickness, L = t('tr.rates');
+  head('th-rates', t('th.rates'));
+  const rows = [
+    [L[0], dlink(TOP.file), dlink(G1.file)],
+    [L[1], TOP.slave.n_events + ' ' + t('tt.ev'), G1.slave.n_events + ' ' + t('tt.ev')],
+    [L[2], nf(TOP.slave.live_s,1) + ' ' + t('tt.sec'), nf(G1.slave.live_s,1) + ' ' + t('tt.sec')],
+    [L[3], pct(TOP.slave.dead_frac,2), pct(G1.slave.dead_frac,2)],
+    [L[4], nf(TOP.slave.rate_min,3) + ' ± ' + nf(TOP.slave.err_min,3) + ' ' + t('u.permin'),
+           nf(G1.slave.rate_min,3)  + ' ± ' + nf(G1.slave.err_min,3)  + ' ' + t('u.permin')],
+    [L[5], nf(TOP.gap_mean,1) + ' ' + t('tt.sec'), nf(G1.gap_mean,1) + ' ' + t('tt.sec')],
+    [L[6], nf(TOP.adc.median,0), nf(G1.adc.median,0)],
+    [L[7], `${nf(TOP.temp.min,1)}–${nf(TOP.temp.max,1)} ℃`, `${nf(G1.temp.min,1)}–${nf(G1.temp.max,1)} ℃`],
+  ];
+  $('tb-rates').innerHTML = rows.map((r,i) =>
+    `<tr class="${i===4?'hl':''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+  head('th-range', t('th.range'));
+  $('tb-range').innerHTML = DATA.muon_range.rows.filter(r => [100,500,1000,2000].indexOf(r[0]) >= 0)
+    .map(r => `<tr><td>${r[0] >= 1000 ? nf(r[0]/1000,1) + ' GeV' : r[0] + ' MeV'}</td>`
+      + `<td>${nf(r[1],0)} g/cm²</td><td>${nf(r[2],0)} cm</td></tr>`).join('');
+
+}
+
+/* ==========================================================================
+   図1 — 大気シャワー
+   ========================================================================== */
+function figShower() {
+  const svg = $('fig-shower'); svg.innerHTML = '';
+  const W = 720, H = 330;
+  const defs = E('defs', {}, svg);
+  const lg = E('linearGradient', {id:'sky', x1:0, y1:0, x2:0, y2:1}, defs);
+  E('stop', {offset:'0%', 'stop-color':'#050a16'}, lg);
+  E('stop', {offset:'55%', 'stop-color':'#0d1730'}, lg);
+  E('stop', {offset:'100%', 'stop-color':'#131a2b'}, lg);
+  E('rect', {x:0, y:0, width:W, height:H, fill:'url(#sky)'}, svg);
+  for (let i = 0; i < 40; i++)
+    E('circle', {cx:Math.random()*W, cy:Math.random()*120, r:Math.random()*1.1+.3,
+      fill:'#fff', opacity:Math.random()*.5+.15}, svg);
+  E('rect', {x:0, y:84, width:W, height:62, fill:'rgba(57,135,229,.07)'}, svg);
+  E('line', {x1:0, x2:W, y1:84, y2:84, stroke:'rgba(57,135,229,.35)', 'stroke-dasharray':'3 5'}, svg);
+  E('line', {x1:0, x2:W, y1:146, y2:146, stroke:'rgba(57,135,229,.2)', 'stroke-dasharray':'3 5'}, svg);
+  txt(svg, 14, 100, t('sh.atmo'), {size:12, fill:'rgba(182,192,212,.85)'});
+  E('rect', {x:0, y:286, width:W, height:44, fill:'#0a0d15'}, svg);
+  E('line', {x1:0, x2:W, y1:286, y2:286, stroke:AXIS}, svg);
+  E('rect', {x:524, y:214, width:70, height:72, fill:'#182137', stroke:'#26314c'}, svg);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++)
+    E('rect', {x:534+j*19, y:224+i*19, width:10, height:10, fill:'rgba(224,182,79,.16)'}, svg);
+  txt(svg, 559, 302, t('sh.bldg'), {size:11, anchor:'middle', fill:INK3});
+
+  const G = E('g', {}, svg);
+  const prim = E('line', {x1:252, y1:-8, x2:330, y2:88, stroke:GOLD, 'stroke-width':2.2,
+    'stroke-linecap':'round'}, G);
+  txt(svg, 150, 36, t('sh.primary'), {size:12, fill:GOLD});
+  E('circle', {cx:330, cy:88, r:4, fill:GOLD}, G);
+  const tips = [];
+  for (let i = 0; i < 13; i++) {
+    const a = (i - 6) / 6, x2 = 330 + a * 180, isMu = Math.abs(a) < .72;
+    E('line', {x1:330, y1:88, x2, y2:146, stroke:isMu ? C1 : '#3b4767',
+      'stroke-width':isMu ? 1.7 : 1, opacity:isMu ? .95 : .5}, G);
+    if (isMu) tips.push([x2, a]);
+  }
+  txt(svg, 14, 166, t('sh.shower'), {size:12, fill:'#8fa6cc'});
+  tips.forEach(p => {
+    const x2 = p[0] + p[1] * 140;
+    E('line', {x1:p[0], y1:146, x2, y2:286, stroke:C1, 'stroke-width':1.8,
+      'stroke-linecap':'round', opacity:.9}, G);
+    E('circle', {cx:x2, cy:286, r:2.6, fill:C1, opacity:.9}, G);
+  });
+  txt(svg, 14, 216, t('sh.muon'), {size:12, fill:C1});
+  txt(svg, 14, 233, t('sh.muon2'), {size:11, fill:INK3});
+  if (!RM) {
+    G.style.opacity = 0;
+    E('animate', {attributeName:'opacity', values:'0;1', dur:'1.1s', begin:'.2s', fill:'freeze'}, G);
+    prim.setAttribute('stroke-dasharray', '130');
+    E('animate', {attributeName:'stroke-dashoffset', values:'130;0', dur:'.8s', begin:'.2s', fill:'freeze'}, prim);
+  }
+}
+
+/* ==========================================================================
+   図2 — 同時計数デモ（canvas）
+   ========================================================================== */
+function coinDemo() {
+  const cv = $('coin'), cx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const PA = {x:W*.30, y:H*.30, w:W*.40, h:22}, PB = {x:W*.30, y:H*.66, w:W*.40, h:22};
+  let parts = [], fa = 0, fb = 0, nA = 0, nB = 0, run = !RM, last = 0, acc = 0;
+  const SUPP = TOP.master.rate_hz / TOP.slave.rate_hz;
+  function spawn() {
+    if (Math.random() < 1 / SUPP) {
+      parts.push({x: PA.x + 24 + Math.random()*(PA.w-48), y:-20,
+        vx:(Math.random()-.5)*.5, vy:5.2, real:true});
+    } else {
+      const top = Math.random() < .5, p = top ? PA : PB;
+      parts.push({x: p.x + 12 + Math.random()*(p.w-24), y: p.y + p.h/2,
+        vx:(Math.random()-.5)*3.4, vy:(Math.random()-.5)*3.4, real:false, life:26, up:top});
+    }
+  }
+  function panel(p, glow) {
+    cx.fillStyle = glow > 0 ? `rgba(25,158,112,${.20+glow*.55})` : 'rgba(30,42,68,.85)';
+    cx.strokeStyle = glow > 0 ? C3 : '#33415f'; cx.lineWidth = 2;
+    cx.fillRect(p.x, p.y, p.w, p.h); cx.strokeRect(p.x, p.y, p.w, p.h);
+  }
+  function draw(ts) {
+    if (!run) { last = ts; requestAnimationFrame(draw); return; }
+    const dt = Math.min(64, ts - last || 16); last = ts;
+    acc += dt; while (acc > 90) { spawn(); acc -= 90; }
+    cx.fillStyle = SURF; cx.fillRect(0, 0, W, H);
+    fa = Math.max(0, fa - dt/220); fb = Math.max(0, fb - dt/220);
+    panel(PA, fa); panel(PB, fb);
+    cx.font = '600 21px SFMono-Regular,Consolas,monospace';
+    cx.textAlign = 'right'; cx.fillStyle = '#8b96ad';
+    cx.fillText(t('co.top'), PA.x - 20, PA.y + 19);
+    cx.fillText(t('co.bot'), PB.x - 20, PB.y + 19);
+    for (const p of parts) {
+      p.x += p.vx*dt/16; p.y += p.vy*dt/16;
+      if (p.real) {
+        if (!p.hA && p.y >= PA.y) { p.hA = 1; fa = 1; }
+        if (!p.hB && p.y >= PB.y) { p.hB = 1; fb = 1; nA++; nB++; }
+        cx.strokeStyle = C3; cx.lineWidth = 2.6; cx.globalAlpha = .95;
+        cx.beginPath(); cx.moveTo(p.x - p.vx*4, p.y - 32); cx.lineTo(p.x, p.y); cx.stroke();
+      } else {
+        p.life -= dt/16;
+        if (!p.c) { p.c = 1; nA++; if (p.up) fa = .55; else fb = .55; }
+        cx.globalAlpha = Math.max(0, p.life/26);
+        cx.strokeStyle = C2; cx.lineWidth = 2;
+        cx.beginPath(); cx.moveTo(p.x - p.vx*5, p.y - p.vy*5); cx.lineTo(p.x, p.y); cx.stroke();
+      }
+      cx.globalAlpha = 1;
+    }
+    parts = parts.filter(p => p.y < H + 40 && (p.real || p.life > 0));
+    $('coin-a').textContent = nA.toLocaleString(LOC[LANG]);
+    $('coin-b').textContent = nB.toLocaleString(LOC[LANG]);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  $('coin-toggle').onclick = e => {
+    run = !run; e.target.textContent = t(run ? 'coin.stop' : 'coin.play');
+    e.target.classList.toggle('on', run);
+  };
+  window.__coinLabel = () => { $('coin-toggle').textContent = t(run ? 'coin.stop' : 'coin.play'); };
+}
+
+/* ==========================================================================
+   図3 — 到来頻度
+   ========================================================================== */
+function figRate() {
+  const f = frame('fig-rate', {x0:0, x1:1, y0:0, y1:9, yticks:[0,2,4,6,8],
+    margin:{t:26, r:30, b:50, l:74}, ylab:t('ax.rate.y')});
+  const {g, ys, iw, ih} = f;
+  const BW = Math.min(70, iw*.13);
+  const bars = [{s:TOP, c:C1, lab:t('lg.top'), x:iw*.26}, {s:G1, c:C2, lab:t('lg.g1'), x:iw*.66}];
+  bars.forEach(b => {
+    const r = b.s.slave.rate_min, e = b.s.slave.err_min, x = b.x - BW/2, y = ys(r);
+    const p = E('path', {d:`M${x},${ih} L${x},${y+4} Q${x},${y} ${x+4},${y} L${x+BW-4},${y} `
+      + `Q${x+BW},${y} ${x+BW},${y+4} L${x+BW},${ih} Z`, fill:b.c}, g);
+    hoverable(p, `<b>${b.lab}</b><br>${nf(r,3)} ± ${nf(e,3)} ${t('u.permin')}<br>`
+      + `${b.s.slave.n_events} ${t('tt.ev')} / ${nf(b.s.slave.live_s,1)} ${t('tt.sec')}`);
+    E('line', {x1:b.x, x2:b.x, y1:ys(r-e), y2:ys(r+e), stroke:'#f2f4f8', 'stroke-width':1.6, opacity:.85}, g);
+    [r-e, r+e].forEach(v => E('line', {x1:b.x-9, x2:b.x+9, y1:ys(v), y2:ys(v),
+      stroke:'#f2f4f8', 'stroke-width':1.6, opacity:.85}, g));
+    txt(g, b.x, y - 17, nf(r, 2), {anchor:'middle', size:20, fill:'#f2f4f8'});
+    txt(g, b.x, ih + 23, b.lab, {anchor:'middle', size:13, fill:'#b6c0d4'});
+    txt(g, b.x, ih + 40, `${b.s.slave.n_events} ${t('tt.ev')} / ${nf(b.s.slave.live_s/60,1)} min`,
+      {anchor:'middle', size:11, fill:INK3});
+  });
+  const y1 = ys(TOP.slave.rate_min), y2 = ys(G1.slave.rate_min), ax = iw*.46;
+  E('line', {x1:ax, x2:ax, y1, y2, stroke:GOLD, 'stroke-width':1.4, 'stroke-dasharray':'4 4'}, g);
+  E('path', {d:`M${ax-4},${y2-7} L${ax},${y2} L${ax+4},${y2-7}`, fill:'none', stroke:GOLD, 'stroke-width':1.4}, g);
+  txt(g, ax + 12, (y1+y2)/2 + 4, '−' + nf(DATA.ratio.attenuation_pct,1) + '%', {size:15, fill:GOLD});
+}
+
+/* ==========================================================================
+   図4 — タイムライン再生（初期化は一度だけ）
+   ========================================================================== */
+function timeline() {
+  const TMAX = Math.max(TOP.slave.live_s, G1.slave.live_s);
+  const lanes = [
+    {s:TOP, el:$('tl-top'), ct:$('tl-ct-top'), c:C1, dots:[]},
+    {s:G1,  el:$('tl-1f'),  ct:$('tl-ct-1f'),  c:C2, dots:[]}];
+  lanes.forEach(L => {
+    L.s.events.forEach(ev => {
+      const d = document.createElement('div');
+      d.className = 'tl-dot';
+      d.style.left = (ev[1] / TMAX * 100) + '%';
+      d.style.background = L.c; d.style.boxShadow = `0 0 8px ${L.c}`;
+      L.el.appendChild(d); L.dots.push({el:d, t:ev[1]});
+    });
+    L.pl = L.el.querySelector('.pl');
+  });
+  let tm = 0, run = false, spd = 30, last = 0;
+  function render() {
+    const p = tm / TMAX * 100;
+    lanes.forEach(L => {
+      L.pl.style.left = Math.min(p, 100) + '%';
+      let n = 0;
+      L.dots.forEach(d => {
+        const on = d.t <= tm;
+        if (on !== d.on) { d.on = on; d.el.classList.toggle('on', on); }
+        if (on) n++;
+      });
+      L.ct.textContent = n;
+    });
+    $('tl-clock').textContent = `${Math.floor(tm/60)}:${String(Math.floor(tm%60)).padStart(2,'0')}`;
+  }
+  function step(ts) {
+    const dt = Math.min(80, ts - last || 16); last = ts;
+    if (run) {
+      tm += dt/1000*spd;
+      if (tm > TMAX) { tm = TMAX; run = false; $('tl-play').textContent = t('tl.play'); }
+      render();
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  $('tl-play').onclick = e => {
+    if (tm >= TMAX) tm = 0;
+    run = !run; e.target.textContent = t(run ? 'tl.pause' : 'tl.play');
+  };
+  $('tl-reset').onclick = () => { tm = 0; render(); };
+  document.querySelectorAll('.spd').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.spd').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); spd = +b.dataset.s;
+  });
+  window.__tlLabel = () => {
+    $('tl-play').textContent = t(run ? 'tl.pause' : 'tl.play');
+    $('tl-reset').textContent = t('tl.reset');
+  };
+  render();
+}
+
+/* ==========================================================================
+   図5 — 透過率カーブ
+   ========================================================================== */
+function figTrans() {
+  const f = frame('fig-trans', {x0:0, x1:1000, y0:0, y1:1,
+    xticks:[0,200,400,600,800,1000], yticks:[0,.2,.4,.6,.8,1],
+    yfmt:v => Math.round(v*100) + '%', margin:{t:24, r:34, b:64, l:68},
+    xlab:t('ax.trans.x'), ylab:t('ax.trans.y')});
+  const {g, xs, ys, iw, ih} = f;
+  const perSlab = DATA.thickness.total_cm / DATA.n_slabs;
+  [5,10,15,20,25].forEach(n => {
+    const d = n * perSlab; if (d > 1000) return;
+    E('line', {x1:xs(d), x2:xs(d), y1:ih, y2:ih+5, stroke:AXIS}, g);
+    txt(g, xs(d), ih + 56, n + '', {anchor:'middle', size:11, fill:'#5a6580'});
+  });
+  txt(g, -12, ih + 56, t('ax.slab.x').slice(0, 12), {anchor:'end', size:10, fill:'#5a6580'});
+  const pts = DATA.curve.d_cm.map((d,i) => `${xs(d)},${ys(DATA.curve.t_rel[i])}`).join(' ');
+  E('polygon', {points:`${xs(0)},${ih} ` + pts + ` ${xs(1000)},${ih}`, fill:'rgba(57,135,229,.10)'}, g);
+  E('polyline', {points:pts, fill:'none', stroke:C1, 'stroke-width':2.4, 'stroke-linejoin':'round'}, g);
+  const R = DATA.ratio.value;
+  E('line', {x1:0, x2:iw, y1:ys(R), y2:ys(R), stroke:C2, 'stroke-width':1.6, 'stroke-dasharray':'5 4'}, g);
+  txt(g, 8, ys(R) - 9, `${t('tt.measured')} ${nf(R,3)}`, {size:12.5, fill:C2});
+  const vl = E('line', {x1:0, x2:0, y1:0, y2:ih, stroke:GOLD, 'stroke-width':1.4}, g);
+  const dot = E('circle', {r:6, fill:GOLD, stroke:SURF, 'stroke-width':2}, g);
+  const lab = txt(g, 0, 0, '', {size:13, fill:GOLD});
+  window.__transUpd = d => {
+    const v = interpT(d);
+    vl.setAttribute('x1', xs(d)); vl.setAttribute('x2', xs(d));
+    dot.setAttribute('cx', xs(d)); dot.setAttribute('cy', ys(v));
+    const left = xs(d) > iw - 130;
+    lab.setAttribute('x', xs(d) + (left ? -12 : 12));
+    lab.setAttribute('y', ys(v) - 14);
+    lab.setAttribute('text-anchor', left ? 'end' : 'start');
+    lab.textContent = `${Math.round(d)} cm → ${pct(v,1)}`;
+    $('sl-d-v').textContent = Math.round(d) + ' cm';
+    $('sl-t-v').textContent = pct(v, 1);
+  };
+  window.__transUpd(+$('sl-d').value);
+}
+
+/* ==========================================================================
+   図6 — 塔のシミュレーション
+   ========================================================================== */
+function tower() {
+  const cv = $('tower'), cx = cv.getContext('2d');
+  const W = cv.width, H = cv.height, NS = DATA.n_slabs;
+  const TOTAL = DATA.thickness.total_cm, PER = TOTAL / NS, ROOF = DATA.roof_cm;
+  const TOP_Y = 84, BOT_Y = H - 74, RY0 = TOP_Y - 12, RY1 = TOP_Y - 3;
+  const FH = (BOT_Y - TOP_Y) / NS, BX = W*.22, BW = W*.50;
+  let parts = [], nTop = 0, n1F = 0, run = !RM, last = 0, acc = 0;
+  /* 屋根も含めるので、比はモデルの透過率（＝実測値）に収束する */
+  function depthAt(y) {
+    if (y <= RY0) return 0;
+    if (y <= RY1) return (y - RY0) / (RY1 - RY0) * ROOF;
+    return ROOF + Math.min(NS, (y - TOP_Y) / FH) * PER;
+  }
+  function draw(ts) {
+    if (!run) { last = ts; requestAnimationFrame(draw); return; }
+    const dt = Math.min(64, ts - last || 16); last = ts;
+    acc += dt; while (acc > 105) {
+      parts.push({x: BX + 12 + Math.random()*(BW-24), y:14, sd: stopDepth(Math.random()),
+        vy: 4.2 + Math.random()*1.5, fade:1}); acc -= 105;
+    }
+    cx.fillStyle = SURF; cx.fillRect(0, 0, W, H);
+    const sky = cx.createLinearGradient(0, 0, 0, TOP_Y);
+    sky.addColorStop(0, '#070b14'); sky.addColorStop(1, SURF);
+    cx.fillStyle = sky; cx.fillRect(0, 0, W, TOP_Y);
+    cx.fillStyle = '#101728'; cx.fillRect(BX, TOP_Y, BW, BOT_Y - TOP_Y);
+    cx.strokeStyle = '#26314c'; cx.lineWidth = 2; cx.strokeRect(BX, TOP_Y, BW, BOT_Y - TOP_Y);
+    for (let i = 0; i <= NS; i++) {
+      cx.fillStyle = 'rgba(120,140,180,.30)';
+      cx.fillRect(BX, TOP_Y + i*FH - 2, BW, 4);
+    }
+    cx.fillStyle = 'rgba(120,140,180,.55)'; cx.fillRect(BX - 9, RY0, BW + 18, RY1 - RY0);
+    function det(y, c, lab) {
+      cx.fillStyle = c; cx.globalAlpha = .22;
+      cx.fillRect(BX + BW*.34, y - 20, BW*.32, 17); cx.globalAlpha = 1;
+      cx.strokeStyle = c; cx.lineWidth = 1.8; cx.strokeRect(BX + BW*.34, y - 20, BW*.32, 17);
+      cx.fillStyle = c; cx.font = '600 14px SFMono-Regular,Consolas,monospace';
+      cx.textAlign = 'right'; cx.fillText(lab, BX - 12, y - 6);
+    }
+    det(TOP_Y, C1, '28F'); det(BOT_Y, C2, '1F');
+    cx.textAlign = 'left'; cx.fillStyle = '#5a6580';
+    cx.font = '12px SFMono-Regular,Consolas,monospace';
+    cx.fillText(t('tw.slabs'), BX + BW + 12, (TOP_Y+BOT_Y)/2 - 14);
+    cx.fillText(NS + ' ' + t('tw.layers'), BX + BW + 12, (TOP_Y+BOT_Y)/2 + 2);
+    cx.fillText('= ' + nf(TOTAL,0) + ' cm', BX + BW + 12, (TOP_Y+BOT_Y)/2 + 18);
+    cx.textAlign = 'right'; cx.fillStyle = '#4a5877';
+    cx.fillText(t('tw.roof'), BX - 12, RY1 - 2);
+
+    for (const p of parts) {
+      if (!p.dead) {
+        p.y += p.vy*dt/16;
+        const d = depthAt(p.y);
+        if (d >= p.sd) { p.dead = 1; p.dy = p.y; }
+        else {
+          if (!p.hT && p.y >= TOP_Y) { p.hT = 1; nTop++; }
+          if (!p.h1 && p.y >= BOT_Y) { p.h1 = 1; n1F++; }
+        }
+      } else p.fade -= dt/500;
+      if (p.dead) {
+        cx.globalAlpha = Math.max(0, p.fade); cx.fillStyle = C4;
+        cx.beginPath(); cx.arc(p.x, p.dy, 4, 0, 7); cx.fill();
+        cx.globalAlpha = Math.max(0, p.fade)*.45;
+        cx.beginPath(); cx.arc(p.x, p.dy, 10, 0, 7); cx.fill();
+        cx.globalAlpha = 1;
+      } else {
+        cx.strokeStyle = p.y > TOP_Y ? 'rgba(120,180,255,.9)' : 'rgba(200,220,255,.95)';
+        cx.lineWidth = 2.2; cx.lineCap = 'round';
+        cx.beginPath(); cx.moveTo(p.x, p.y - 26); cx.lineTo(p.x, p.y); cx.stroke();
+      }
+    }
+    parts = parts.filter(p => p.y < H + 40 && p.fade > 0);
+    $('tw-top').textContent = nTop.toLocaleString(LOC[LANG]);
+    $('tw-1f').textContent = n1F.toLocaleString(LOC[LANG]);
+    $('tw-ratio').textContent = nTop > 20 ? nf(n1F/nTop, 3) : '–';
+    $('tw-ratio-s').textContent = `${t('tt.measured')} = ${nf(DATA.ratio.value,3)}`;
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  $('tw-toggle').onclick = e => {
+    run = !run; e.target.textContent = t(run ? 'tw.stop' : 'tw.play');
+    e.target.classList.toggle('on', run);
+  };
+  $('tw-reset').onclick = () => { parts = []; nTop = 0; n1F = 0; };
+  window.__twLabel = () => {
+    $('tw-toggle').textContent = t(run ? 'tw.stop' : 'tw.play');
+    $('tw-reset').textContent = t('tw.reset');
+  };
+}
+
+/* ==========================================================================
+   図7 — 階数 → 1層あたりの厚み
+   ========================================================================== */
+function figSlab() {
+  const T = DATA.thickness;
+  const f = frame('fig-slab', {x0:2, x1:40, y0:0, y1:60,
+    xticks:[5,10,15,20,25,30,35,40], yticks:[0,15,30,45,60],
+    margin:{t:24, r:30, b:52, l:68}, xlab:t('ax.slab.x'), ylab:t('ax.slab.y')});
+  const {g, xs, ys, iw, ih} = f;
+  E('rect', {x:0, y:ys(25), width:iw, height:ys(12)-ys(25), fill:'rgba(182,192,212,.10)'}, g);
+  txt(g, iw - 8, ys(25) + 15, '12–25 cm', {anchor:'end', size:11.5, fill:'#8b96ad'});
+  const clip = v => Math.min(v, 60), F = [], LO = [], HI = [];
+  for (let n = 2; n <= 40; n++) {
+    F.push([n, T.total_cm/(n-1)]); LO.push([n, T.total_lo_cm/(n-1)]); HI.push([n, T.total_hi_cm/(n-1)]);
+  }
+  E('polygon', {points: HI.map(p => `${xs(p[0])},${ys(clip(p[1]))}`).join(' ') + ' '
+    + LO.slice().reverse().map(p => `${xs(p[0])},${ys(clip(p[1]))}`).join(' '),
+    fill:'rgba(224,182,79,.13)'}, g);
+  E('polyline', {points: F.map(p => `${xs(p[0])},${ys(clip(p[1]))}`).join(' '),
+    fill:'none', stroke:GOLD, 'stroke-width':2.4}, g);
+  const mk = E('circle', {r:6.5, fill:GOLD, stroke:SURF, 'stroke-width':2.5}, g);
+  const vl = E('line', {y1:0, y2:ih, stroke:GOLD, 'stroke-width':1, 'stroke-dasharray':'3 4'}, g);
+  const lb = txt(g, 0, 0, '', {size:13.5, fill:GOLD});
+  window.__slabUpd = n => {
+    const v = T.total_cm / (n-1);
+    mk.setAttribute('cx', xs(n)); mk.setAttribute('cy', ys(clip(v)));
+    vl.setAttribute('x1', xs(n)); vl.setAttribute('x2', xs(n));
+    const left = xs(n) > iw - 120;
+    lb.setAttribute('x', xs(n) + (left ? -12 : 12));
+    lb.setAttribute('y', ys(clip(v)) - 14);
+    lb.setAttribute('text-anchor', left ? 'end' : 'start');
+    lb.textContent = nf(v,1) + ' cm';
+    $('sl-fl-v').textContent = n + '';
+    $('sl-fl-t').textContent = nf(v,1) + ' cm';
+  };
+  window.__slabUpd(+$('sl-fl').value);
+}
+
+/* ==========================================================================
+   図8–12
+   ========================================================================== */
+function figADC(nbin) {
+  const MAX = 4100, w = MAX / nbin;
+  const H = [TOP, G1].map(s => {
+    const h = new Array(nbin).fill(0);
+    s.events.forEach(e => h[Math.min(nbin-1, Math.floor(e[2]/w))]++);
+    return h.map(v => v / s.events.length * 100);
+  });
+  const ax = niceAxis(0, Math.max.apply(null, H[0].concat(H[1])) * 1.06, 4);
+  const f = frame('fig-adc', {x0:0, x1:MAX, y0:0, y1:ax.hi,
+    xticks:[0,1000,2000,3000,4000], yticks:ax.ticks, yfmt:v => v + '%',
+    margin:{t:26, r:30, b:54, l:66}, xlab:t('ax.adc.x'), ylab:t('ax.adc.y')});
+  const {g, xs, ys, ih} = f;
+  [{h:H[0], c:C1, s:TOP, nm:t('lg.top')}, {h:H[1], c:C2, s:G1, nm:t('lg.g1')}].forEach(d => {
+    let p = `M${xs(0)},${ih}`;
+    d.h.forEach((v,i) => { p += ` L${xs(i*w)},${ys(v)} L${xs((i+1)*w)},${ys(v)}`; });
+    E('path', {d:p + ` L${xs(MAX)},${ih} Z`, fill:d.c, 'fill-opacity':.13, stroke:d.c,
+      'stroke-width':2, 'stroke-linejoin':'round'}, g);
+    d.h.forEach((v,i) => {
+      if (v <= 0) return;
+      const r = E('rect', {x:xs(i*w), y:ys(v), width:xs(w)-xs(0), height:ih-ys(v), fill:'transparent'}, g);
+      hoverable(r, `<b>${d.nm}</b><br>ADC ${Math.round(i*w)}–${Math.round((i+1)*w)}<br>`
+        + `${Math.round(v/100*d.s.events.length)} ${t('tt.ev')} (${nf(v,1)}%)`);
+    });
+    E('line', {x1:xs(d.s.adc.median), x2:xs(d.s.adc.median), y1:0, y2:ih, stroke:d.c,
+      'stroke-width':1.2, 'stroke-dasharray':'4 4', opacity:.7}, g);
+  });
+  legend('fig-adc', [[C1, `${t('lg.top')} (${TOP.events.length} ${t('lg.n')})`],
+                     [C2, `${t('lg.g1')} (${G1.events.length} ${t('lg.n')})`]]);
+}
+function figGap() {
+  const MAX = 60, NB = 15, w = MAX/NB;
+  const sets = [{s:TOP, c:C1, nm:t('lg.top')}, {s:G1, c:C2, nm:t('lg.g1')}];
+  const hs = sets.map(d => {
+    const h = new Array(NB).fill(0);
+    d.s.gaps.forEach(v => { const i = Math.floor(v/w); if (i < NB) h[i]++; });
+    return h.map(v => v / d.s.gaps.length * 100);
+  });
+  const ax = niceAxis(0, Math.max.apply(null, hs[0].concat(hs[1])) * 1.08, 4);
+  const f = frame('fig-gap', {x0:0, x1:MAX, y0:0, y1:ax.hi,
+    xticks:[0,10,20,30,40,50,60], yticks:ax.ticks, yfmt:v => v + '%',
+    margin:{t:26, r:30, b:54, l:66}, xlab:t('ax.gap.x'), ylab:t('ax.gap.y')});
+  const {g, xs, ys, ih} = f;
+  sets.forEach((d,k) => {
+    const BW = (xs(w)-xs(0))*.42;
+    hs[k].forEach((v,i) => {
+      if (v <= 0) return;
+      const r = E('rect', {x:xs(i*w) + (k ? BW+2 : 2), y:ys(v), width:BW, height:ih-ys(v),
+        fill:d.c, rx:2}, g);
+      hoverable(r, `<b>${d.nm}</b><br>${Math.round(i*w)}–${Math.round((i+1)*w)} ${t('tt.sec')}<br>`
+        + `${Math.round(v/100*d.s.gaps.length)} (${nf(v,1)}%)`);
+    });
+    const tau = d.s.gap_mean, pts = [];
+    for (let x = 0; x <= MAX; x++)
+      pts.push(`${xs(x)},${ys((Math.exp(-x/tau) - Math.exp(-(x+w)/tau))*100)}`);
+    E('polyline', {points:pts.join(' '), fill:'none', stroke:d.c, 'stroke-width':2.2}, g);
+  });
+  legend('fig-gap', [[C1, `${t('lg.top')} (${t('lg.mean')} ${nf(TOP.gap_mean,1)} ${t('tt.sec')})`],
+                     [C2, `${t('lg.g1')} (${t('lg.mean')} ${nf(G1.gap_mean,1)} ${t('tt.sec')})`]]);
+}
+function figCum() {
+  const TMAX = Math.max(TOP.slave.live_s, G1.slave.live_s);
+  const NMAX = Math.max(TOP.events.length, G1.events.length);
+  const f = frame('fig-cum', {x0:0, x1:TMAX, y0:0, y1:NMAX,
+    xticks:[0,120,240,360,480,600,720].filter(v => v <= TMAX),
+    yticks:[0,25,50,75,100].filter(v => v <= NMAX), xfmt:v => (v/60) + ' min',
+    margin:{t:26, r:30, b:54, l:66}, xlab:t('ax.cum.x'), ylab:t('ax.cum.y')});
+  const {g, xs, ys} = f;
+  [{s:TOP, c:C1}, {s:G1, c:C2}].forEach(d => {
+    let p = `M${xs(0)},${ys(0)}`;
+    d.s.events.forEach((e,i) => { p += ` L${xs(e[1])},${ys(i)} L${xs(e[1])},${ys(i+1)}`; });
+    E('path', {d:p, fill:'none', stroke:d.c, 'stroke-width':2.2}, g);
+    E('line', {x1:xs(0), y1:ys(0), x2:xs(d.s.slave.live_s),
+      y2:ys(d.s.slave.rate_hz*d.s.slave.live_s), stroke:d.c, 'stroke-width':1,
+      'stroke-dasharray':'5 5', opacity:.5}, g);
+    const last = d.s.events[d.s.events.length-1];
+    E('circle', {cx:xs(last[1]), cy:ys(d.s.events.length), r:5, fill:d.c, stroke:SURF, 'stroke-width':2}, g);
+    txt(g, xs(last[1]) - 8, ys(d.s.events.length) - 12, d.s.events.length + '',
+      {anchor:'end', size:13, fill:d.c});
+  });
+  legend('fig-cum', [[C1, t('lg.top')], [C2, t('lg.g1')], ['#4a5877', t('lg.const')]]);
+}
+function figWin() {
+  const sets = [{s:TOP, c:C1, nm:t('lg.top')}, {s:G1, c:C2, nm:t('lg.g1')}];
+  const NW = Math.max.apply(null, sets.map(d => d.s.windows.length));
+  const f = frame('fig-win', {x0:0, x1:NW, y0:0, y1:11,
+    xticks:Array.from({length:NW}, (_,i) => i + .5), yticks:[0,2,4,6,8,10],
+    xfmt:v => `${Math.floor(v)*2}–${(Math.floor(v)+1)*2}`,
+    margin:{t:26, r:30, b:56, l:66}, xlab:t('ax.win.x'), ylab:t('ax.win.y')});
+  const {g, xs, ys, ih} = f;
+  sets.forEach((d,k) => {
+    E('line', {x1:0, x2:xs(NW), y1:ys(d.s.slave.rate_min), y2:ys(d.s.slave.rate_min),
+      stroke:d.c, 'stroke-width':1.2, 'stroke-dasharray':'5 4', opacity:.55}, g);
+    const BW = (xs(1)-xs(0))*.38;
+    d.s.windows.forEach((wd,i) => {
+      const dur = (wd[1]-wd[0])/60; if (dur < .3) return;
+      const v = wd[2]/dur;
+      const r = E('rect', {x:xs(i) + (k ? BW+4 : 4), y:ys(v), width:BW, height:ih-ys(v), fill:d.c, rx:3}, g);
+      hoverable(r, `<b>${d.nm}</b><br>${Math.round(wd[0])}–${Math.round(wd[1])} ${t('tt.sec')}<br>`
+        + `${wd[2]} ${t('tt.ev')} → ${nf(v,1)} ${t('u.permin')}`);
+    });
+  });
+  legend('fig-win', [[C1, `${t('lg.top')} (${nf(TOP.slave.rate_min,2)})`],
+    [C2, `${t('lg.g1')} (${nf(G1.slave.rate_min,2)})`], ['#4a5877', t('lg.avg')]]);
+}
+function figTemp() {
+  const all = TOP.events.concat(G1.events).map(e => e[4]);
+  const ax = niceAxis(Math.min.apply(null, all) - .5, Math.max.apply(null, all) + .5, 4);
+  const TMAX = Math.max(TOP.slave.live_s, G1.slave.live_s);
+  const f = frame('fig-temp', {x0:0, x1:TMAX, y0:ax.lo, y1:ax.hi,
+    xticks:[0,120,240,360,480,600,720].filter(v => v <= TMAX), yticks:ax.ticks,
+    yfmt:v => v + '℃', xfmt:v => (v/60) + ' min',
+    margin:{t:26, r:30, b:54, l:66}, xlab:t('ax.temp.x'), ylab:t('ax.temp.y')});
+  const {g, xs, ys} = f;
+  [{s:TOP, c:C1, nm:t('lg.top')}, {s:G1, c:C2, nm:t('lg.g1')}].forEach(d => {
+    E('polyline', {points:d.s.events.map(e => `${xs(e[1])},${ys(e[4])}`).join(' '),
+      fill:'none', stroke:d.c, 'stroke-width':2, 'stroke-linejoin':'round', opacity:.9}, g);
+    d.s.events.forEach(e => {
+      const c = E('circle', {cx:xs(e[1]), cy:ys(e[4]), r:3, fill:d.c, stroke:SURF, 'stroke-width':1.5}, g);
+      hoverable(c, `<b>${d.nm}</b><br>${nf(e[1],0)} ${t('tt.sec')} / ${nf(e[4],1)} ℃<br>ADC ${e[2]}`);
+    });
+  });
+  legend('fig-temp', [[C1, t('lg.top')], [C2, t('lg.g1')]]);
+}
+
+/* ==========================================================================
+   写真・検出器図（ICHEP2026 の素材を base64 で内包）
+   ========================================================================== */
+function mountAssets() {
+  const set = (id, src) => {
+    const e = $(id);
+    if (!e) return;
+    if (src) e.src = src; else e.closest('div').style.display = 'none';
+  };
+  set('ph-setup', ASSETS.photo_setup);
+  set('ph-1f', ASSETS.photo_1f);
+  const plate = $('det-plate');
+  if (plate) {
+    if (ASSETS.detector_svg) plate.innerHTML = ASSETS.detector_svg;
+    else if (ASSETS.detector_cad) plate.innerHTML =
+      `<img style="width:100%;height:auto;display:block" src="${ASSETS.detector_cad}" alt="">`;
+    else plate.closest('figure').style.display = 'none';
+  }
+}
+/** 検出器図のラベルを現在の言語に差し替える */
+function labelDetector() {
+  const labs = t('det.labels');
+  if (!Array.isArray(labs)) return;
+  document.querySelectorAll('#det-plate text[data-l]').forEach(e => {
+    const i = +e.dataset.l;
+    if (labs[i] !== undefined) e.textContent = labs[i];
+  });
+}
+/** 図版に通し番号を振る（本文の翻訳に番号を埋め込まないため） */
+function numberFigures() {
+  let n = 0;
+  document.querySelectorAll('figcaption[data-fig]').forEach(e => {
+    n++;
+    e.innerHTML = `<b>${t('figlabel')} ${n}｜</b>` + e.innerHTML;
+  });
+}
+
+/* ==========================================================================
+   言語の適用 / 再描画
+   ========================================================================== */
+function renderCharts() {
+  figShower(); figRate(); figTrans(); figSlab();
+  figADC(+$('sl-bin').value); figGap(); figCum(); figWin(); figTemp();
+}
+function applyLang(lang) {
+  LANG = lang;
+  document.documentElement.lang = lang;
+  document.title = t('meta.title');
+  document.querySelectorAll('.langsw button').forEach(b =>
+    b.classList.toggle('on', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.innerHTML = t(e.dataset.i18n); });
+  numberFigures();
+  labelDetector();
+  fillNumbers();
+  buildTables();
+  renderCharts();
+  if (window.__coinLabel) window.__coinLabel();
+  if (window.__tlLabel) window.__tlLabel();
+  if (window.__twLabel) window.__twLabel();
+  try { localStorage.setItem('cr-lang', lang); } catch (e) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  let init = 'ja';
+  try { init = localStorage.getItem('cr-lang') || (navigator.language || 'ja').slice(0,2); } catch (e) {}
+  if (['ja','en','es'].indexOf(init) < 0) init = 'ja';
+
+  mountAssets(); coinDemo(); timeline(); tower();
+  applyLang(init);
+
+  $('sl-d').addEventListener('input', e => window.__transUpd(+e.target.value));
+  $('sl-fl').addEventListener('input', e => window.__slabUpd(+e.target.value));
+  $('sl-bin').addEventListener('input', e => {
+    $('sl-bin-v').textContent = e.target.value; figADC(+e.target.value);
+  });
+  document.querySelectorAll('.langsw button').forEach(b =>
+    b.onclick = () => applyLang(b.dataset.lang));
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.pane').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); $(b.dataset.p).classList.add('on');
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+});
+</script>
+</body>
+</html>
